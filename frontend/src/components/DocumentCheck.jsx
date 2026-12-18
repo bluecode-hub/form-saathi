@@ -53,6 +53,8 @@ export default function DocumentCheck({ lang, profile, setProfile }) {
     }
   }
 
+  const readPhoto = (file) => read(async (values) => checkPhoto(await preparePhoto(file), values));
+
   function takeDocumentValue(item) {
     setProfile((p) => setField(p, item.field, item.document_value, `document:${result.document.kind}`));
     setDecided((d) => ({ ...d, [item.field]: "document" }));
@@ -72,21 +74,8 @@ export default function DocumentCheck({ lang, profile, setProfile }) {
             </strong>
           </p>
         )}
-        <label className={`btn btn-primary btn-wide photo-button${busy ? " is-busy" : ""}`}>
-          <span aria-hidden="true">📷&nbsp;</span>
-          {busy ? s.reading : s.takePhoto}
-          <input
-            type="file"
-            className="sr-only"
-            accept="image/jpeg,image/png,image/webp"
-            disabled={busy}
-            onChange={(e) => {
-              const file = e.target.files[0];
-              e.target.value = ""; // the same photo can be chosen again
-              if (file) read(async (values) => checkPhoto(await preparePhoto(file), values));
-            }}
-          />
-        </label>
+        <PhotoButton camera icon="📷" label={busy ? s.reading : s.takePhoto} busy={busy} onPhoto={readPhoto} />
+        <PhotoButton icon="🖼" label={busy ? s.reading : s.choosePhoto} busy={busy} onPhoto={readPhoto} />
         {photoError && (
           <p className="error-inline" role="alert">
             <span aria-hidden="true">⚠ </span>
@@ -225,5 +214,31 @@ export default function DocumentCheck({ lang, profile, setProfile }) {
         </button>
       </div>
     </section>
+  );
+}
+
+/**
+ * With "camera" it opens the phone's camera straight away. One button for both
+ * is not enough: some phones then offer only the gallery. The camera button is
+ * hidden on laptops (styles.css), where it would open the same file window.
+ */
+function PhotoButton({ camera = false, icon, label, busy, onPhoto }) {
+  return (
+    <label className={`btn btn-wide photo-button ${camera ? "btn-primary photo-camera" : "btn-outline"}${busy ? " is-busy" : ""}`}>
+      <span aria-hidden="true">{icon}&nbsp;</span>
+      {label}
+      <input
+        type="file"
+        className="sr-only"
+        accept="image/*"
+        capture={camera ? "environment" : undefined}
+        disabled={busy}
+        onChange={(e) => {
+          const file = e.target.files[0];
+          e.target.value = ""; // the same photo can be chosen again
+          if (file) onPhoto(file);
+        }}
+      />
+    </label>
   );
 }

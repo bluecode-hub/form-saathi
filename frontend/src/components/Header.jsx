@@ -16,7 +16,7 @@ export default function Header({ lang, onSwitch }) {
           aria-label={s.switchToLabel}
           lang={lang === "hi" ? "en" : "hi"}
         >
-          <span aria-hidden="true">अ/A </span>
+          <span aria-hidden="true">अ/A&nbsp;&nbsp;</span>
           {s.switchTo}
         </button>
       </div>

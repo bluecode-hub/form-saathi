@@ -167,6 +167,8 @@ a.btn-option { text-decoration: none; }
 .photo-button { position: relative; margin: 0.5rem 0 1rem; }
 .photo-button:focus-within { outline: 4px solid #f2a900; outline-offset: 2px; }
 .photo-button.is-busy { opacity: 0.55; cursor: wait; }
+/* A mouse or trackpad means a laptop: no camera button there. */
+@media (hover: hover) and (pointer: fine) { .photo-camera { display: none; } }
 
 /* ---------- Filling a form ---------- */
 .container-wide { max-width: 1120px; }
