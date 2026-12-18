@@ -9,6 +9,7 @@ import ProfileWizard from "./components/ProfileWizard.jsx";
 import ProfileReview from "./components/ProfileReview.jsx";
 import Matches from "./components/Matches.jsx";
 import DocumentCheck from "./components/DocumentCheck.jsx";
+import AboutMe from "./components/AboutMe.jsx";
 import FormFill from "./components/FormFill.jsx";
 import Practice from "./components/Practice.jsx";
 
@@ -22,6 +23,7 @@ function readRoute() {
   if ((m = hash.match(/^#\/profile\/edit\/([a-z0-9_.]+)$/))) return { page: "profile", editId: m[1] };
   if (hash === "#/profile") return { page: "profile" };
   if (hash === "#/profile/review") return { page: "review" };
+  if (hash === "#/about") return { page: "about" };
   if (hash === "#/profile/document") return { page: "document" };
   if ((m = hash.match(/^#\/apply\/([a-z0-9-]+)(?:\/([a-f0-9]{32}))?$/))) return { page: "apply", id: m[1], formId: m[2] };
   if ((m = hash.match(/^#\/practice\/([a-f0-9]{32})$/))) return { page: "practice", formId: m[1] };
@@ -89,6 +91,9 @@ export default function App() {
       break;
     case "matches":
       page = <Matches lang={lang} profile={profile} />;
+      break;
+    case "about":
+      page = <AboutMe {...shared} />;
       break;
     case "document":
       page = <DocumentCheck {...shared} />;

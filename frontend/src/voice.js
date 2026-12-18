@@ -4,7 +4,7 @@
 // Polly is down) the browser's own voice reads the same sentence.
 // Listening: the browser's speech recognition. Where it is missing, people type.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { sayAgain, sayAnswer, sayQuestion } from "./api.js";
+import { parseAnswer, sayPhrase } from "./api.js";
 
 const LOCALE = { hi: "hi-IN", en: "en-IN" };
 const MAX_LISTEN_MS = 60000;
@@ -14,8 +14,9 @@ const PATIENCE_MS = { phone: 4000, pin: 4000, date: 3500, amount: 3500, text: 40
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 export const canListen = Boolean(Recognition);
 
-// Once someone uses the voice, later questions are read aloud too, until they
-// turn it off. It is never on by itself: others may be listening nearby.
+// Once someone uses the voice, it goes on like a phone call: each question is read
+// aloud, then we listen, until they turn it off. So someone who cannot read needs
+// only the first tap. It is never on by itself: others may be listening nearby.
 let voiceOn = false;
 
 // ---------------------------------------------------------------- speaking
@@ -29,6 +30,7 @@ export function stopSpeaking() {
   window.speechSynthesis?.cancel();
 }
 
+/** Says one sentence. Gives true when it was said to the end, false if it was stopped. */
 async function speak(load, fallbackText, lang) {
   stopSpeaking();
   const mine = turn;
@@ -38,21 +40,34 @@ async function speak(load, fallbackText, lang) {
   } catch {
     clip = { text: fallbackText, audio: null };
   }
-  if (mine !== turn) return;
+  if (mine !== turn) return false;
   if (clip.audio) {
     player = player || new Audio();
     player.src = `data:audio/mpeg;base64,${clip.audio}`;
+    const ended = new Promise((resolve) => {
+      player.onended = resolve;
+      player.onerror = resolve;
+      player.onpause = resolve;
+    });
     try {
       await player.play();
-      return;
+      await ended;
+      return mine === turn;
     } catch {
-      if (mine !== turn) return; // stopped on purpose
+      if (mine !== turn) return false; // stopped on purpose
     }
   }
-  if (!clip.text || !window.speechSynthesis) return;
-  const u = new SpeechSynthesisUtterance(clip.text);
-  u.lang = LOCALE[lang];
-  window.speechSynthesis.speak(u);
+  if (!clip.text || !window.speechSynthesis) return true;
+  await new Promise((resolve) => {
+    const u = new SpeechSynthesisUtterance(clip.text);
+    u.lang = LOCALE[lang];
+    u.onend = resolve;
+    u.onerror = resolve;
+    // Some browsers have no voice for Hindi and never say they have finished.
+    setTimeout(resolve, 3000 + clip.text.length * 110);
+    window.speechSynthesis.speak(u);
+  });
+  return mine === turn;
 }
 
 // ---------------------------------------------------------------- listening
@@ -139,64 +154,122 @@ function hear({ locale, patience, onWords, onDone }) {
   };
 }
 
-// ---------------------------------------------------------------- one question
+// ---------------------------------------------------------------- a short call
+
+const SKIP_WORDS = /^(skip|next|छोड़ें|छोड़ो|छोड़ दो|छोड़ दें|छोड़ दीजिए|आगे|आगे बढ़ें|chhodo|chhod do|aage)[.।]?$/i;
+const TRIES = 2; // then stop asking aloud, and leave it to the buttons
 
 /**
- * Voice for one question. onHeard(text) is called with what was understood.
- * listenLang can differ from lang: some answers must be in English letters.
+ * The voice on one screen.
+ *   id, load, text   what is read aloud first (load fetches the audio, text is the backup)
+ *   type             the kind of answer, which decides how long a pause may be
+ *   listenLang       can differ from lang: some answers must be in English letters
+ *   onHeard(words)   called with what was understood
+ *   onSkip           called if they say "skip"
  */
-export default function useVoice({ questionId, type, label, lang, listenLang = lang, onHeard }) {
+export default function useVoice({ id, load, text, type, lang, listenLang = lang, onHeard, onSkip }) {
   const [on, setOn] = useState(voiceOn);
-  const [listening, setListening] = useState(false);
+  const [listening, setListening] = useState(false); // false | "answer" | "yesno"
   const [soFar, setSoFar] = useState("");
   const [problem, setProblem] = useState(null); // a key in i18n.js
   const session = useRef(null);
-  const heard = useRef(onHeard);
-  heard.current = onHeard;
+  const tries = useRef(0);
+  const now = useRef({});
+  now.current = { load, text, type, lang, listenLang, onHeard, onSkip }; // always the newest
 
   const turnOn = () => {
     voiceOn = true;
     setOn(true);
   };
 
-  const readQuestion = useCallback(
-    () => speak(() => sayQuestion(questionId, lang), label, lang),
-    [questionId, label, lang]
-  );
+  const stopAll = useCallback(() => {
+    stopSpeaking();
+    session.current?.cancel();
+    session.current = null;
+    setListening(false);
+    setSoFar("");
+  }, []);
 
-  // Read each new question aloud, and go quiet when leaving it.
-  useEffect(() => {
-    if (voiceOn) readQuestion();
-    return () => {
-      stopSpeaking();
-      session.current?.cancel();
-      session.current = null;
-      setListening(false);
-    };
-  }, [readQuestion]);
-
-  function listen() {
+  const start = useCallback((kind, locale, patience, onWords, onNothing) => {
     if (!Recognition || session.current) return;
     stopSpeaking(); // or it would hear itself
-    turnOn();
     setProblem(null);
     setSoFar("");
     session.current = hear({
-      locale: LOCALE[listenLang],
-      patience: PATIENCE_MS[type] || 2500,
+      locale,
+      patience,
       onWords: setSoFar,
-      onDone: (text, failed) => {
+      onDone: (words, failed) => {
         session.current = null;
         setListening(false);
         setSoFar("");
-        if (text) heard.current(text);
+        if (words) onWords(words);
         else if (failed === "not-allowed" || failed === "service-not-allowed") setProblem("micBlocked");
         else if (failed === "audio-capture") setProblem("micMissing");
         else if (failed && failed !== "no-speech" && failed !== "aborted") setProblem("voiceUnavailable");
-        else setProblem("heardNothing");
+        else onNothing();
       },
     });
-    setListening(true);
+    setListening(kind);
+  }, []);
+
+  const listen = useCallback(() => {
+    turnOn();
+    const n = now.current;
+    start(
+      "answer",
+      LOCALE[n.listenLang],
+      PATIENCE_MS[n.type] || 2500,
+      (words) => {
+        if (n.onSkip && SKIP_WORDS.test(words.trim())) now.current.onSkip();
+        else now.current.onHeard(words);
+      },
+      () => setProblem("heardNothing")
+    );
+  }, [start]);
+
+  const say = useCallback((name, backup = "") => {
+    const l = now.current.lang;
+    return speak(() => sayPhrase(name, l), backup, l);
+  }, []);
+
+  /** Reads the question, then listens for the answer. */
+  const ask = useCallback(async () => {
+    const n = now.current;
+    if (await speak(n.load, n.text, n.lang)) if (voiceOn) listen();
+  }, [listen]);
+
+  // On each new screen: read it aloud if the voice is on, and go quiet when leaving.
+  useEffect(() => {
+    tries.current = 0;
+    if (voiceOn) ask();
+    return stopAll;
+  }, [id, lang, ask, stopAll]);
+
+  /** Reads an answer back, then listens for yes or no. Only a clear "yes" saves it. */
+  async function confirm({ load: loadAnswer, text: shown, onYes, onNo }) {
+    if (!(await speak(loadAnswer, shown, lang)) || !voiceOn) return;
+    let left = TRIES;
+    const listenForYesNo = () =>
+      start(
+        "yesno",
+        LOCALE[lang],
+        1200,
+        async (words) => {
+          const mine = turn;
+          const r = await parseAnswer("is_student", words).catch(() => null); // any yes/no question
+          if (mine !== turn || session.current) return; // a button was tapped meanwhile
+          if (r?.ok && r.value === "yes") onYes();
+          else if (r?.ok && r.value === "no") onNo();
+          else again();
+        },
+        () => again()
+      );
+    const again = async () => {
+      left -= 1;
+      if (left > 0 && (await say("yes_no"))) listenForYesNo();
+    };
+    listenForYesNo();
   }
 
   return {
@@ -204,18 +277,26 @@ export default function useVoice({ questionId, type, label, lang, listenLang = l
     listening,
     soFar,
     problem,
-    listen,
-    stopListening: () => session.current?.stop(),
-    readQuestion: () => {
-      turnOn();
-      readQuestion();
+    listen: () => {
+      stopAll();
+      listen();
     },
-    readAnswer: (value, shown) => speak(() => sayAnswer(questionId, value, lang), shown, lang),
-    askAgain: (shown) => speak(() => sayAgain(lang), shown, lang),
+    stopListening: () => session.current?.stop(),
+    stopAll,
+    confirm,
+    readAloud: () => {
+      turnOn();
+      ask();
+    },
+    /** Says "I did not understand" (or name), then listens again, a few times at most. */
+    askAgain: async (name = "again", shown = "") => {
+      tries.current += 1;
+      if ((await say(name, shown)) && voiceOn && tries.current <= TRIES) listen();
+    },
     turnOff: () => {
       voiceOn = false;
       setOn(false);
-      stopSpeaking();
+      stopAll();
     },
     clearProblem: () => setProblem(null),
   };

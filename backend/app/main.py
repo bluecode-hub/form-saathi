@@ -18,7 +18,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from pydantic import BaseModel, Field, ValidationError
 
-from . import eligibility
+from . import about, eligibility
 from . import forms
 from . import speech
 from .config import get_settings
@@ -41,6 +41,7 @@ document_reader = SampleDocumentReader()
 upload_store = make_upload_store(settings)
 photo_reader = make_photo_reader(settings)
 speaker = speech.make_speaker(settings)
+about_agent = about.make_about_agent(settings)
 
 app = FastAPI(title="Form Saathi API")
 app.add_middleware(
@@ -75,7 +76,34 @@ def get_scheme(scheme_id: str) -> dict:
 
 @app.get("/api/questions")
 def get_questions() -> dict:
-    return {"profile": PROFILE_QUESTIONS, "schemes": SCHEME_QUESTIONS}
+    return {
+        "profile": PROFILE_QUESTIONS, "schemes": SCHEME_QUESTIONS,
+        # The "tell me about yourself" box. Hidden if no AI model is set up.
+        "about": {"available": about_agent is not None,
+                  "samples_only": about_agent is not None and about_agent.samples_only,
+                  "max_chars": about.MAX_CHARS},
+    }
+
+
+class AboutRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=about.MAX_CHARS)
+    profile: dict = {}
+
+
+@app.post("/api/about")
+def about_me(req: AboutRequest) -> dict:
+    """Details found in someone's own words. Nothing is saved: the person checks each one."""
+    if about_agent is None:
+        raise HTTPException(status_code=503, detail="reader_unavailable")
+    today = today_in_india()
+    try:
+        found = about_agent.find(req.text, today)
+    except about.AboutUnavailable:
+        raise HTTPException(status_code=503, detail="reader_unavailable") from None
+    fields = check_document({k: f["value"] for k, f in found.items()}, req.profile, today)
+    for f in fields:
+        f["words"], f["original"] = found[f["field"]]["words"], found[f["field"]]["original"]
+    return {"fields": fields}
 
 
 class ParseRequest(BaseModel):
@@ -103,11 +131,6 @@ def _speech(text: str, lang: str, keep: bool) -> dict:
     return {"text": text, "audio": base64.b64encode(audio).decode() if audio else None}
 
 
-@app.get("/api/speech/again")
-def say_again(lang: Literal["en", "hi"]) -> dict:
-    return _speech(speech.AGAIN[lang], lang, keep=True)
-
-
 @app.get("/api/speech/questions/{question_id}")
 def say_question(question_id: str, lang: Literal["en", "hi"]) -> dict:
     question = find_question(question_id)
@@ -116,9 +139,12 @@ def say_question(question_id: str, lang: Literal["en", "hi"]) -> dict:
     return _speech(speech.question_text(question, lang), lang, keep=True)
 
 
-class SayAnswerRequest(BaseModel):
+class SayAnswerItem(BaseModel):
     question_id: str = Field(max_length=60)
     value: str | int
+
+
+class SayAnswerRequest(SayAnswerItem):
     lang: Literal["en", "hi"]
 
 
@@ -130,6 +156,28 @@ def say_answer(req: SayAnswerRequest) -> dict:
     if not text:
         raise HTTPException(status_code=404, detail="nothing_to_say")
     return _speech(text, req.lang, keep=False)
+
+
+class SayAnswersRequest(BaseModel):
+    answers: list[SayAnswerItem] = Field(min_length=1, max_length=len(PROFILE_QUESTIONS))
+    lang: Literal["en", "hi"]
+
+
+@app.post("/api/speech/answers")
+def say_answers(req: SayAnswersRequest) -> dict:
+    """Reads several answers back together. The audio is not kept."""
+    pairs = [(find_question(a.question_id), a.value) for a in req.answers]
+    text = all(q for q, _ in pairs) and speech.answers_text(pairs, req.lang, today_in_india())
+    if not text:
+        raise HTTPException(status_code=404, detail="nothing_to_say")
+    return _speech(text, req.lang, keep=False)
+
+
+@app.get("/api/speech/{phrase}")
+def say_phrase(phrase: str, lang: Literal["en", "hi"]) -> dict:
+    if phrase not in speech.PHRASES:
+        raise HTTPException(status_code=404, detail="phrase_not_found")
+    return _speech(speech.PHRASES[phrase][lang], lang, keep=True)
 
 
 class MatchRequest(BaseModel):

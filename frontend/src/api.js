@@ -48,7 +48,8 @@ export const parseAnswer = (questionId, text, englishOnly = false) =>
 // Each returns { text, audio }. audio is null when the browser should read the text.
 export const sayQuestion = (questionId, lang) =>
   request(`/api/speech/questions/${encodeURIComponent(questionId)}?lang=${lang}`);
-export const sayAgain = (lang) => request(`/api/speech/again?lang=${lang}`);
+export const sayPhrase = (name, lang) => request(`/api/speech/${name}?lang=${lang}`);
+export const sayAnswers = (answers, lang) => post("/api/speech/answers", { answers, lang });
 export const sayAnswer = (questionId, value, lang) =>
   post("/api/speech/answer", { question_id: questionId, value, lang });
 
@@ -78,6 +79,9 @@ export async function checkPhoto(photo, profile) {
 }
 export const checkDocument = (documentId, profile) =>
   post("/api/documents/check", { document_id: documentId, profile });
+
+/** Finds details in someone's own words. Nothing is saved by the server. */
+export const tellAbout = (text, profile) => post("/api/about", { text, profile });
 
 export const createForm = (schemeId, profile, schemeAnswers) =>
   post("/api/forms", { scheme_id: schemeId, profile, scheme_answers: schemeAnswers });

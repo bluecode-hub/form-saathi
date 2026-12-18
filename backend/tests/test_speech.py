@@ -45,7 +45,17 @@ def test_local_mode_gives_text_for_the_browser_voice(monkeypatch):
     r = client.get("/api/speech/questions/income?lang=hi").json()
     assert r == {"text": PROFILE_BY_ID["income"]["label"]["hi"], "audio": None}
     assert client.get("/api/speech/questions/csss.regular_degree?lang=en").status_code == 200
-    assert client.get("/api/speech/again?lang=hi").json()["text"] == speech.AGAIN["hi"]
+    assert client.get("/api/speech/again?lang=hi").json()["text"] == speech.PHRASES["again"]["hi"]
+
+
+def test_several_answers_are_read_back_together():
+    body = {"lang": "hi", "answers": [{"question_id": "name", "value": "Sunita Kumari"}, {"question_id": "income", "value": 300000}]}
+    assert client.post("/api/speech/answers", json=body).json()["text"] == \
+        "नाम: Sunita Kumari। परिवार की सालाना आय: 3 लाख रुपये। क्या यह सब सही है?"
+    body["answers"][1]["value"] = "anything I like"
+    assert client.post("/api/speech/answers", json=body).status_code == 404
+    assert client.get("/api/speech/yes_no?lang=en").status_code == 200
+    assert client.get("/api/speech/advert?lang=en").status_code == 404
 
 
 def test_only_our_own_sentences_can_be_spoken():
@@ -129,3 +139,23 @@ def test_if_polly_fails_the_text_still_comes_back(bucket, monkeypatch, caplog):
 def test_spoken_answers(kind, said, value):
     r = parse_answer(kind, said, TODAY)
     assert (r.value if r.ok else None) == value
+
+
+@pytest.mark.parametrize("said", [
+    "3rd january 2006", "January 3rd, 2006", "third of January 2006", "3 1 2006", "3rd January 20 06",
+    "3rd january twenty zero six", "third january two thousand six", "3 जनवरी 2006 को", "3rd जनवरी 2006",
+    "थर्ड जनवरी 2006", "जनवरी की 3 तारीख 2006", "तीन जनवरी दो हज़ार छह", "my date of birth is 3rd January 2006",
+    "3rd January 2006 3rd January 2006", "3rd January 3rd January 2006", "03/01/2006",
+])
+def test_one_date_said_many_ways(said):
+    assert parse_answer("date", said, TODAY).value == "2006-01-03"
+
+
+@pytest.mark.parametrize("said,value", [
+    ("twenty third march nineteen ninety eight", "1998-03-23"),
+    ("31 december 2000", "2000-12-31"),
+    ("3rd january", None), ("january 2006", None), ("3rd january twenty six", None),
+    ("3 january 2006 or 4 january 2006", None), ("31 february 2006", None), ("45 january 2006", None),
+])
+def test_unclear_dates_are_asked_again(said, value):
+    assert parse_answer("date", said, TODAY).value == value

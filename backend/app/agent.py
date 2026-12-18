@@ -108,12 +108,16 @@ class StrandsDocumentReader:
         return result.structured_output
 
 
-def bedrock_reader(model_id: str, region: str) -> StrandsDocumentReader:
-    return StrandsDocumentReader(BedrockModel(
+def bedrock_model(model_id: str, region: str, seconds: int = 20) -> BedrockModel:
+    return BedrockModel(
         boto_session=boto3.Session(region_name=region),
-        boto_client_config=Config(connect_timeout=3, read_timeout=20, retries={"max_attempts": 0}),
+        boto_client_config=Config(connect_timeout=3, read_timeout=seconds, retries={"max_attempts": 0}),
         model_id=model_id, temperature=0, max_tokens=800,
-    ))
+    )
+
+
+def bedrock_reader(model_id: str, region: str) -> StrandsDocumentReader:
+    return StrandsDocumentReader(bedrock_model(model_id, region))
 
 
 class GeminiDocumentReader(StrandsDocumentReader):
@@ -135,11 +139,11 @@ class GeminiDocumentReader(StrandsDocumentReader):
         return super().read(jpeg)
 
 
-def gemini_model(model_id: str, api_key: str):
+def gemini_model(model_id: str, api_key: str, seconds: int = 20):
     from strands.models.gemini import GeminiModel
 
     return GeminiModel(
-        client_args={"api_key": api_key, "http_options": {"timeout": 20_000}},   # milliseconds
+        client_args={"api_key": api_key, "http_options": {"timeout": seconds * 1000}},   # milliseconds
         model_id=model_id,
         # This limit includes the model's own thinking, so it is higher than for Nova.
         params={"max_output_tokens": 4000, "thinking_config": {"thinking_level": "minimal"}},
@@ -156,6 +160,14 @@ def gemini_key(parameter: str | None, region: str) -> str:
     if not key:
         raise RuntimeError("GEMINI_API_KEY is not set")
     return key
+
+
+def make_model(settings, seconds: int):
+    """The AI model the settings ask for. Each reply may take this many seconds."""
+    if settings.photo_model == "gemini":
+        key = gemini_key(settings.gemini_key_parameter, settings.aws_region)
+        return gemini_model(settings.gemini_model_id, key, seconds)
+    return bedrock_model(settings.bedrock_model_id, settings.aws_region, seconds)
 
 
 def gemini_reader(model_id: str, key_parameter: str | None, region: str) -> GeminiDocumentReader:

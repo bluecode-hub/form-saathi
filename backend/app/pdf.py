@@ -110,6 +110,8 @@ def source_en(field: dict) -> str:
         if origin.startswith("document:"):
             kind = origin.split(":", 1)[1]
             return f"Your profile (from your {DOCUMENT_NAMES.get(kind, 'document')})"
+        if origin == "about":
+            return "Your profile (from what you told us)"
         return "Your profile"
     if source == "earlier":
         return "Answered earlier"

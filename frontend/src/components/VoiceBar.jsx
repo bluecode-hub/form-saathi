@@ -2,7 +2,7 @@ import { t } from "../i18n.js";
 import { canListen } from "../voice.js";
 
 /** One large button to speak, and a small one to hear the question. Typing is always there too. */
-export default function VoiceBar({ voice, lang, busy }) {
+export default function VoiceBar({ voice, lang, busy, speakLabel }) {
   const s = t(lang);
   return (
     <div className="voice">
@@ -14,7 +14,7 @@ export default function VoiceBar({ voice, lang, busy }) {
           disabled={busy}
         >
           <span aria-hidden="true">{voice.listening ? "■" : "🎤"}&nbsp;</span>
-          {voice.listening ? s.stopListening : s.speakAnswer}
+          {voice.listening ? s.stopListening : speakLabel || s.speakAnswer}
         </button>
       )}
       <p className="voice-status" role="status">
@@ -27,7 +27,7 @@ export default function VoiceBar({ voice, lang, busy }) {
         </p>
       )}
       <div className="voice-small">
-        <button type="button" className="btn btn-quiet" onClick={voice.readQuestion} disabled={voice.listening}>
+        <button type="button" className="btn btn-quiet" onClick={voice.readAloud} disabled={voice.listening}>
           <span aria-hidden="true">🔊&nbsp;</span>
           {s.hearQuestion}
         </button>
@@ -40,5 +40,20 @@ export default function VoiceBar({ voice, lang, busy }) {
       </div>
       {canListen && <p className="hint voice-privacy">{s.voicePrivacy}</p>}
     </div>
+  );
+}
+
+/** Shown next to the Yes button while we wait for someone to say it. */
+export function YesNoStatus({ voice, lang }) {
+  const s = t(lang);
+  return (
+    <p className={`voice-status yesno${voice.listening === "yesno" ? " is-listening" : ""}`} role="status">
+      {voice.listening === "yesno" && (
+        <>
+          <span aria-hidden="true">🎤&nbsp;</span>
+          {voice.soFar ? `“${voice.soFar}”` : s.sayYesNo}
+        </>
+      )}
+    </p>
   );
 }

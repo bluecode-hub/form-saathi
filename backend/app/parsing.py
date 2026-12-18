@@ -66,6 +66,7 @@ NUMBER_WORDS.update({normalize(w): v for w, v in
                      {"पाँच": 5, "छः": 6, "छे": 6, "पन्द्रह": 15, "शून्य": 0}.items()})
 NUMBER_WORDS.update({w: i for i, w in enumerate(_ENGLISH)})
 NUMBER_WORDS.update({w: 20 + 10 * i for i, w in enumerate(_ENGLISH_TENS)})
+NUMBER_WORDS.update({"oh": 0})
 NUMBER_WORDS.update(_HINGLISH)
 
 # "डेढ़" = 1.5, "ढाई" = 2.5
@@ -220,10 +221,18 @@ for _i, _m in enumerate(MONTH_NAMES["en"], 1):
 MONTHS["sept"] = 9
 for _i, _m in enumerate(MONTH_NAMES["hi"], 1):
     MONTHS[normalize(_m)] = _i
-for _w, _i in {"अप्रेल": 4, "सितम्बर": 9, "अक्तूबर": 10, "नवम्बर": 11, "दिसम्बर": 12}.items():
+for _w, _i in {"जैनुअरी": 1, "जनुअरी": 1, "फेब्रुअरी": 2, "अप्रेल": 4, "सितम्बर": 9, "अक्तूबर": 10, "नवम्बर": 11, "दिसम्बर": 12}.items():
     MONTHS[normalize(_w)] = _i
 
-_ORDINAL_SUFFIX = {"st", "nd", "rd", "th", "of"}
+# "third" -> 3, and English said while the phone listens in Hindi: "थर्ड" -> 3
+_ORDINALS = {normalize(w): str(n) for n, words in {
+    1: "first फर्स्ट", 2: "second सेकंड सेकेंड", 3: "third थर्ड", 4: "fourth फोर्थ", 5: "fifth फिफ्थ",
+    6: "sixth सिक्स्थ", 7: "seventh सेवंथ", 8: "eighth एट्थ", 9: "ninth नाइंथ", 10: "tenth टेंथ",
+    11: "eleventh", 12: "twelfth", 13: "thirteenth", 14: "fourteenth", 15: "fifteenth", 16: "sixteenth",
+    17: "seventeenth", 18: "eighteenth", 19: "nineteenth", 20: "twentieth", 30: "thirtieth",
+}.items() for w in words.split()}
+_DATE_FILLERS = {normalize(w) for w in
+                 "st nd rd th of the and year date on तारीख tarikh tareekh सन san साल saal को ko की ki में mein".split()}
 
 
 def _make_date(d, m, y, today: date) -> date | None:
@@ -251,34 +260,49 @@ def parse_date(text: str, today: date) -> date | None:
     if m:
         return _make_date(m[3], m[2], m[1], today)
 
-    tokens = tokenize(s)
-    month_at = [i for i, t in enumerate(tokens) if t in MONTHS]
-    if len(month_at) != 1:
-        return None
-    k = month_at[0]
-    month = MONTHS[tokens[k]]
+    tokens = [_ORDINALS.get(t, t) for t in tokenize(s) if t not in _DATE_FILLERS]
+    if len(tokens) == 3 and all(t.isdigit() for t in tokens) and len(tokens[2]) == 4:
+        return _make_date(*tokens, today)        # "3 1 2006", day first like 3/1/2006
+    # A phone may write the same words twice. Both must give the same date.
+    found = {_date_around(tokens, k, today) for k, t in enumerate(tokens) if t in MONTHS} - {None}
+    return found.pop() if len(found) == 1 else None
 
-    before = tokens[:k]
-    while before and before[-1] in _ORDINAL_SUFFIX:
-        before.pop()
-    day_tokens = []
-    while before and is_number_token(before[-1]):
-        day_tokens.insert(0, before.pop())
-    after = []
+
+def _date_around(tokens: list[str], k: int, today: date) -> date | None:
+    """The date whose month is tokens[k], or None."""
+    before, after = [], []
+    for t in reversed(tokens[:k]):
+        if not is_number_token(t):
+            break
+        before.insert(0, t)
     for t in tokens[k + 1:]:
         if not is_number_token(t):
             break
         after.append(t)
+    if not before and len(after) >= 2:
+        before, after = after[:1], after[1:]     # "January 3 2006"
+    if not before or not after:
+        return None
+    day = _whole(number_from_tokens(before))
+    if day is None or day > 31:
+        day = _whole(number_from_tokens(before[-1:]))
+    return _make_date(day, MONTHS[tokens[k]], _year(after), today)
 
-    if not day_tokens and len(after) == 2 and after[0].isdigit() and len(after[1]) == 4:
-        day_tokens, after = [after[0]], [after[1]]   # "August 15 2005"
-    if not day_tokens or not after:
-        return None
-    day = _whole(number_from_tokens(day_tokens))
-    year = _whole(number_from_tokens(after))
-    if day is None or year is None:
-        return None
-    return _make_date(day, month, year, today)
+
+def _year(tokens: list[str]) -> int | None:
+    """2006, 'two thousand six', '20 06' or 'nineteen ninety eight'."""
+    if re.fullmatch(r"(19|20)\d\d", tokens[0]) and tokens[0] != "2000":
+        return int(tokens[0])
+    century = _whole(number_from_tokens(tokens[:1]))
+    if century in (19, 20) and len(tokens) > 1:
+        rest = tokens[1:]
+        if NUMBER_WORDS.get(rest[0]) == 0 or rest[0] == "0":
+            rest = rest[1:]                      # "twenty zero six"
+        n = _whole(number_from_tokens(rest)) if rest else None
+        # "twenty six" is not a year, but "20 06" and "nineteen ninety eight" are.
+        if n is not None and n < 100 and (n >= 10 or len(rest) < len(tokens) - 1 or rest[0].startswith("0")):
+            return century * 100 + n
+    return _whole(number_from_tokens(tokens))
 
 
 def date_readback(d: date) -> dict:

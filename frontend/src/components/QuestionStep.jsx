@@ -1,9 +1,9 @@
-import { useState } from "react";
-import { parseAnswer } from "../api.js";
+import { useRef, useState } from "react";
+import { parseAnswer, sayAnswer, sayQuestion } from "../api.js";
 import { pick, t } from "../i18n.js";
 import { displayValue, editableText } from "../profile.js";
-import useVoice, { stopSpeaking } from "../voice.js";
-import VoiceBar from "./VoiceBar.jsx";
+import useVoice from "../voice.js";
+import VoiceBar, { YesNoStatus } from "./VoiceBar.jsx";
 
 const INPUT_PROPS = {
   phone: { type: "tel", inputMode: "numeric", autoComplete: "off" },
@@ -20,7 +20,8 @@ const LATIN_ONLY = {
  * One question on one screen. Choice questions are answered by tapping.
  * Typed answers are checked by the backend; amounts, dates and Hindi names
  * are read back before they are saved. Nothing doubtful is saved silently.
- * A spoken answer is always shown, read back and confirmed, whatever its type.
+ * A spoken answer is always shown, read back and confirmed, whatever its type,
+ * by tapping or by saying yes.
  */
 export default function QuestionStep({
   question,
@@ -44,13 +45,15 @@ export default function QuestionStep({
   const [heard, setHeard] = useState(null); // what the microphone understood
 
   const voice = useVoice({
-    questionId: question.id,
+    id: question.id,
+    load: () => sayQuestion(question.id, lang),
+    text: pick(question.label, lang),
     type: question.type,
-    label: pick(question.label, lang),
     lang,
     // The official form needs these in English letters, so listen in English.
     listenLang: englishOnly && question.type === "text" ? "en" : lang,
     onHeard: takeSpoken,
+    onSkip,
   });
 
   // A spoken answer goes through the same checks as a typed one.
@@ -61,7 +64,7 @@ export default function QuestionStep({
     if (!r) return;
     if (!r.ok) {
       setError(r.error);
-      voice.askAgain(pick(r.error, lang));
+      voice.askAgain("again", pick(r.error, lang));
       return;
     }
     const readback = r.readback || {
@@ -70,11 +73,19 @@ export default function QuestionStep({
     };
     setPending({ ...r, readback, spoken: true });
     setSpelling(String(r.value));
-    voice.readAnswer(r.value, pick(readback, lang));
+    voice.confirm({
+      load: () => sayAnswer(question.id, r.value, lang),
+      text: pick(readback, lang),
+      onYes: () => latest.current.confirm(),
+      onNo: () => {
+        latest.current.leavePending();
+        voice.askAgain("retry");
+      },
+    });
   }
 
   function leavePending() {
-    stopSpeaking();
+    voice.stopAll();
     setPending(null);
     setError(null);
     setHeard(null);
@@ -125,6 +136,7 @@ export default function QuestionStep({
   }
 
   async function confirm() {
+    voice.stopAll();
     // A Hindi name whose English spelling was corrected: check the new spelling too.
     if (pending.original && spelling.trim() !== pending.value) {
       const r = await check(spelling);
@@ -136,6 +148,10 @@ export default function QuestionStep({
     }
     if (!(await save(pending.value))) setPending(null);
   }
+
+  // A spoken "yes" arrives later, so it must use the newest answer and spelling.
+  const latest = useRef({});
+  latest.current = { confirm, leavePending };
 
   const nav = (
     <div className="step-nav">
@@ -188,6 +204,7 @@ export default function QuestionStep({
                 className="text-input"
                 lang="en"
                 value={spelling}
+                onFocus={voice.stopAll} // correcting by hand: stop listening for "yes"
                 onChange={(e) => setSpelling(e.target.value)}
                 autoComplete="off"
               />
@@ -199,6 +216,7 @@ export default function QuestionStep({
               <p className="readback">{pick(pending.readback, lang)}</p>
             </>
           )}
+          {pending.spoken && <YesNoStatus voice={voice} lang={lang} />}
           <div className="button-stack">
             <button type="button" className="btn btn-primary" onClick={confirm} disabled={busy}>
               {busy ? s.checking : s.yesSave}

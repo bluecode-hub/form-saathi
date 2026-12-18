@@ -3,7 +3,7 @@
 //
 // Shape: {
 //   consent: true | false | null,
-//   fields: { [id]: { value, source, updated_at } },            source: "typed" | "document:<kind>" | "form:<scheme>"
+//   fields: { [id]: { value, source, updated_at } },            source: "typed" | "about" | "document:<kind>" | "form:<scheme>"
 //   schemeAnswers: { [scheme]: { [question]: { value, updated_at } } }
 // }
 //   consent null  = not asked yet
@@ -144,6 +144,7 @@ export function profileSourceText(field, lang) {
   const when = field.updated_at ? formatTimestamp(field.updated_at, lang) : "";
   if (src.startsWith("document:")) return documentText(src, field.updated_at, lang);
   if (src.startsWith("form:")) return s.fromForm(when);
+  if (src === "about") return s.fromAbout(when);
   return s.typedOn(when);
 }
 

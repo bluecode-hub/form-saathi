@@ -16,8 +16,18 @@ from .validation import clean_value
 
 LANGS = ("en", "hi")
 
-AGAIN = {"en": "Sorry, I did not understand. Please say it again, or type it.",
-         "hi": "माफ़ कीजिए, समझ में नहीं आया। कृपया दोबारा बोलें, या लिखें।"}
+# Fixed sentences, by name.
+PHRASES = {
+    "again": {"en": "Sorry, I did not understand. Please say it again, or type it.",
+              "hi": "माफ़ कीजिए, समझ में नहीं आया। कृपया दोबारा बोलें, या लिखें।"},
+    "yes_no": {"en": "Please say yes or no.", "hi": "कृपया हाँ या नहीं बोलें।"},
+    "retry": {"en": "All right. Please say it again.", "hi": "ठीक है। कृपया फिर से बोलें।"},
+    "about": {"en": "Tell me about yourself. For example: your name, your date of birth, "
+                    "what you study, and your family's income in a year.",
+              "hi": "अपने बारे में बताइए। जैसे: आपका नाम, जन्म तिथि, आप क्या पढ़ते हैं, "
+                    "और आपके परिवार की सालाना आय।"},
+}
+_ALL_CHECK = {"en": "Is all of this right?", "hi": "क्या यह सब सही है?"}
 _CHECK = {"en": "Is this right?", "hi": "क्या यह सही है?"}
 _OR = {"en": "or", "hi": "या"}
 
@@ -45,8 +55,8 @@ def _amount(n: int, lang: str) -> str:
     return " ".join(parts + [names[3]])
 
 
-def answer_text(question: dict, value, lang: str, today) -> str | None:
-    """The sentence that reads an answer back, or None if the answer is not valid."""
+def _spoken_value(question: dict, value, lang: str, today) -> str | None:
+    """How an answer is said, or None if it is not valid."""
     value = clean_value(question["type"], value, today)
     if value is None:
         return None
@@ -63,7 +73,28 @@ def answer_text(question: dict, value, lang: str, today) -> str | None:
             return None
     else:
         said = str(value)
-    return f"{said}{'।' if lang == 'hi' else '.'} {_CHECK[lang]}"
+    return said
+
+
+def _end(lang: str) -> str:
+    return "।" if lang == "hi" else "."
+
+
+def answer_text(question: dict, value, lang: str, today) -> str | None:
+    """Reads one answer back."""
+    said = _spoken_value(question, value, lang, today)
+    return said and f"{said}{_end(lang)} {_CHECK[lang]}"
+
+
+def answers_text(answers: list[tuple[dict, object]], lang: str, today) -> str | None:
+    """Reads several answers back, each with its name: 'Name: Sunita Kumari. ...'"""
+    parts = []
+    for question, value in answers:
+        said = _spoken_value(question, value, lang, today)
+        if said is None:
+            return None
+        parts.append(f"{question['short'][lang]}: {said}{_end(lang)}")
+    return " ".join(parts + [_ALL_CHECK[lang]]) if parts else None
 
 
 class NoSpeaker:
