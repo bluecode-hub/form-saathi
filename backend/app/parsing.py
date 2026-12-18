@@ -350,10 +350,12 @@ def _phrase(text: str) -> str:
 _YES = {_phrase(w) for w in [
     "yes", "y", "yeah", "yep", "haan", "han", "ha", "haa", "ji haan", "ji han", "ji",
     "हाँ", "हां", "हा", "जी हाँ", "जी हां", "जी", "bilkul", "बिल्कुल",
+    "हाँ जी", "हाँ हूँ", "haan hoon", "haan ji", "han ji", "yes i am", "yes i do", "yes it is", "yes we are",
 ]}
 _NO = {_phrase(w) for w in [
     "no", "n", "nope", "nahi", "nahin", "nahi hai", "नहीं", "नही", "ना", "na",
-    "जी नहीं", "ji nahi", "ji nahin",
+    "जी नहीं", "ji nahi", "ji nahin", "नहीं जी", "nahi ji",
+    "no i am not", "no i don't", "no i do not", "no it is not", "no we are not",
 ]}
 # "पता नहीं" means "not sure". It is never a "no".
 _NOT_SURE = {_phrase(w) for w in [
@@ -364,21 +366,51 @@ _NOT_SURE = {_phrase(w) for w in [
 ]}
 
 
+_MEANING = {**{w: "yes" for w in _YES}, **{w: "no" for w in _NO}, **{w: "not_sure" for w in _NOT_SURE}}
+
+
+def _all_mean(words: tuple[str, ...], meaning: str) -> bool:
+    """True if the words split completely into phrases that all have this meaning."""
+    return not words or any(
+        _MEANING.get(" ".join(words[:n])) == meaning and _all_mean(words[n:], meaning)
+        for n in range(1, min(len(words), 4) + 1)
+    )
+
+
 def parse_yes_no(text: str, allow_not_sure: bool = True) -> str | None:
     s = _phrase(text)
-    if s in _NOT_SURE:
-        return "not_sure" if allow_not_sure else None
-    if s in _YES:
-        return "yes"
-    if s in _NO:
-        return "no"
-    return None
+    meaning = _MEANING.get(s)
+    if meaning is None and 1 < len(s.split()) <= 12:
+        # "हाँ हाँ" and "जी हाँ बिल्कुल" mean yes. "हाँ नहीं" is mixed: ask again.
+        found = [m for m in ("yes", "no", "not_sure") if _all_mean(tuple(s.split()), m)]
+        meaning = found[0] if len(found) == 1 else None
+    return None if meaning == "not_sure" and not allow_not_sure else meaning
 
 
 # ---------------------------------------------------------------- phone, PIN, choices
 
+_REPEAT = {"double": 2, "triple": 3, normalize("डबल"): 2, normalize("ट्रिपल"): 3}
+
+
+def _spoken_digits(text: str) -> str:
+    """'nine eight double seven' -> '9877'. Unknown words are kept, so the number is refused."""
+    out, repeat = [], 1
+    for tok in re.sub(r"[\-().,]", " ", normalize(text)).split():
+        if tok in _REPEAT and repeat == 1:
+            repeat = _REPEAT[tok]
+            continue
+        n = NUMBER_WORDS.get(tok)
+        if n is not None and n < 10:
+            tok = str(int(n))
+        if repeat > 1 and not re.fullmatch(r"\d", tok):
+            return "?"                     # "double 98" is not clear
+        out.append(tok * repeat)
+        repeat = 1
+    return "".join(out) if repeat == 1 else "?"
+
+
 def parse_phone(text: str) -> str | None:
-    digits = re.sub(r"[\s\-()]", "", normalize(text))
+    digits = _spoken_digits(text)
     if digits.startswith("+91"):
         digits = digits[3:]
     elif len(digits) == 12 and digits.startswith("91"):
@@ -389,7 +421,7 @@ def parse_phone(text: str) -> str | None:
 
 
 def parse_pin(text: str) -> str | None:
-    digits = re.sub(r"\s", "", normalize(text))
+    digits = _spoken_digits(text)
     return digits if re.fullmatch(r"[1-9]\d{5}", digits) else None
 
 

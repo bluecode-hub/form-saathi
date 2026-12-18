@@ -44,6 +44,14 @@ export function fetchQuestions() {
 
 export const parseAnswer = (questionId, text, englishOnly = false) =>
   post("/api/parse", { question_id: questionId, text, english_only: englishOnly });
+
+// Each returns { text, audio }. audio is null when the browser should read the text.
+export const sayQuestion = (questionId, lang) =>
+  request(`/api/speech/questions/${encodeURIComponent(questionId)}?lang=${lang}`);
+export const sayAgain = (lang) => request(`/api/speech/again?lang=${lang}`);
+export const sayAnswer = (questionId, value, lang) =>
+  post("/api/speech/answer", { question_id: questionId, value, lang });
+
 export const matchProfile = (profile, schemeAnswers = {}) =>
   post("/api/match", { profile, scheme_answers: schemeAnswers });
 

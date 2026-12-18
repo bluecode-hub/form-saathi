@@ -57,8 +57,9 @@ Resources:
         IgnorePublicAcls: true
         RestrictPublicBuckets: true
       # The app deletes each photo as it reads it. This removes any that were never read.
+      # Question audio (audio/) is the same for everyone, so it stays.
       LifecycleConfiguration:
-        Rules: [{ Id: DeleteLeftovers, Status: Enabled, ExpirationInDays: 1 }]
+        Rules: [{ Id: DeleteLeftovers, Status: Enabled, Prefix: uploads/, ExpirationInDays: 1 }]
       CorsConfiguration:
         CorsRules:
           - AllowedMethods: [POST]
@@ -118,6 +119,12 @@ Resources:
             - Effect: Allow
               Action: [s3:GetObject, s3:PutObject, s3:DeleteObject]
               Resource: !Sub "${UploadsBucket.Arn}/uploads/*"
+            - Effect: Allow
+              Action: [s3:GetObject, s3:PutObject]
+              Resource: !Sub "${UploadsBucket.Arn}/audio/*"
+            - Effect: Allow
+              Action: polly:SynthesizeSpeech # this action cannot be limited to one voice
+              Resource: "*"
             - Effect: Allow
               Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
               Resource:

@@ -8,7 +8,10 @@ and are never written to logs. The backend does not store the profile:
 it lives only on the person's own device.
 """
 
+import base64
 from datetime import date, datetime, timedelta, timezone
+
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -17,6 +20,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 from . import eligibility
 from . import forms
+from . import speech
 from .config import get_settings
 from .documents import (
     ReaderUnavailable, SampleDocumentReader, UnreadablePhoto, check_document, make_photo_reader,
@@ -36,6 +40,7 @@ form_store = forms.make_form_store(settings)
 document_reader = SampleDocumentReader()
 upload_store = make_upload_store(settings)
 photo_reader = make_photo_reader(settings)
+speaker = speech.make_speaker(settings)
 
 app = FastAPI(title="Form Saathi API")
 app.add_middleware(
@@ -88,6 +93,43 @@ def parse(req: ParseRequest) -> dict:
     if req.english_only and result.ok and needs_english(question["type"], result.value):
         return {"ok": False, "error": ENGLISH_ONLY_ERROR}
     return result.to_dict()
+
+
+# ---------------------------------------------------------------- voice
+
+def _speech(text: str, lang: str, keep: bool) -> dict:
+    """The sentence, and its audio if we have a voice. Without audio the browser reads the text."""
+    audio = speaker.say(text, lang, keep)
+    return {"text": text, "audio": base64.b64encode(audio).decode() if audio else None}
+
+
+@app.get("/api/speech/again")
+def say_again(lang: Literal["en", "hi"]) -> dict:
+    return _speech(speech.AGAIN[lang], lang, keep=True)
+
+
+@app.get("/api/speech/questions/{question_id}")
+def say_question(question_id: str, lang: Literal["en", "hi"]) -> dict:
+    question = find_question(question_id)
+    if question is None:
+        raise HTTPException(status_code=404, detail="question_not_found")
+    return _speech(speech.question_text(question, lang), lang, keep=True)
+
+
+class SayAnswerRequest(BaseModel):
+    question_id: str = Field(max_length=60)
+    value: str | int
+    lang: Literal["en", "hi"]
+
+
+@app.post("/api/speech/answer")
+def say_answer(req: SayAnswerRequest) -> dict:
+    """Reads a person's answer back to them. The audio is not kept."""
+    question = find_question(req.question_id)
+    text = question and speech.answer_text(question, req.value, req.lang, today_in_india())
+    if not text:
+        raise HTTPException(status_code=404, detail="nothing_to_say")
+    return _speech(text, req.lang, keep=False)
 
 
 class MatchRequest(BaseModel):

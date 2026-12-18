@@ -4,11 +4,14 @@
   forms    DynamoDB   deleted after 24 hours
   photos   S3         uploaded straight from the browser, deleted when read
 
+It also has the voice (Polly), which keeps its question audio in S3.
+
 Used only when APP_MODE is "aws". Permissions come from the Lambda role.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import time
@@ -16,7 +19,7 @@ import uuid
 
 import boto3
 from botocore.config import Config
-from botocore.exceptions import ClientError
+from botocore.exceptions import BotoCoreError, ClientError
 
 from .forms import FORM_TTL_SECONDS
 from .schemes import Scheme
@@ -124,3 +127,37 @@ class S3UploadStore:
             raise
         self._s3.delete_object(**where)
         return data if len(data) <= MAX_UPLOAD_BYTES else None
+
+
+class PollySpeaker:
+    """Kajal's voice. Sentences that are the same for everyone are kept in S3, so we pay once."""
+
+    VOICE, ENGINE = "Kajal", "neural"
+    LANGUAGE = {"hi": "hi-IN", "en": "en-IN"}
+
+    def __init__(self, bucket: str, region: str, polly=None):
+        self._bucket = bucket
+        self._s3 = boto3.client("s3", region_name=region, config=CONFIG)
+        self._polly = polly or boto3.client("polly", region_name=region, config=CONFIG)
+
+    def say(self, text: str, lang: str, keep: bool) -> bytes | None:
+        """The audio, or None if it could not be made (the browser's voice is the backup)."""
+        name = hashlib.sha256(f"{self.VOICE}|{self.ENGINE}|{lang}|{text}".encode()).hexdigest()
+        where = {"Bucket": self._bucket, "Key": f"audio/{name}.mp3"}
+        try:
+            if keep:
+                try:
+                    return self._s3.get_object(**where)["Body"].read()
+                except ClientError as e:
+                    if e.response["Error"]["Code"] not in ("NoSuchKey", "AccessDenied"):
+                        raise
+            audio = self._polly.synthesize_speech(
+                Text=text, OutputFormat="mp3", VoiceId=self.VOICE, Engine=self.ENGINE,
+                LanguageCode=self.LANGUAGE[lang],
+            )["AudioStream"].read()
+            if keep:
+                self._s3.put_object(**where, Body=audio, ContentType="audio/mpeg")
+            return audio
+        except (ClientError, BotoCoreError) as e:
+            log.warning("speech failed: %s", type(e).__name__)   # never the text
+            return None
