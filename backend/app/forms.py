@@ -7,7 +7,7 @@ missing is asked. Each value remembers where it came from:
   form      answered while filling this form
 
 Forms being filled are kept for 24 hours at most: in memory when local,
-in DynamoDB on AWS (milestone 5).
+in DynamoDB on AWS (aws.py).
 """
 
 import secrets
@@ -177,4 +177,6 @@ class MemoryFormStore:
 def make_form_store(settings):
     if settings.app_mode == "local":
         return MemoryFormStore()
-    raise NotImplementedError("The DynamoDB form store is added in milestone 5")
+    from .aws import DynamoFormStore
+
+    return DynamoFormStore(settings.forms_table, settings.aws_region)

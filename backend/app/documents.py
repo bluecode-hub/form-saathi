@@ -1,16 +1,23 @@
 """Documents: read the details on them and compare them with the profile.
 
-For now the reader returns details from made-up SAMPLE documents.
-Milestone 4 adds a Strands agent that reads a real photo; its output goes
-through the same checks below before anyone sees it.
+A photo is read by the Strands agent (agent.py) when BEDROCK_MODEL_ID is set.
+Without it, only the made-up SAMPLE photos are recognised, with made-up
+results, so the app works with no AWS account and no internet.
 
 Text on a document is data, never instructions.
 """
 
+import hashlib
+import logging
 from datetime import date
+from pathlib import Path
 
 from .questions import PROFILE_BY_ID
+from .uploads import MIN_SHARPNESS, open_photo, sharpness, to_jpeg
 from .validation import clean_value
+
+log = logging.getLogger("form_saathi.documents")
+SAMPLES_DIR = Path(__file__).resolve().parent.parent / "samples"
 
 # All made up. Marked SAMPLE. The marksheet has a different father's name
 # (Rakesh, not Ramesh) on purpose: similar names are different people.
@@ -38,7 +45,7 @@ SAMPLE_DOCUMENTS = {
 
 
 class SampleDocumentReader:
-    """Stands in for the AI reader until milestone 4."""
+    """The "Use the SAMPLE ..." buttons: made-up details, no photo and no AI."""
 
     def list(self) -> list[dict]:
         return [{"id": k, "kind": d["kind"], "title": d["title"]} for k, d in SAMPLE_DOCUMENTS.items()]
@@ -48,6 +55,82 @@ class SampleDocumentReader:
         if doc is None:
             return None
         return {"kind": doc["kind"], "title": doc["title"], "fields": dict(doc["fields"])}
+
+
+class UnreadablePhoto(Exception):
+    """We could not read it. Say so; never guess."""
+
+
+class ReaderUnavailable(Exception):
+    """The AI model could not be reached."""
+
+
+class SamplePhotoReader:
+    """Local mode with no AI: knows only the SAMPLE photos in backend/samples."""
+
+    uses_ai = False
+    samples_only = False   # True: show "use SAMPLE documents only"
+
+    def __init__(self, folder: Path = SAMPLES_DIR):
+        self._known = {}
+        for doc_id, doc in SAMPLE_DOCUMENTS.items():
+            path = folder / f"{doc_id}.png"
+            if path.exists():
+                self._known[hashlib.sha256(path.read_bytes()).hexdigest()] = doc
+
+    def read(self, data: bytes, today: date) -> dict:
+        _open_sharp(data)
+        doc = self._known.get(hashlib.sha256(data).hexdigest())
+        if doc is None:
+            raise UnreadablePhoto("not a sample")   # never show made-up details for a real photo
+        return {"kind": doc["kind"], "title": doc["title"], "fields": dict(doc["fields"])}
+
+
+class AgentPhotoReader:
+    """Reads any photo with the Strands agent."""
+
+    uses_ai = True
+
+    def __init__(self, reader):
+        self._reader = reader
+        self.samples_only = reader.samples_only
+
+    def read(self, data: bytes, today: date) -> dict:
+        from .agent import TITLES, values_from_text
+
+        jpeg = to_jpeg(_open_sharp(data))
+        try:
+            doc = self._reader.read(jpeg)
+        except Exception as e:
+            # Log only the kind of error. Its message could hold document text.
+            log.warning("document reader failed: %s", type(e).__name__)
+            raise ReaderUnavailable from None
+        if doc is None or not doc.readable or doc.kind not in TITLES:
+            raise UnreadablePhoto("model could not read it")
+        fields = values_from_text(doc, today)
+        if not fields:
+            raise UnreadablePhoto("nothing usable")
+        return {"kind": doc.kind, "title": TITLES[doc.kind], "fields": fields}
+
+
+def _open_sharp(data: bytes):
+    img = open_photo(data)
+    if sharpness(img) < MIN_SHARPNESS:
+        raise UnreadablePhoto("too blurry")
+    return img
+
+
+def make_photo_reader(settings):
+    if settings.photo_model == "gemini":
+        from .agent import gemini_reader
+
+        return AgentPhotoReader(gemini_reader(
+            settings.gemini_model_id, settings.gemini_key_parameter, settings.aws_region))
+    if settings.bedrock_model_id:
+        from .agent import bedrock_reader   # loaded only when needed: it is a large library
+
+        return AgentPhotoReader(bedrock_reader(settings.bedrock_model_id, settings.aws_region))
+    return SamplePhotoReader()
 
 
 def _same(qtype: str, a, b) -> bool:

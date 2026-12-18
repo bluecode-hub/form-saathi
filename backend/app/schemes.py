@@ -1,7 +1,7 @@
 """Scheme data: the shape of a scheme, and where schemes are loaded from.
 
-In local mode schemes come from a JSON file. In aws mode they will come
-from DynamoDB (milestone 5). Both give the same Scheme objects.
+In local mode schemes come from a JSON file. In aws mode they come
+from DynamoDB (aws.py). Both give the same Scheme objects.
 """
 
 import json
@@ -78,8 +78,9 @@ class JsonSchemeStore:
         return self._schemes.get(scheme_id)
 
 
-def make_scheme_store(settings: Settings) -> JsonSchemeStore:
+def make_scheme_store(settings: Settings):
     if settings.app_mode == "local":
         return JsonSchemeStore(settings.schemes_file)
-    # aws mode: the DynamoDB store is added in milestone 5.
-    raise NotImplementedError("The DynamoDB scheme store is added in milestone 5")
+    from .aws import DynamoSchemeStore
+
+    return DynamoSchemeStore(settings.schemes_table, settings.aws_region)

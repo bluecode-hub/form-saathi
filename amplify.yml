@@ -1,0 +1,15 @@
+# How Amplify builds the website. Set VITE_API_BASE to the ApiUrl output in Amplify.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - cd frontend
+        - npm ci
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: frontend/dist
+    files:
+      - "**/*"

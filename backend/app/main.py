@@ -10,7 +10,7 @@ it lives only on the person's own device.
 
 from datetime import date, datetime, timedelta, timezone
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from pydantic import BaseModel, Field, ValidationError
@@ -18,11 +18,14 @@ from pydantic import BaseModel, Field, ValidationError
 from . import eligibility
 from . import forms
 from .config import get_settings
-from .documents import SampleDocumentReader, check_document
+from .documents import (
+    ReaderUnavailable, SampleDocumentReader, UnreadablePhoto, check_document, make_photo_reader,
+)
 from .parsing import parse_answer
 from .pdf import render_answer_sheet
 from .questions import PROFILE_QUESTIONS, SCHEME_QUESTIONS, find_question
 from .schemes import make_scheme_store
+from .uploads import MAX_UPLOAD_BYTES, BadPhoto, is_upload_id, make_upload_store
 from .validation import ENGLISH_ONLY_ERROR, needs_english
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -31,6 +34,8 @@ settings = get_settings()
 store = make_scheme_store(settings)
 form_store = forms.make_form_store(settings)
 document_reader = SampleDocumentReader()
+upload_store = make_upload_store(settings)
+photo_reader = make_photo_reader(settings)
 
 app = FastAPI(title="Form Saathi API")
 app.add_middleware(
@@ -104,20 +109,56 @@ def match(req: MatchRequest) -> dict:
 
 @app.get("/api/documents/samples")
 def document_samples() -> dict:
-    return {"documents": document_reader.list()}
+    return {"documents": document_reader.list(), "reads_photos": photo_reader.uses_ai,
+            "samples_only": photo_reader.samples_only}
+
+
+@app.post("/api/uploads")
+def upload_link() -> dict:
+    """Where to send one photo: our own API when local, S3 on AWS."""
+    return upload_store.link()
+
+
+@app.post("/api/uploads/{upload_id}")
+async def upload_photo(upload_id: str, request: Request) -> dict:
+    """Local mode only. The photo is the request body. It is kept only until it is read (5 minutes at most)."""
+    if not upload_store.direct or not is_upload_id(upload_id):
+        raise HTTPException(status_code=404, detail="upload_not_found")
+    data = bytearray()
+    async for chunk in request.stream():
+        data += chunk
+        if len(data) > MAX_UPLOAD_BYTES:
+            raise HTTPException(status_code=413, detail="photo_too_large")
+    if not data:
+        raise HTTPException(status_code=400, detail="photo_missing")
+    upload_store.put(upload_id, bytes(data))
+    return {"ok": True}
 
 
 class DocumentCheckRequest(BaseModel):
-    document_id: str = Field(max_length=60)
+    document_id: str | None = Field(default=None, max_length=60)   # a SAMPLE document
+    upload_id: str | None = Field(default=None, max_length=60)     # or an uploaded photo
     profile: dict = {}
 
 
 @app.post("/api/documents/check")
 def document_check(req: DocumentCheckRequest) -> dict:
-    doc = document_reader.read(req.document_id)
-    if doc is None:
-        raise HTTPException(status_code=404, detail="document_not_found")
-    fields = check_document(doc["fields"], req.profile, today_in_india())
+    today = today_in_india()
+    if req.upload_id:
+        photo = upload_store.take(req.upload_id)    # deleted here, before it is read
+        if photo is None:
+            raise HTTPException(status_code=404, detail="upload_not_found")
+        try:
+            doc = photo_reader.read(photo, today)
+        except (BadPhoto, UnreadablePhoto):
+            raise HTTPException(status_code=422, detail="unreadable") from None
+        except ReaderUnavailable:
+            raise HTTPException(status_code=503, detail="reader_unavailable") from None
+    else:
+        doc = document_reader.read(req.document_id or "")
+        if doc is None:
+            raise HTTPException(status_code=404, detail="document_not_found")
+    fields = check_document(doc["fields"], req.profile, today)
     return {"document": {"id": req.document_id, "kind": doc["kind"], "title": doc["title"]}, "fields": fields}
 
 

@@ -47,7 +47,27 @@ export const parseAnswer = (questionId, text, englishOnly = false) =>
 export const matchProfile = (profile, schemeAnswers = {}) =>
   post("/api/match", { profile, scheme_answers: schemeAnswers });
 
-export const fetchSampleDocuments = () => request("/api/documents/samples").then((d) => d.documents);
+export const fetchSampleDocuments = () => request("/api/documents/samples");
+
+/** Uploads the photo, then has it read and compared. The photo is deleted when it is read. */
+export async function checkPhoto(photo, profile) {
+  const { upload_id, url, fields } = await post("/api/uploads", {});
+  if (fields) {
+    // On AWS the photo goes straight to S3. S3 wants the file last.
+    const form = new FormData();
+    Object.entries(fields).forEach(([k, v]) => form.append(k, v));
+    form.append("file", photo);
+    const res = await fetch(url, { method: "POST", body: form });
+    if (!res.ok) throw new Error(`upload ${res.status}`);
+  } else {
+    await request(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/octet-stream" },
+      body: photo,
+    });
+  }
+  return post("/api/documents/check", { upload_id, profile });
+}
 export const checkDocument = (documentId, profile) =>
   post("/api/documents/check", { document_id: documentId, profile });
 

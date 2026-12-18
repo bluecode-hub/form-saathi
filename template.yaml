@@ -1,0 +1,139 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Form Saathi backend. Everything here is pay-per-use; nothing runs all the time.
+
+Parameters:
+  AllowedOrigins:
+    Type: CommaDelimitedList
+    Default: http://localhost:5173
+    Description: Website addresses that may call the API, with commas between them
+  BedrockModelId:
+    Type: String
+    Default: global.amazon.nova-2-lite-v1:0
+    Description: The Bedrock inference profile the Strands agent uses
+  BedrockBaseModelId:
+    Type: String
+    Default: amazon.nova-2-lite-v1:0
+    Description: The model behind that profile (the same name without "global.")
+  PhotoModel:
+    Type: String
+    Default: bedrock
+    AllowedValues: [bedrock, gemini]
+    Description: Who reads document photos. gemini is the backup while Bedrock is blocked
+  GeminiModelId:
+    Type: String
+    Default: gemini-3.1-flash-lite
+  GeminiKeyParameter:
+    Type: String
+    Default: /form-saathi/gemini-api-key
+    Description: Name of the encrypted key in Parameter Store. Never put the key itself here
+
+Conditions:
+  UseGemini: !Equals [!Ref PhotoModel, gemini]
+
+Resources:
+  # ---- Data -----------------------------------------------------------------
+  SchemesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: id, AttributeType: S }]
+      KeySchema: [{ AttributeName: id, KeyType: HASH }]
+
+  FormsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: id, AttributeType: S }]
+      KeySchema: [{ AttributeName: id, KeyType: HASH }]
+      TimeToLiveSpecification: { AttributeName: expires_at, Enabled: true } # 24 hours
+
+  UploadsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      # The app deletes each photo as it reads it. This removes any that were never read.
+      LifecycleConfiguration:
+        Rules: [{ Id: DeleteLeftovers, Status: Enabled, ExpirationInDays: 1 }]
+      CorsConfiguration:
+        CorsRules:
+          - AllowedMethods: [POST]
+            AllowedOrigins: !Ref AllowedOrigins
+            AllowedHeaders: ["*"]
+
+  # ---- The public address ---------------------------------------------------
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      # Limits for everyone together, so nobody can run up the bill.
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 10
+        ThrottlingBurstLimit: 20
+
+  # ---- The Python backend ---------------------------------------------------
+  BackendLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 7
+
+  Backend:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .lambda-build/ # made by backend/scripts/build_lambda.py
+      Handler: app.lambda_handler.handler
+      Runtime: python3.12
+      Architectures: [x86_64]
+      MemorySize: 1024
+      Timeout: 29 # API Gateway gives up after 30
+      LoggingConfig: { LogGroup: !Ref BackendLogs }
+      Environment:
+        Variables:
+          APP_MODE: aws
+          SCHEMES_TABLE: !Ref SchemesTable
+          FORMS_TABLE: !Ref FormsTable
+          UPLOADS_BUCKET: !Ref UploadsBucket
+          CORS_ORIGINS: !Join [",", !Ref AllowedOrigins]
+          BEDROCK_MODEL_ID: !Ref BedrockModelId
+          PHOTO_MODEL: !Ref PhotoModel
+          GEMINI_MODEL_ID: !Ref GeminiModelId
+          GEMINI_KEY_PARAMETER: !Ref GeminiKeyParameter
+      Events:
+        Everything:
+          Type: HttpApi
+          Properties: { ApiId: !Ref Api }
+      # Only what the code uses, and nothing else.
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:Scan
+              Resource: !GetAtt SchemesTable.Arn
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:PutItem]
+              Resource: !GetAtt FormsTable.Arn
+            - Effect: Allow
+              Action: [s3:GetObject, s3:PutObject, s3:DeleteObject]
+              Resource: !Sub "${UploadsBucket.Arn}/uploads/*"
+            - Effect: Allow
+              Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+              Resource:
+                - !Sub "arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${BedrockModelId}"
+                - !Sub "arn:aws:bedrock:*::foundation-model/${BedrockBaseModelId}"
+            - !If
+              - UseGemini
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter${GeminiKeyParameter}"
+              - !Ref AWS::NoValue
+
+Outputs:
+  ApiUrl:
+    Description: The address of the backend
+    Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com"
+  SchemesTableName:
+    Description: For scripts/seed_schemes.py
+    Value: !Ref SchemesTable

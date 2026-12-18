@@ -163,6 +163,11 @@ a { color: var(--primary); }
 .check-inline { display: inline-flex; width: 1.6rem; height: 1.6rem; border-radius: 50%; align-items: center; justify-content: center; border: 2px solid #0b6b2f; color: #0b6b2f; font-weight: 800; margin-right: 0.4rem; }
 a.btn-option { text-decoration: none; }
 
+/* The file input is hidden inside its label, so show keyboard focus on the label. */
+.photo-button { position: relative; margin: 0.5rem 0 1rem; }
+.photo-button:focus-within { outline: 4px solid #f2a900; outline-offset: 2px; }
+.photo-button.is-busy { opacity: 0.55; cursor: wait; }
+
 /* ---------- Filling a form ---------- */
 .container-wide { max-width: 1120px; }
 .form-header h1 { margin-bottom: 0.2rem; }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { checkDocument, fetchSampleDocuments } from "../api.js";
+import { checkDocument, checkPhoto, fetchSampleDocuments } from "../api.js";
 import { pick, t } from "../i18n.js";
+import { preparePhoto } from "../photo.js";
 import { displayValue, setField } from "../profile.js";
 import useQuestions from "../useQuestions.js";
 import LoadError from "./LoadError.jsx";
@@ -16,6 +17,7 @@ export default function DocumentCheck({ lang, profile, setProfile }) {
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
+  const [photoError, setPhotoError] = useState(null); // a key in i18n.js
   // field id -> "document" | "kept" | "skipped"
   const [decided, setDecided] = useState({});
   const [showUnresolved, setShowUnresolved] = useState(false);
@@ -31,15 +33,21 @@ export default function DocumentCheck({ lang, profile, setProfile }) {
 
   const byId = Object.fromEntries(questions.profile.map((q) => [q.id, q]));
 
-  async function read(documentId) {
+  // check gets the profile values and returns the comparison.
+  async function read(check) {
     setBusy(true);
+    setPhotoError(null);
     setDecided({});
     setShowUnresolved(false);
     try {
       const values = Object.fromEntries(Object.entries(profile.fields).map(([k, v]) => [k, v.value]));
-      setResult(await checkDocument(documentId, values));
-    } catch {
-      setError(true);
+      setResult(await check(values));
+    } catch (e) {
+      if (e.photo === "type") setPhotoError("photoWrongType");
+      else if (e.photo === "large" || e.status === 413) setPhotoError("photoTooLarge");
+      else if (e.status === 422 || e.status === 404) setPhotoError("photoUnreadable");
+      else if (e.status === 503) setPhotoError("photoUnavailable");
+      else setPhotoError("networkError");
     } finally {
       setBusy(false);
     }
@@ -55,13 +63,46 @@ export default function DocumentCheck({ lang, profile, setProfile }) {
       <section className="step">
         <h1>{s.documentTitle}</h1>
         <p className="intro">{s.documentIntro}</p>
-        <p className="panel panel-note">
-          <span aria-hidden="true">ⓘ </span>
-          {s.photoComingSoon}
-        </p>
+        <p>{s.photoTips}</p>
+        {samples.samples_only && (
+          <p className="panel panel-note">
+            <strong>
+              <span aria-hidden="true">⚠ </span>
+              {s.photoSamplesOnly}
+            </strong>
+          </p>
+        )}
+        <label className={`btn btn-primary btn-wide photo-button${busy ? " is-busy" : ""}`}>
+          <span aria-hidden="true">📷&nbsp;</span>
+          {busy ? s.reading : s.takePhoto}
+          <input
+            type="file"
+            className="sr-only"
+            accept="image/jpeg,image/png,image/webp"
+            disabled={busy}
+            onChange={(e) => {
+              const file = e.target.files[0];
+              e.target.value = ""; // the same photo can be chosen again
+              if (file) read(async (values) => checkPhoto(await preparePhoto(file), values));
+            }}
+          />
+        </label>
+        {photoError && (
+          <p className="error-inline" role="alert">
+            <span aria-hidden="true">⚠ </span>
+            {s[photoError]}
+          </p>
+        )}
+        {!samples.samples_only && (
+          <p className="panel panel-note">
+            <span aria-hidden="true">ⓘ </span>
+            {samples.reads_photos ? s.photoPrivacy : s.photoLocalOnly}
+          </p>
+        )}
+        <h2>{s.orSample}</h2>
         <div className="button-stack">
-          {samples.map((doc) => (
-            <button key={doc.id} type="button" className="btn btn-outline" disabled={busy} onClick={() => read(doc.id)}>
+          {samples.documents.map((doc) => (
+            <button key={doc.id} type="button" className="btn btn-outline" disabled={busy} onClick={() => read((values) => checkDocument(doc.id, values))}>
               {s.useDocument(pick(doc.title, lang))}
             </button>
           ))}

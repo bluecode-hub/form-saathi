@@ -1,0 +1,13 @@
+# Laptop and tests: pip install -r requirements-dev.txt
+-r requirements.txt
+uvicorn[standard]==0.34.0
+
+# lets Python use `aws login`
+botocore[crt]
+
+# tests. moto stands in for AWS; pypdf reads the PDF back
+pytest==8.3.4
+httpx==0.28.1
+moto[dynamodb,s3]>=5
+pypdf==5.1.0
+uv>=0.9,<1

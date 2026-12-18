@@ -28,3 +28,6 @@ uploads/
 !.vscode/extensions.json
 .DS_Store
 Thumbs.db
+
+# Lambda package made by scripts/build_lambda.py
+.lambda-build/
