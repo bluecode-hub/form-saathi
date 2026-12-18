@@ -1,0 +1,173 @@
+{
+  "schemes": [
+    {
+      "id": "csss",
+      "category": "student",
+      "short_name": {
+        "en": "CSSS Scholarship",
+        "hi": "CSSS छात्रवृत्ति"
+      },
+      "name": {
+        "en": "PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS)",
+        "hi": "PM-USP कॉलेज और विश्वविद्यालय छात्रों के लिए केंद्रीय क्षेत्र छात्रवृत्ति योजना (CSSS)"
+      },
+      "summary": {
+        "en": "For students who did very well in Class 12 and are now in a regular degree course.",
+        "hi": "उन छात्रों के लिए जिनके कक्षा 12 में बहुत अच्छे अंक आए और जो अब रेगुलर डिग्री कोर्स में पढ़ रहे हैं।"
+      },
+      "benefit": {
+        "en": "Rs 12,000 a year for the first three years of graduation",
+        "hi": "ग्रेजुएशन के पहले तीन साल तक हर साल 12,000 रुपये"
+      },
+      "rules": [
+        {
+          "en": "Scored above the 80th percentile of your stream in your Class 12 board",
+          "hi": "कक्षा 12 बोर्ड में अपनी स्ट्रीम में 80वें पर्सेंटाइल से ऊपर अंक आए हों"
+        },
+        {
+          "en": "Studying a regular degree course (not distance or correspondence)",
+          "hi": "रेगुलर डिग्री कोर्स में पढ़ाई (दूरस्थ या पत्राचार नहीं)"
+        },
+        {
+          "en": "Family income up to Rs 4,50,000 a year",
+          "hi": "परिवार की सालाना आय 4,50,000 रुपये तक हो"
+        },
+        {
+          "en": "Not getting any other scholarship or fee waiver",
+          "hi": "कोई दूसरी छात्रवृत्ति या फ़ीस माफ़ी न मिल रही हो"
+        }
+      ],
+      "notes": [
+        {
+          "en": "80th percentile is not the same as 80% marks. It means you scored more than 80 out of every 100 students in your stream and board. Your board publishes the cut-off marks. If you do not know, you can answer \"Not sure\".",
+          "hi": "80वाँ पर्सेंटाइल और 80% अंक एक बात नहीं है। इसका मतलब है कि आपकी स्ट्रीम और बोर्ड में हर 100 में से 80 छात्रों से ज़्यादा अंक आए। आपका बोर्ड इसके कट-ऑफ़ अंक बताता है। पता न हो तो \"पता नहीं\" चुन सकते हैं।"
+        }
+      ],
+      "how_to_apply": {
+        "en": "Apply online on the National Scholarship Portal with your own One Time Registration (OTR).",
+        "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP) पर अपने वन टाइम रजिस्ट्रेशन (OTR) से ऑनलाइन आवेदन करें।"
+      },
+      "last_date": "2026-12-31",
+      "apply_url": "https://scholarships.gov.in/",
+      "details_url": "https://www.myscheme.gov.in/schemes/csss-cus",
+      "help_url": "https://scholarships.gov.in/nsphelpdesk",
+      "help_text": {
+        "en": "Use the National Scholarship Portal help desk.",
+        "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल के हेल्पडेस्क से मदद लें।"
+      },
+      "checked_on": "2026-12-17",
+      "form_filling": true
+    },
+    {
+      "id": "pragati",
+      "category": "student",
+      "short_name": {
+        "en": "Pragati Scholarship for Girls",
+        "hi": "प्रगति छात्रवृत्ति (लड़कियों के लिए)"
+      },
+      "name": {
+        "en": "AICTE Pragati Scholarship for Girls (Degree)",
+        "hi": "AICTE प्रगति छात्रवृत्ति लड़कियों के लिए (डिग्री)"
+      },
+      "summary": {
+        "en": "For girls who have just joined a technical degree course at an AICTE-approved college.",
+        "hi": "उन लड़कियों के लिए जिन्होंने AICTE से मान्यता प्राप्त कॉलेज में तकनीकी डिग्री कोर्स में अभी दाख़िला लिया है।"
+      },
+      "benefit": {
+        "en": "Rs 50,000 for each year of study",
+        "hi": "पढ़ाई के हर साल 50,000 रुपये"
+      },
+      "rules": [
+        {
+          "en": "The student is a girl",
+          "hi": "छात्रा (लड़की) हो"
+        },
+        {
+          "en": "Studying at an AICTE-approved institution",
+          "hi": "AICTE से मान्यता प्राप्त संस्थान में पढ़ाई हो"
+        },
+        {
+          "en": "In the first year, or the second year by lateral entry",
+          "hi": "पहले साल में, या लेटरल एंट्री से दूसरे साल में हो"
+        },
+        {
+          "en": "At most two girls in one family can get it",
+          "hi": "एक परिवार की ज़्यादा से ज़्यादा दो लड़कियों को मिल सकती है"
+        },
+        {
+          "en": "Family income not more than Rs 8,00,000 a year",
+          "hi": "परिवार की सालाना आय 8,00,000 रुपये से ज़्यादा न हो"
+        }
+      ],
+      "notes": [],
+      "how_to_apply": {
+        "en": "Apply online on the National Scholarship Portal with your own One Time Registration (OTR).",
+        "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP) पर अपने वन टाइम रजिस्ट्रेशन (OTR) से ऑनलाइन आवेदन करें।"
+      },
+      "last_date": "2026-12-31",
+      "apply_url": "https://scholarships.gov.in/",
+      "details_url": "https://www.myscheme.gov.in/schemes/psgs-deg",
+      "help_url": "https://scholarships.gov.in/nsphelpdesk",
+      "help_text": {
+        "en": "Use the National Scholarship Portal help desk.",
+        "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल के हेल्पडेस्क से मदद लें।"
+      },
+      "checked_on": "2026-12-17",
+      "form_filling": true
+    },
+    {
+      "id": "ignoaps",
+      "category": "old_age",
+      "short_name": {
+        "en": "Old Age Pension",
+        "hi": "वृद्धावस्था पेंशन"
+      },
+      "name": {
+        "en": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS)",
+        "hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना (IGNOAPS)"
+      },
+      "summary": {
+        "en": "A monthly pension for people aged 60 or above from families below the poverty line.",
+        "hi": "60 साल या उससे ज़्यादा उम्र के लोगों के लिए हर महीने पेंशन, जिनका परिवार गरीबी रेखा से नीचे (BPL) है।"
+      },
+      "benefit": {
+        "en": "Central share of Rs 200 a month, and Rs 500 a month from age 80. Your state may add more.",
+        "hi": "केंद्र सरकार का हिस्सा 200 रुपये महीना, और 80 साल की उम्र से 500 रुपये महीना। आपका राज्य इसमें और पैसे जोड़ सकता है।"
+      },
+      "rules": [
+        {
+          "en": "Aged 60 or above",
+          "hi": "उम्र 60 साल या उससे ज़्यादा हो"
+        },
+        {
+          "en": "Family is below the poverty line (BPL)",
+          "hi": "परिवार गरीबी रेखा से नीचे (BPL) हो"
+        }
+      ],
+      "notes": [
+        {
+          "en": "The form and the steps are different in each state.",
+          "hi": "फ़ॉर्म और आवेदन का तरीका हर राज्य में अलग होता है।"
+        }
+      ],
+      "how_to_apply": {
+        "en": "Apply through your Gram Panchayat, Block or Social Welfare office. Some states also take applications online.",
+        "hi": "अपनी ग्राम पंचायत, ब्लॉक या समाज कल्याण कार्यालय के ज़रिए आवेदन करें। कुछ राज्यों में ऑनलाइन आवेदन भी होता है।"
+      },
+      "last_date": null,
+      "last_date_note": {
+        "en": "No last date found. Ask your local office.",
+        "hi": "कोई आख़िरी तारीख़ नहीं मिली। अपने स्थानीय कार्यालय से पूछें।"
+      },
+      "apply_url": null,
+      "details_url": "https://www.myscheme.gov.in/schemes/nsap-ignoaps",
+      "help_url": null,
+      "help_text": {
+        "en": "Ask your Gram Panchayat, Block or Social Welfare office.",
+        "hi": "अपनी ग्राम पंचायत, ब्लॉक या समाज कल्याण कार्यालय से पूछें।"
+      },
+      "checked_on": "2026-12-17",
+      "form_filling": true
+    }
+  ]
+}

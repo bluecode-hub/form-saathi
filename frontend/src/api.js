@@ -1,0 +1,64 @@
+// All calls to the backend go through here.
+// VITE_API_BASE is empty locally (Vite passes /api on to FastAPI)
+// and will be the API Gateway address once the app is online.
+const API_BASE = import.meta.env.VITE_API_BASE ?? "";
+
+async function request(path, options) {
+  let res;
+  try {
+    res = await fetch(`${API_BASE}${path}`, options);
+  } catch {
+    const err = new Error("network");
+    err.network = true;
+    throw err;
+  }
+  if (!res.ok) {
+    const err = new Error(`HTTP ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  return res.json();
+}
+
+// Answers go in the body of a POST, never in the address.
+const post = (path, body) =>
+  request(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+
+export const fetchSchemes = () => request("/api/schemes").then((d) => d.schemes);
+export const fetchScheme = (id) => request(`/api/schemes/${encodeURIComponent(id)}`);
+
+let questionsPromise = null;
+export function fetchQuestions() {
+  if (!questionsPromise) {
+    questionsPromise = request("/api/questions").catch((e) => {
+      questionsPromise = null; // allow a retry
+      throw e;
+    });
+  }
+  return questionsPromise;
+}
+
+export const parseAnswer = (questionId, text, englishOnly = false) =>
+  post("/api/parse", { question_id: questionId, text, english_only: englishOnly });
+export const matchProfile = (profile, schemeAnswers = {}) =>
+  post("/api/match", { profile, scheme_answers: schemeAnswers });
+
+export const fetchSampleDocuments = () => request("/api/documents/samples").then((d) => d.documents);
+export const checkDocument = (documentId, profile) =>
+  post("/api/documents/check", { document_id: documentId, profile });
+
+export const createForm = (schemeId, profile, schemeAnswers) =>
+  post("/api/forms", { scheme_id: schemeId, profile, scheme_answers: schemeAnswers });
+export const fetchForm = (formId) => request(`/api/forms/${encodeURIComponent(formId)}`);
+export const saveFormAnswer = (formId, fieldId, value) =>
+  request(`/api/forms/${encodeURIComponent(formId)}/answers`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ field_id: fieldId, value }),
+  });
+export const pdfUrl = (formId) => `${API_BASE}/api/forms/${encodeURIComponent(formId)}/pdf`;
+export const submitPractice = (formId) => post(`/api/forms/${encodeURIComponent(formId)}/practice`, {});

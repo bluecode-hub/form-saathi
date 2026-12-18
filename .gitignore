@@ -1,0 +1,30 @@
+# secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+.aws/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# SAM
+.aws-sam/
+samconfig.toml
+
+# uploads and real documents: never commit
+uploads/
+*.local.*
+
+# editors and OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db

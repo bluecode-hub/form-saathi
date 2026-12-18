@@ -1,0 +1,184 @@
+"""Form Saathi API.
+
+Run locally from the backend folder:
+    uvicorn app.main:app --reload
+
+Answers are sent in the body of POST requests, never in the address,
+and are never written to logs. The backend does not store the profile:
+it lives only on the person's own device.
+"""
+
+from datetime import date, datetime, timedelta, timezone
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
+from pydantic import BaseModel, Field, ValidationError
+
+from . import eligibility
+from . import forms
+from .config import get_settings
+from .documents import SampleDocumentReader, check_document
+from .parsing import parse_answer
+from .pdf import render_answer_sheet
+from .questions import PROFILE_QUESTIONS, SCHEME_QUESTIONS, find_question
+from .schemes import make_scheme_store
+from .validation import ENGLISH_ONLY_ERROR, needs_english
+
+IST = timezone(timedelta(hours=5, minutes=30))
+
+settings = get_settings()
+store = make_scheme_store(settings)
+form_store = forms.make_form_store(settings)
+document_reader = SampleDocumentReader()
+
+app = FastAPI(title="Form Saathi API")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=list(settings.cors_origins),
+    allow_methods=["GET", "POST", "PUT"],
+    allow_headers=["*"],
+)
+
+
+def today_in_india() -> date:
+    return datetime.now(IST).date()
+
+
+@app.get("/api/health")
+def health() -> dict:
+    return {"status": "ok", "mode": settings.app_mode}
+
+
+@app.get("/api/schemes")
+def list_schemes() -> dict:
+    return {"schemes": [s.summary_view() for s in store.list()]}
+
+
+@app.get("/api/schemes/{scheme_id}")
+def get_scheme(scheme_id: str) -> dict:
+    scheme = store.get(scheme_id)
+    if scheme is None:
+        raise HTTPException(status_code=404, detail="scheme_not_found")
+    return scheme.model_dump(mode="json")
+
+
+@app.get("/api/questions")
+def get_questions() -> dict:
+    return {"profile": PROFILE_QUESTIONS, "schemes": SCHEME_QUESTIONS}
+
+
+class ParseRequest(BaseModel):
+    question_id: str = Field(max_length=60)
+    text: str = Field(max_length=500)
+    english_only: bool = False
+
+
+@app.post("/api/parse")
+def parse(req: ParseRequest) -> dict:
+    question = find_question(req.question_id)
+    if question is None:
+        raise HTTPException(status_code=404, detail="question_not_found")
+    result = parse_answer(question["type"], req.text, today_in_india())
+    if req.english_only and result.ok and needs_english(question["type"], result.value):
+        return {"ok": False, "error": ENGLISH_ONLY_ERROR}
+    return result.to_dict()
+
+
+class MatchRequest(BaseModel):
+    profile: dict = {}
+    scheme_answers: dict[str, dict] = {}
+
+
+@app.post("/api/match")
+def match(req: MatchRequest) -> dict:
+    ids = [s.id for s in store.list()]
+    try:
+        return eligibility.match_all(ids, req.profile, req.scheme_answers, today_in_india())
+    except ValidationError as e:
+        fields = [".".join(str(x) for x in err["loc"]) for err in e.errors()]
+        raise HTTPException(status_code=422, detail={"invalid_fields": fields}) from None
+
+
+# ---------------------------------------------------------------- documents
+
+@app.get("/api/documents/samples")
+def document_samples() -> dict:
+    return {"documents": document_reader.list()}
+
+
+class DocumentCheckRequest(BaseModel):
+    document_id: str = Field(max_length=60)
+    profile: dict = {}
+
+
+@app.post("/api/documents/check")
+def document_check(req: DocumentCheckRequest) -> dict:
+    doc = document_reader.read(req.document_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail="document_not_found")
+    fields = check_document(doc["fields"], req.profile, today_in_india())
+    return {"document": {"id": req.document_id, "kind": doc["kind"], "title": doc["title"]}, "fields": fields}
+
+
+# ---------------------------------------------------------------- forms
+
+class NewFormRequest(BaseModel):
+    scheme_id: str = Field(max_length=40)
+    profile: dict[str, dict] = Field(default={}, max_length=60)
+    scheme_answers: dict[str, dict] = Field(default={}, max_length=20)
+
+
+class AnswerRequest(BaseModel):
+    field_id: str = Field(max_length=60)
+    value: str | int | None
+
+
+def _load_form(form_id: str) -> dict:
+    form = form_store.get(form_id)
+    if form is None:
+        raise HTTPException(status_code=404, detail="form_not_found")
+    return form
+
+
+@app.post("/api/forms")
+def create_form(req: NewFormRequest) -> dict:
+    if req.scheme_id not in forms.FORM_FIELDS or store.get(req.scheme_id) is None:
+        raise HTTPException(status_code=404, detail="scheme_not_found")
+    form = forms.new_form(req.scheme_id, req.profile, req.scheme_answers, today_in_india())
+    form_store.save(form)
+    return forms.form_view(form, today_in_india())
+
+
+@app.get("/api/forms/{form_id}")
+def get_form(form_id: str) -> dict:
+    return forms.form_view(_load_form(form_id), today_in_india())
+
+
+@app.put("/api/forms/{form_id}/answers")
+def answer(form_id: str, req: AnswerRequest) -> dict:
+    form = _load_form(form_id)
+    error = forms.set_answer(form, req.field_id, req.value, today_in_india())
+    if error:
+        return {"ok": False, "error": error}
+    form_store.save(form)
+    return {"ok": True, "form": forms.form_view(form, today_in_india())}
+
+
+@app.get("/api/forms/{form_id}/pdf")
+def answer_sheet(form_id: str) -> Response:
+    form = _load_form(form_id)
+    today = today_in_india()
+    pdf = render_answer_sheet(forms.form_view(form, today), store.get(form["scheme_id"]), today)
+    filename = f"form-saathi-{form['scheme_id']}-answer-sheet.pdf"
+    return Response(pdf, media_type="application/pdf",
+                    headers={"Content-Disposition": f'attachment; filename="{filename}"',
+                             "Cache-Control": "no-store"})
+
+
+@app.post("/api/forms/{form_id}/practice")
+def practice(form_id: str) -> dict:
+    """The practice application. Nothing is sent anywhere."""
+    _load_form(form_id)
+    return {"demo": True, "reference": forms.demo_reference(),
+            "message": {"en": "DEMO. Nothing is sent.", "hi": "डेमो। कुछ भी नहीं भेजा जाता।"}}
