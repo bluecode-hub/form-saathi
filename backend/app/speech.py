@@ -22,6 +22,8 @@ PHRASES = {
               "hi": "माफ़ कीजिए, समझ में नहीं आया। कृपया दोबारा बोलें, या लिखें।"},
     "yes_no": {"en": "Please say yes or no.", "hi": "कृपया हाँ या नहीं बोलें।"},
     "retry": {"en": "All right. Please say it again.", "hi": "ठीक है। कृपया फिर से बोलें।"},
+    "search": {"en": "Which scheme are you looking for? You can say the name of your state too.",
+               "hi": "आप कौन-सी योजना खोज रहे हैं? आप अपने राज्य का नाम भी बोल सकते हैं।"},
     "about": {"en": "Tell me about yourself. For example: your name, your date of birth, "
                     "what you study, and your family's income in a year.",
               "hi": "अपने बारे में बताइए। जैसे: आपका नाम, जन्म तिथि, आप क्या पढ़ते हैं, "

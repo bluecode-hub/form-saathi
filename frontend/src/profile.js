@@ -3,7 +3,8 @@
 //
 // Shape: {
 //   consent: true | false | null,
-//   fields: { [id]: { value, source, updated_at } },            source: "typed" | "about" | "document:<kind>" | "form:<scheme>"
+//   fields: { [id]: { value, hi, source, updated_at } },          source: "typed" | "about" | "document:<kind>" | "form:<scheme>"
+//     hi: how they gave it in Hindi. "value" is then the English spelling, for the forms.
 //   schemeAnswers: { [scheme]: { [question]: { value, updated_at } } }
 // }
 //   consent null  = not asked yet
@@ -44,11 +45,24 @@ export function deleteSavedProfile() {
   localStorage.removeItem(KEY);
 }
 
-export function setField(profile, id, value, source = "typed") {
+export function setField(profile, id, value, source = "typed", hindi) {
   return {
     ...profile,
-    fields: { ...profile.fields, [id]: { value, source, updated_at: new Date().toISOString() } },
+    fields: { ...profile.fields, [id]: { value, ...(hindi && { hi: hindi }), source, updated_at: new Date().toISOString() } },
   };
+}
+
+export const isHindi = (value) => typeof value === "string" && /[\u0900-\u097F]/.test(value);
+
+/** Only the spelling is new, so where the answer came from and its date stay the same. */
+export function setEnglishSpelling(profile, id, latin) {
+  const old = profile.fields[id];
+  return { ...profile, fields: { ...profile.fields, [id]: { ...old, value: latin, hi: old.value } } };
+}
+
+export function shownName(profile, lang) {
+  const name = profile.fields.name;
+  return (lang === "hi" && name?.hi) || name?.value;
 }
 
 export function isVisible(question, fields) {
@@ -110,13 +124,24 @@ export function setSchemeAnswer(profile, schemeId, questionId, value) {
   };
 }
 
-/** Scheme answers as plain values, for matching. */
-export function schemeAnswerValues(profile) {
+/**
+ * Scheme answers by question. The same question id means the same question in every
+ * scheme, so "Is your college approved by AICTE?" is asked once. The newest answer counts.
+ */
+export function sharedAnswers(profile) {
   const out = {};
-  for (const [scheme, answers] of Object.entries(profile.schemeAnswers || {})) {
-    out[scheme] = Object.fromEntries(Object.entries(answers).map(([k, v]) => [k, v.value]));
+  for (const answers of Object.values(profile.schemeAnswers || {})) {
+    for (const [id, a] of Object.entries(answers)) {
+      if (!out[id] || a.updated_at > out[id].updated_at) out[id] = a;
+    }
   }
   return out;
+}
+
+/** Scheme answers as plain values for these schemes, for matching. */
+export function schemeAnswerValues(profile, schemeIds) {
+  const values = Object.fromEntries(Object.entries(sharedAnswers(profile)).map(([k, v]) => [k, v.value]));
+  return Object.fromEntries(schemeIds.map((id) => [id, values]));
 }
 
 /**

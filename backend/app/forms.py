@@ -24,12 +24,17 @@ from .validation import ENGLISH_ONLY_ERROR, INVALID_ERROR, clean_value, needs_en
 FORM_TTL_SECONDS = 24 * 60 * 60
 
 COMMON = ["name", "guardian_name", "dob", "gender", "mobile", "address", "pin"]
-STUDENT = ["is_student", "income", "college", "course", "year"]
+STUDENT = ["is_student", "income", "college", "course", "year", "class12_year"]
 
 FORM_FIELDS = {
     "csss": COMMON + STUDENT + ["csss.above_80_percentile", "csss.regular_degree", "csss.other_scholarship"],
     "pragati": COMMON + STUDENT + ["pragati.aicte_approved", "pragati.lateral_entry", "pragati.girls_in_family"],
     "ignoaps": COMMON + ["bpl"],
+    "pms-sc": COMMON + STUDENT + ["category"],
+    "pms-st": COMMON + STUDENT + ["category"],
+    "pms-obc": COMMON + STUDENT + ["category"],
+    "saksham": COMMON + STUDENT + ["disability", "saksham.aicte_approved", "saksham.lateral_entry"],
+    "swanath": COMMON + STUDENT + ["swanath.parent_loss", "swanath.aicte_approved", "swanath.other_scholarship"],
 }
 
 

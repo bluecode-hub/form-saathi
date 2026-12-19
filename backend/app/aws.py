@@ -21,6 +21,7 @@ import boto3
 from botocore.config import Config
 from botocore.exceptions import BotoCoreError, ClientError
 
+from .browse import BrowseScheme
 from .forms import FORM_TTL_SECONDS
 from .schemes import Scheme
 from .uploads import MAX_UPLOAD_BYTES, UPLOAD_TTL_SECONDS, is_upload_id
@@ -41,7 +42,9 @@ class DynamoSchemeStore:
     def __init__(self, table_name: str, region: str, clock=time.time):
         self._table, self._clock = _table(table_name, region), clock
         self._schemes: dict[str, Scheme] = {}
+        self._browse: dict[str, BrowseScheme] = {}
         self._loaded_at = None
+        self.browse = _DynamoBrowse(self)
 
     def _load(self) -> dict[str, Scheme]:
         if not self._schemes or self._clock() - self._loaded_at > self.CACHE_SECONDS:
@@ -51,7 +54,9 @@ class DynamoSchemeStore:
                 page = self._table.scan(ExclusiveStartKey=page["LastEvaluatedKey"])
                 items += page["Items"]
             items.sort(key=lambda i: int(i["position"]))
-            self._schemes = {i["id"]: Scheme.model_validate_json(i["data"]) for i in items}
+            browse = [i for i in items if i.get("kind") == "browse"]
+            self._schemes = {i["id"]: Scheme.model_validate_json(i["data"]) for i in items if i.get("kind") != "browse"}
+            self._browse = {i["id"]: BrowseScheme.model_validate_json(i["data"]) for i in browse}
             self._loaded_at = self._clock()
         return self._schemes
 
@@ -61,11 +66,35 @@ class DynamoSchemeStore:
     def get(self, scheme_id: str) -> Scheme | None:
         return self._load().get(scheme_id)
 
-    def seed(self, schemes: list[Scheme]) -> None:
+    def seed(self, schemes: list[Scheme], browse: list[BrowseScheme] = ()) -> None:
         with self._table.batch_writer() as batch:
             for position, s in enumerate(schemes):
                 batch.put_item(Item={"id": s.id, "position": position, "data": s.model_dump_json()})
+            for position, s in enumerate(browse):
+                batch.put_item(Item={"id": s.id, "position": position, "kind": "browse", "data": s.model_dump_json()})
+        # Remove schemes that are no longer in our files.
+        wanted = {s.id for s in [*schemes, *browse]}
         self._schemes = {}
+        self._load()
+        with self._table.batch_writer() as batch:
+            for old in (self._schemes.keys() | self._browse.keys()) - wanted:
+                batch.delete_item(Key={"id": old})
+        self._schemes = {}
+
+
+class _DynamoBrowse:
+    """The schemes that are only for reading, from the same table and the same 5-minute memory."""
+
+    def __init__(self, store: DynamoSchemeStore):
+        self._store = store
+
+    def list(self) -> list[BrowseScheme]:
+        self._store._load()
+        return list(self._store._browse.values())
+
+    def get(self, scheme_id: str) -> BrowseScheme | None:
+        self._store._load()
+        return self._store._browse.get(scheme_id)
 
 
 class DynamoFormStore:

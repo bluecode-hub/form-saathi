@@ -25,6 +25,14 @@
           "hi": "कक्षा 12 बोर्ड में अपनी स्ट्रीम में 80वें पर्सेंटाइल से ऊपर अंक आए हों"
         },
         {
+          "en": "In the first year of the course. Students who already get it renew it on the portal",
+          "hi": "कोर्स के पहले साल में हों। जिन्हें यह पहले से मिल रही है, वे पोर्टल पर रिन्यू करें"
+        },
+        {
+          "en": "Passed Class 12 in 2026, with no gap year",
+          "hi": "2026 में कक्षा 12 पास की हो, बीच में कोई गैप न हो"
+        },
+        {
           "en": "Studying a regular degree course (not distance or correspondence)",
           "hi": "रेगुलर डिग्री कोर्स में पढ़ाई (दूरस्थ या पत्राचार नहीं)"
         },
@@ -33,14 +41,18 @@
           "hi": "परिवार की सालाना आय 4,50,000 रुपये तक हो"
         },
         {
-          "en": "Not getting any other scholarship or fee waiver",
-          "hi": "कोई दूसरी छात्रवृत्ति या फ़ीस माफ़ी न मिल रही हो"
+          "en": "Not getting another merit scholarship or a fee waiver",
+          "hi": "कोई दूसरी मेरिट छात्रवृत्ति या फ़ीस माफ़ी न मिल रही हो"
         }
       ],
       "notes": [
         {
           "en": "80th percentile is not the same as 80% marks. It means you scored more than 80 out of every 100 students in your stream and board. Your board publishes the cut-off marks. If you do not know, you can answer \"Not sure\".",
           "hi": "80वाँ पर्सेंटाइल और 80% अंक एक बात नहीं है। इसका मतलब है कि आपकी स्ट्रीम और बोर्ड में हर 100 में से 80 छात्रों से ज़्यादा अंक आए। आपका बोर्ड इसके कट-ऑफ़ अंक बताता है। पता न हो तो \"पता नहीं\" चुन सकते हैं।"
+        },
+        {
+          "en": "From 2026-27 you can get only one merit scholarship. CSSS and Pragati are both merit scholarships, so you cannot get both. Welfare scholarships may still be allowed: ask the help desk.",
+          "hi": "2026-27 से सिर्फ़ एक मेरिट छात्रवृत्ति मिल सकती है। CSSS और प्रगति दोनों मेरिट छात्रवृत्ति हैं, इसलिए दोनों साथ में नहीं मिल सकतीं। कल्याण (वेलफ़ेयर) छात्रवृत्ति शायद मिल सकती है: हेल्पडेस्क से पूछें।"
         }
       ],
       "how_to_apply": {
@@ -55,7 +67,7 @@
         "en": "Use the National Scholarship Portal help desk.",
         "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल के हेल्पडेस्क से मदद लें।"
       },
-      "checked_on": "2026-12-17",
+      "checked_on": "2026-12-18",
       "form_filling": true
     },
     {
@@ -91,6 +103,10 @@
           "hi": "पहले साल में, या लेटरल एंट्री से दूसरे साल में हो"
         },
         {
+          "en": "At most 2 years between passing Class 12 (or a diploma) and joining the course",
+          "hi": "कक्षा 12 (या डिप्लोमा) पास करने और दाख़िले के बीच ज़्यादा से ज़्यादा 2 साल का गैप हो"
+        },
+        {
           "en": "At most two girls in one family can get it",
           "hi": "एक परिवार की ज़्यादा से ज़्यादा दो लड़कियों को मिल सकती है"
         },
@@ -99,7 +115,12 @@
           "hi": "परिवार की सालाना आय 8,00,000 रुपये से ज़्यादा न हो"
         }
       ],
-      "notes": [],
+      "notes": [
+        {
+          "en": "From 2026-27 you can get only one merit scholarship. CSSS and Pragati are both merit scholarships, so you cannot get both. Welfare scholarships may still be allowed: ask the help desk.",
+          "hi": "2026-27 से सिर्फ़ एक मेरिट छात्रवृत्ति मिल सकती है। CSSS और प्रगति दोनों मेरिट छात्रवृत्ति हैं, इसलिए दोनों साथ में नहीं मिल सकतीं। कल्याण (वेलफ़ेयर) छात्रवृत्ति शायद मिल सकती है: हेल्पडेस्क से पूछें।"
+        }
+      ],
       "how_to_apply": {
         "en": "Apply online on the National Scholarship Portal with your own One Time Registration (OTR).",
         "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP) पर अपने वन टाइम रजिस्ट्रेशन (OTR) से ऑनलाइन आवेदन करें।"
@@ -167,6 +188,304 @@
         "hi": "अपनी ग्राम पंचायत, ब्लॉक या समाज कल्याण कार्यालय से पूछें।"
       },
       "checked_on": "2026-12-17",
+      "form_filling": true
+    },
+    {
+      "id": "pms-sc",
+      "category": "student",
+      "short_name": {
+        "en": "Post-Matric Scholarship (SC)",
+        "hi": "पोस्ट-मैट्रिक छात्रवृत्ति (SC)"
+      },
+      "name": {
+        "en": "Post-Matric Scholarship for SC Students",
+        "hi": "SC विद्यार्थियों के लिए पोस्ट-मैट्रिक छात्रवृत्ति"
+      },
+      "summary": {
+        "en": "For SC students studying after Class 10.",
+        "hi": "कक्षा 10 के बाद पढ़ रहे SC विद्यार्थियों के लिए।"
+      },
+      "benefit": {
+        "en": "Course fees and a yearly allowance. The amount depends on your course",
+        "hi": "कोर्स की फ़ीस और सालाना भत्ता। रकम आपके कोर्स पर निर्भर है"
+      },
+      "rules": [
+        {
+          "en": "Belongs to a Scheduled Caste (SC)",
+          "hi": "अनुसूचित जाति (SC) से हों"
+        },
+        {
+          "en": "Studying in a recognised college or university",
+          "hi": "मान्यता प्राप्त कॉलेज या विश्वविद्यालय में पढ़ाई हो"
+        },
+        {
+          "en": "Family income not more than Rs 2,50,000 a year",
+          "hi": "परिवार की सालाना आय 2,50,000 रुपये से ज़्यादा न हो"
+        }
+      ],
+      "notes": [
+        {
+          "en": "These details are from a public dataset and may be old. Check them on the official page before you apply.",
+          "hi": "यह जानकारी एक सार्वजनिक डेटासेट से है और पुरानी हो सकती है। आवेदन से पहले आधिकारिक पेज पर जाँच लें।"
+        }
+      ],
+      "how_to_apply": {
+        "en": "Apply online on the National Scholarship Portal, or on your state's scholarship portal. Your state decides which one.",
+        "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP) या अपने राज्य के छात्रवृत्ति पोर्टल पर ऑनलाइन आवेदन करें। कौन-सा पोर्टल होगा, यह राज्य तय करता है।"
+      },
+      "last_date": null,
+      "last_date_note": {
+        "en": "Check the official page",
+        "hi": "आधिकारिक पेज पर देखें"
+      },
+      "apply_url": "https://scholarships.gov.in/",
+      "details_url": "https://www.myscheme.gov.in/schemes/pmsfss",
+      "help_url": "https://scholarships.gov.in/nsphelpdesk",
+      "help_text": {
+        "en": "Use the National Scholarship Portal help desk.",
+        "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल के हेल्पडेस्क से मदद लें।"
+      },
+      "checked_on": null,
+      "form_filling": true
+    },
+    {
+      "id": "pms-st",
+      "category": "student",
+      "short_name": {
+        "en": "Post-Matric Scholarship (ST)",
+        "hi": "पोस्ट-मैट्रिक छात्रवृत्ति (ST)"
+      },
+      "name": {
+        "en": "Post-Matric Scholarship for ST Students",
+        "hi": "ST विद्यार्थियों के लिए पोस्ट-मैट्रिक छात्रवृत्ति"
+      },
+      "summary": {
+        "en": "For ST students studying after Class 10.",
+        "hi": "कक्षा 10 के बाद पढ़ रहे ST विद्यार्थियों के लिए।"
+      },
+      "benefit": {
+        "en": "Course fees and a yearly allowance. The amount depends on your course",
+        "hi": "कोर्स की फ़ीस और सालाना भत्ता। रकम आपके कोर्स पर निर्भर है"
+      },
+      "rules": [
+        {
+          "en": "Belongs to a Scheduled Tribe (ST)",
+          "hi": "अनुसूचित जनजाति (ST) से हों"
+        },
+        {
+          "en": "Studying in a recognised college or university",
+          "hi": "मान्यता प्राप्त कॉलेज या विश्वविद्यालय में पढ़ाई हो"
+        },
+        {
+          "en": "Family income not more than Rs 2,50,000 a year",
+          "hi": "परिवार की सालाना आय 2,50,000 रुपये से ज़्यादा न हो"
+        }
+      ],
+      "notes": [
+        {
+          "en": "These details are from a public dataset and may be old. Check them on the official page before you apply.",
+          "hi": "यह जानकारी एक सार्वजनिक डेटासेट से है और पुरानी हो सकती है। आवेदन से पहले आधिकारिक पेज पर जाँच लें।"
+        }
+      ],
+      "how_to_apply": {
+        "en": "Apply online on the National Scholarship Portal, or on your state's scholarship portal. Your state decides which one.",
+        "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP) या अपने राज्य के छात्रवृत्ति पोर्टल पर ऑनलाइन आवेदन करें। कौन-सा पोर्टल होगा, यह राज्य तय करता है।"
+      },
+      "last_date": null,
+      "last_date_note": {
+        "en": "Check the official page",
+        "hi": "आधिकारिक पेज पर देखें"
+      },
+      "apply_url": "https://scholarships.gov.in/",
+      "details_url": "https://www.myscheme.gov.in/schemes/post-st",
+      "help_url": "https://scholarships.gov.in/nsphelpdesk",
+      "help_text": {
+        "en": "Use the National Scholarship Portal help desk.",
+        "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल के हेल्पडेस्क से मदद लें।"
+      },
+      "checked_on": null,
+      "form_filling": true
+    },
+    {
+      "id": "pms-obc",
+      "category": "student",
+      "short_name": {
+        "en": "Post-Matric Scholarship (OBC, EBC, DNT)",
+        "hi": "पोस्ट-मैट्रिक छात्रवृत्ति (OBC, EBC, DNT)"
+      },
+      "name": {
+        "en": "PM-YASASVI Post-Matric Scholarship for OBC, EBC and DNT Students",
+        "hi": "OBC, EBC और DNT विद्यार्थियों के लिए PM-YASASVI पोस्ट-मैट्रिक छात्रवृत्ति"
+      },
+      "summary": {
+        "en": "For OBC, EBC and DNT students studying after Class 10.",
+        "hi": "कक्षा 10 के बाद पढ़ रहे OBC, EBC और DNT विद्यार्थियों के लिए।"
+      },
+      "benefit": {
+        "en": "Course fees and a yearly allowance. The amount depends on your course",
+        "hi": "कोर्स की फ़ीस और सालाना भत्ता। रकम आपके कोर्स पर निर्भर है"
+      },
+      "rules": [
+        {
+          "en": "Belongs to OBC, EBC or DNT",
+          "hi": "OBC, EBC या DNT वर्ग से हों"
+        },
+        {
+          "en": "Studying in a recognised college or university",
+          "hi": "मान्यता प्राप्त कॉलेज या विश्वविद्यालय में पढ़ाई हो"
+        },
+        {
+          "en": "Family income not more than Rs 2,50,000 a year",
+          "hi": "परिवार की सालाना आय 2,50,000 रुपये से ज़्यादा न हो"
+        }
+      ],
+      "notes": [
+        {
+          "en": "These details are from a public dataset and may be old. Check them on the official page before you apply.",
+          "hi": "यह जानकारी एक सार्वजनिक डेटासेट से है और पुरानी हो सकती है। आवेदन से पहले आधिकारिक पेज पर जाँच लें।"
+        }
+      ],
+      "how_to_apply": {
+        "en": "Apply online on the National Scholarship Portal, or on your state's scholarship portal. Your state decides which one.",
+        "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP) या अपने राज्य के छात्रवृत्ति पोर्टल पर ऑनलाइन आवेदन करें। कौन-सा पोर्टल होगा, यह राज्य तय करता है।"
+      },
+      "last_date": null,
+      "last_date_note": {
+        "en": "Check the official page",
+        "hi": "आधिकारिक पेज पर देखें"
+      },
+      "apply_url": "https://scholarships.gov.in/",
+      "details_url": "https://www.myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts",
+      "help_url": "https://scholarships.gov.in/nsphelpdesk",
+      "help_text": {
+        "en": "Use the National Scholarship Portal help desk.",
+        "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल के हेल्पडेस्क से मदद लें।"
+      },
+      "checked_on": null,
+      "form_filling": true
+    },
+    {
+      "id": "saksham",
+      "category": "student",
+      "short_name": {
+        "en": "Saksham Scholarship (disability)",
+        "hi": "सक्षम छात्रवृत्ति (दिव्यांग)"
+      },
+      "name": {
+        "en": "AICTE Saksham Scholarship for Students with a Disability (Degree)",
+        "hi": "दिव्यांग विद्यार्थियों के लिए AICTE सक्षम छात्रवृत्ति (डिग्री)"
+      },
+      "summary": {
+        "en": "For students with a disability who have just joined a technical degree course.",
+        "hi": "उन दिव्यांग विद्यार्थियों के लिए जिन्होंने तकनीकी डिग्री कोर्स में अभी दाख़िला लिया है।"
+      },
+      "benefit": {
+        "en": "Rs 50,000 for each year of study",
+        "hi": "पढ़ाई के हर साल 50,000 रुपये"
+      },
+      "rules": [
+        {
+          "en": "Has a disability of 40% or more",
+          "hi": "40% या उससे ज़्यादा दिव्यांगता हो"
+        },
+        {
+          "en": "Studying at an AICTE-approved institution",
+          "hi": "AICTE से मान्यता प्राप्त संस्थान में पढ़ाई हो"
+        },
+        {
+          "en": "In the first year, or the second year by lateral entry",
+          "hi": "पहले साल में, या लेटरल एंट्री से दूसरे साल में हो"
+        },
+        {
+          "en": "Family income not more than Rs 8,00,000 a year",
+          "hi": "परिवार की सालाना आय 8,00,000 रुपये से ज़्यादा न हो"
+        }
+      ],
+      "notes": [
+        {
+          "en": "These details are from a public dataset and may be old. Check them on the official page before you apply.",
+          "hi": "यह जानकारी एक सार्वजनिक डेटासेट से है और पुरानी हो सकती है। आवेदन से पहले आधिकारिक पेज पर जाँच लें।"
+        }
+      ],
+      "how_to_apply": {
+        "en": "Apply online on the National Scholarship Portal with your own One Time Registration (OTR).",
+        "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP) पर अपने वन टाइम रजिस्ट्रेशन (OTR) से ऑनलाइन आवेदन करें।"
+      },
+      "last_date": null,
+      "last_date_note": {
+        "en": "Check the official page",
+        "hi": "आधिकारिक पेज पर देखें"
+      },
+      "apply_url": "https://scholarships.gov.in/",
+      "details_url": "https://www.myscheme.gov.in/schemes/sak-deg",
+      "help_url": "https://scholarships.gov.in/nsphelpdesk",
+      "help_text": {
+        "en": "Use the National Scholarship Portal help desk.",
+        "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल के हेल्पडेस्क से मदद लें।"
+      },
+      "checked_on": null,
+      "form_filling": true
+    },
+    {
+      "id": "swanath",
+      "category": "student",
+      "short_name": {
+        "en": "Swanath Scholarship",
+        "hi": "स्वनाथ छात्रवृत्ति"
+      },
+      "name": {
+        "en": "AICTE Swanath Scholarship",
+        "hi": "AICTE स्वनाथ छात्रवृत्ति"
+      },
+      "summary": {
+        "en": "For technical students who are orphans, lost a parent to Covid-19, or are children of martyrs.",
+        "hi": "तकनीकी कोर्स के उन विद्यार्थियों के लिए जो अनाथ हैं, कोविड-19 में माता-पिता को खो चुके हैं, या शहीदों की संतान हैं।"
+      },
+      "benefit": {
+        "en": "Rs 50,000 for each year of study",
+        "hi": "पढ़ाई के हर साल 50,000 रुपये"
+      },
+      "rules": [
+        {
+          "en": "Is an orphan, or lost a parent to Covid-19, or is the child of a martyr of the armed or central forces",
+          "hi": "अनाथ हों, या कोविड-19 में माता या पिता को खोया हो, या सेना या केंद्रीय बल के शहीद की संतान हों"
+        },
+        {
+          "en": "Studying at an AICTE-approved institution",
+          "hi": "AICTE से मान्यता प्राप्त संस्थान में पढ़ाई हो"
+        },
+        {
+          "en": "Family income not more than Rs 8,00,000 a year",
+          "hi": "परिवार की सालाना आय 8,00,000 रुपये से ज़्यादा न हो"
+        },
+        {
+          "en": "Not getting any other government scholarship",
+          "hi": "कोई दूसरी सरकारी छात्रवृत्ति न मिल रही हो"
+        }
+      ],
+      "notes": [
+        {
+          "en": "These details are from a public dataset and may be old. Check them on the official page before you apply.",
+          "hi": "यह जानकारी एक सार्वजनिक डेटासेट से है और पुरानी हो सकती है। आवेदन से पहले आधिकारिक पेज पर जाँच लें।"
+        }
+      ],
+      "how_to_apply": {
+        "en": "Apply online on the National Scholarship Portal with your own One Time Registration (OTR).",
+        "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP) पर अपने वन टाइम रजिस्ट्रेशन (OTR) से ऑनलाइन आवेदन करें।"
+      },
+      "last_date": null,
+      "last_date_note": {
+        "en": "Check the official page",
+        "hi": "आधिकारिक पेज पर देखें"
+      },
+      "apply_url": "https://scholarships.gov.in/",
+      "details_url": "https://www.myscheme.gov.in/schemes/aicte-ssss",
+      "help_url": "https://scholarships.gov.in/nsphelpdesk",
+      "help_text": {
+        "en": "Use the National Scholarship Portal help desk.",
+        "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल के हेल्पडेस्क से मदद लें।"
+      },
+      "checked_on": null,
       "form_filling": true
     }
   ]

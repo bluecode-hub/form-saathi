@@ -148,3 +148,9 @@ def test_without_a_model_the_box_is_hidden(monkeypatch):
 
 def test_text_length_is_limited():
     assert ask("x" * 1001).status_code == 422 and ask("").status_code == 422
+
+
+@pytest.mark.parametrize("field, words", [("category", "SC"), ("disability", "disability")])
+def test_category_and_disability_are_never_picked_out_by_the_ai(field, words):
+    n = Notes("I am SC and have a disability", TODAY)
+    assert n.add(field, words, "yes").startswith("refused") and not n.found

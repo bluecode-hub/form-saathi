@@ -1,13 +1,10 @@
 import { pick, t } from "../i18n.js";
+import Fold from "./Fold.jsx";
 
 export default function NeedHelp({ scheme, lang }) {
   const s = t(lang);
   return (
-    <section className="panel panel-help" aria-labelledby="need-help">
-      <h2 id="need-help">
-        <span aria-hidden="true">? </span>
-        {s.needHelp}
-      </h2>
+    <Fold title={s.needHelp} className="panel panel-help">
       <p>{pick(scheme.help_text, lang)}</p>
       <div className="button-stack">
         {scheme.help_url && (
@@ -20,6 +17,6 @@ export default function NeedHelp({ scheme, lang }) {
         </a>
       </div>
       <p className="not-govt">{s.notGovt}</p>
-    </section>
+    </Fold>
   );
 }

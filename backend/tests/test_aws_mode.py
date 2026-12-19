@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 from moto import mock_aws
 
 from app import main
+from app.browse import read_file
 from app.aws import DynamoFormStore, DynamoSchemeStore, S3UploadStore
 from app.config import get_settings
 from app.documents import SamplePhotoReader
@@ -34,8 +35,9 @@ def aws(monkeypatch):
         s3 = boto3.client("s3", region_name=REGION)
         s3.create_bucket(Bucket="photos", CreateBucketConfiguration={"LocationConstraint": REGION})
         schemes = DynamoSchemeStore("schemes", REGION)
-        schemes.seed(JsonSchemeStore(get_settings().schemes_file).list())
+        schemes.seed(JsonSchemeStore(get_settings().schemes_file).list(), read_file())
         monkeypatch.setattr(main, "store", schemes)
+        monkeypatch.setattr(main, "browse_store", schemes.browse)
         monkeypatch.setattr(main, "form_store", DynamoFormStore("forms", REGION))
         monkeypatch.setattr(main, "upload_store", S3UploadStore("photos", REGION))
         monkeypatch.setattr(main, "photo_reader", SamplePhotoReader())
@@ -50,6 +52,21 @@ def test_schemes_are_the_same_as_in_local_mode(aws):
     local = JsonSchemeStore(get_settings().schemes_file)
     assert main.store.list() == local.list()
     assert main.store.get("nope") is None
+
+
+def test_schemes_to_read_are_kept_apart_from_the_main_ones(aws):
+    assert main.browse_store.list() == read_file()
+    assert len(main.store.list()) == 8          # never in the eligibility check
+    client = TestClient(main.app)
+    one = read_file()[0].id
+    assert client.get(f"/api/browse/{one}").json()["id"] == one
+    assert client.get(f"/api/schemes/{one}").status_code == 404
+
+
+def test_loading_again_removes_schemes_we_no_longer_have(aws):
+    everything = main.store.list()
+    main.store.seed(everything, read_file()[1:])
+    assert main.browse_store.list() == read_file()[1:] and main.store.list() == everything
 
 
 def test_a_form_works_from_start_to_pdf(aws):

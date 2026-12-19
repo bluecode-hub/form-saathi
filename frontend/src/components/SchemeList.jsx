@@ -3,14 +3,15 @@ import { fetchSchemes } from "../api.js";
 import { pick, t } from "../i18n.js";
 import LastDate from "./LastDate.jsx";
 import LoadError from "./LoadError.jsx";
-import ProfileCard from "./ProfileCard.jsx";
+import MoreSchemes from "./MoreSchemes.jsx";
 
 export function categoryLabel(category, lang) {
   const s = t(lang);
   return category === "old_age" ? s.forOldAge : s.forStudents;
 }
 
-export default function SchemeList({ lang, profile }) {
+/** The schemes for one group of people, one short row each. */
+export default function SchemeList({ lang, category }) {
   const s = t(lang);
   const [schemes, setSchemes] = useState(null);
   const [error, setError] = useState(false);
@@ -28,27 +29,32 @@ export default function SchemeList({ lang, profile }) {
 
   return (
     <section>
-      <ProfileCard lang={lang} profile={profile} />
-      <h1>{s.schemesTitle}</h1>
-      <p className="intro">{s.schemesIntro}</p>
-      <ul className="card-list">
-        {schemes.map((scheme) => (
-          <li key={scheme.id}>
-            <a className="card card-link" href={`#/scheme/${scheme.id}`}>
-              <span className="tag">{categoryLabel(scheme.category, lang)}</span>
-              <h2 className="card-title">{pick(scheme.short_name, lang)}</h2>
-              <p className="card-summary">{pick(scheme.summary, lang)}</p>
-              <p className="card-benefit">
-                <strong>{s.benefit}:</strong> {pick(scheme.benefit, lang)}
-              </p>
-              <LastDate scheme={scheme} lang={lang} />
-              <span className="card-more">
-                {s.readMore} <span aria-hidden="true">→</span>
-              </span>
-            </a>
-          </li>
+      <h1>{s.navSchemes}</h1>
+      <nav className="tabs" aria-label={s.navSchemes}>
+        {["student", "old_age"].map((c) => (
+          <a key={c} className="tab" href={`#/schemes/${c}`} aria-current={c === category ? "page" : undefined}>
+            {categoryLabel(c, lang)}
+          </a>
         ))}
+      </nav>
+      <p className="intro">{s.canFill}</p>
+      <ul className="row-list">
+        {schemes
+          .filter((scheme) => scheme.category === category)
+          .map((scheme) => (
+            <li key={scheme.id}>
+              <a className="row-link" href={`#/scheme/${scheme.id}`}>
+                <span>
+                  <span className="row-name">{pick(scheme.short_name, lang)}</span>
+                  <span className="row-state">{pick(scheme.benefit, lang)}</span>
+                  {scheme.last_date && <LastDate scheme={scheme} lang={lang} />}
+                </span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
       </ul>
+      <MoreSchemes key={category} lang={lang} category={category} />
     </section>
   );
 }

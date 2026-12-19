@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import { t } from "./i18n.js";
+import { noteMove, scrollToPlace, startHistory } from "./nav.js";
 import { EMPTY_PROFILE, deleteSavedProfile, loadProfile, persistProfile } from "./profile.js";
 import Header from "./components/Header.jsx";
 import LanguageChooser from "./components/LanguageChooser.jsx";
+import MoreDetail from "./components/MoreDetail.jsx";
+import Home from "./components/Home.jsx";
 import SchemeList from "./components/SchemeList.jsx";
 import SchemeDetail from "./components/SchemeDetail.jsx";
 import ProfileWizard from "./components/ProfileWizard.jsx";
@@ -10,7 +13,7 @@ import ProfileReview from "./components/ProfileReview.jsx";
 import Matches from "./components/Matches.jsx";
 import DocumentCheck from "./components/DocumentCheck.jsx";
 import AboutMe from "./components/AboutMe.jsx";
-import FormFill from "./components/FormFill.jsx";
+import FormFill, { forgetFormAnswers } from "./components/FormFill.jsx";
 import Practice from "./components/Practice.jsx";
 
 // The language choice is not personal data, so it is kept on the device.
@@ -21,6 +24,8 @@ function readRoute() {
   let m;
   if ((m = hash.match(/^#\/scheme\/([a-z0-9-]+)$/))) return { page: "scheme", id: m[1] };
   if ((m = hash.match(/^#\/profile\/edit\/([a-z0-9_.]+)$/))) return { page: "profile", editId: m[1] };
+  if ((m = hash.match(/^#\/schemes(?:\/(student|old_age))?$/))) return { page: "list", category: m[1] };
+  if ((m = hash.match(/^#\/more\/([a-z0-9-]+)$/))) return { page: "more", id: m[1] };
   if (hash === "#/profile") return { page: "profile" };
   if (hash === "#/profile/review") return { page: "review" };
   if (hash === "#/about") return { page: "about" };
@@ -31,6 +36,14 @@ function readRoute() {
   return { page: "home" };
 }
 
+/** Which schemes to open first. Both are always one tap away. */
+function likelyCategory(profile) {
+  const { is_student: student, dob } = profile.fields;
+  if (student?.value === "yes") return "student";
+  const age = dob ? new Date().getFullYear() - Number(dob.value.slice(0, 4)) : 0;
+  return age >= 60 ? "old_age" : "student";
+}
+
 export default function App() {
   const [lang, setLang] = useState(() => localStorage.getItem(LANG_KEY));
   const [route, setRoute] = useState(readRoute);
@@ -39,9 +52,11 @@ export default function App() {
   const [skipped, setSkipped] = useState(() => new Set());
 
   useEffect(() => {
+    startHistory();
     const onHash = () => {
+      const place = noteMove();
       setRoute(readRoute());
-      window.scrollTo(0, 0);
+      scrollToPlace(place);
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
@@ -62,6 +77,7 @@ export default function App() {
     deleteSavedProfile();
     setProfile(EMPTY_PROFILE);
     setSkipped(new Set());
+    forgetFormAnswers();
   };
 
   if (!lang) {
@@ -72,6 +88,12 @@ export default function App() {
   const shared = { lang, profile, setProfile };
   let page;
   switch (route.page) {
+    case "list":
+      page = <SchemeList lang={lang} category={route.category || likelyCategory(profile)} />;
+      break;
+    case "more":
+      page = <MoreDetail key={route.id} id={route.id} lang={lang} />;
+      break;
     case "scheme":
       page = <SchemeDetail id={route.id} lang={lang} />;
       break;
@@ -105,12 +127,12 @@ export default function App() {
       page = <Practice lang={lang} formId={route.formId} />;
       break;
     default:
-      page = <SchemeList lang={lang} profile={profile} />;
+      page = <Home lang={lang} profile={profile} />;
   }
 
   return (
     <>
-      <Header lang={lang} onSwitch={() => setLang(lang === "hi" ? "en" : "hi")} />
+      <Header lang={lang} page={route.page} onSwitch={() => setLang(lang === "hi" ? "en" : "hi")} />
       <main className={route.page === "apply" ? "container container-wide" : "container"}>{page}</main>
       <footer className="footer container">
         <p>{s.notGovt}</p>

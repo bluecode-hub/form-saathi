@@ -31,6 +31,18 @@ const post = (path, body) =>
 export const fetchSchemes = () => request("/api/schemes").then((d) => d.schemes);
 export const fetchScheme = (id) => request(`/api/schemes/${encodeURIComponent(id)}`);
 
+let browsePromise = null; // the list does not change while someone uses the app
+export function fetchBrowse() {
+  browsePromise ??= request("/api/browse")
+    .then((d) => d.schemes)
+    .catch((e) => {
+      browsePromise = null; // allow a retry
+      throw e;
+    });
+  return browsePromise;
+}
+export const fetchBrowseScheme = (id) => request(`/api/browse/${encodeURIComponent(id)}`);
+
 let questionsPromise = null;
 export function fetchQuestions() {
   if (!questionsPromise) {

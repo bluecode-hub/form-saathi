@@ -32,6 +32,7 @@ FULL_PROFILE = {
     "college": meta("SAMPLE Institute of Technology"),
     "course": meta("B.Tech Computer Science"),
     "year": meta(1),
+    "class12_year": meta(2026),
 }
 
 
@@ -57,7 +58,7 @@ def test_one_profile_fills_two_schemes_without_repeating_a_question():
     assert csss["missing"] == ["csss.above_80_percentile", "csss.regular_degree", "csss.other_scholarship"]
     assert pragati["missing"] == ["pragati.aicte_approved", "pragati.girls_in_family"]
     assert not set(csss["missing"]) & set(pragati["missing"])
-    assert csss["filled"] == 12 and csss["total"] == 15
+    assert csss["filled"] == 13 and csss["total"] == 16
 
 
 def test_profile_answer_given_in_first_form_is_not_asked_in_second():
@@ -83,6 +84,15 @@ def test_lateral_entry_asked_only_in_second_year():
     assert "pragati.lateral_entry" not in create("pragati")["missing"]
     second_year = create("pragati", {**FULL_PROFILE, "year": meta(2)})
     assert "pragati.lateral_entry" in second_year["missing"]
+
+
+def test_class_12_year_is_asked_once_for_both_scholarships():
+    profile = {k: v for k, v in FULL_PROFILE.items() if k != "class12_year"}
+    form = create("csss", profile)
+    assert "class12_year" in form["missing"]
+    assert answer(form["id"], "class12_year", 1999)["ok"] is False
+    assert answer(form["id"], "class12_year", 2025)["form"]["eligibility"]["status"] == "not_eligible"
+    assert "class12_year" not in create("pragati", {**profile, "class12_year": meta(2025)})["missing"]
 
 
 def test_pension_form_is_short():
@@ -201,7 +211,7 @@ def test_scholarship_sheet_follows_the_portal_steps_in_order():
 def test_every_field_appears_in_exactly_one_section():
     from app.forms import form_view, new_form
     from app.pdf import sections_for
-    for scheme in ("csss", "pragati", "ignoaps"):
+    for scheme in FORM_FIELDS:
         view = form_view(new_form(scheme, FULL_PROFILE, {}, TODAY), TODAY)
         ids = [f["id"] for _, fields in sections_for(view) for f in fields]
         assert sorted(ids) == sorted(f["id"] for f in view["fields"])

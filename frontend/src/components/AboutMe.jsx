@@ -102,7 +102,7 @@ function Tell({ lang, profile, setProfile, questions }) {
     const keep = found.filter(
       (f) => (f.status === "new" && choice[f.field] !== "removed") || (f.status === "different" && choice[f.field] === "now")
     );
-    setProfile((p) => keep.reduce((acc, f) => setField(acc, f.field, f.document_value, "about"), p));
+    setProfile((p) => keep.reduce((acc, f) => setField(acc, f.field, f.document_value, "about", f.original), p));
     go("#/profile"); // asks only what is still missing
   }
 

@@ -12,6 +12,10 @@ YES_NO_NOT_SURE = YES_NO + [{"value": "not_sure", "label": {"en": "Not sure", "h
 
 STUDENT_ONLY = {"is_student": "yes"}
 
+# The academic year people are applying for now: 2026-27. Change it each year.
+SESSION_YEAR = 2026
+OLDEST_PASS_YEAR = SESSION_YEAR - 3    # this choice means "this year or earlier"
+
 PROFILE_QUESTIONS = [
     {
         "id": "name", "type": "name",
@@ -107,7 +111,64 @@ PROFILE_QUESTIONS = [
             {"value": i, "label": {"en": f"Year {i}", "hi": f"{i} साल"}} for i in range(1, 6)
         ],
     },
+    {
+        "id": "class12_year", "type": "pass_year", "show_if": STUDENT_ONLY,
+        "short": {"en": "Year of passing Class 12", "hi": "कक्षा 12 पास करने का साल"},
+        "label": {"en": "Which year did you pass Class 12?", "hi": "आपने कक्षा 12 किस साल पास की?"},
+        "hint": {"en": "If you joined the second year after a diploma, choose the year you finished the diploma.",
+                 "hi": "अगर डिप्लोमा के बाद सीधे दूसरे साल में दाख़िला लिया, तो डिप्लोमा पूरा करने का साल चुनें।"},
+        "options": [
+            {"value": y, "label": {"en": str(y), "hi": str(y)}} for y in range(SESSION_YEAR, OLDEST_PASS_YEAR, -1)
+        ] + [{"value": OLDEST_PASS_YEAR, "label": {"en": f"{OLDEST_PASS_YEAR} or earlier",
+                                                   "hi": f"{OLDEST_PASS_YEAR} या उससे पहले"}}],
+    },
+    {
+        "id": "category", "type": "category", "show_if": STUDENT_ONLY,
+        "short": {"en": "Category", "hi": "वर्ग"},
+        "label": {"en": "Which category are you in?", "hi": "आप किस वर्ग से हैं?"},
+        "hint": {"en": "Some scholarships are only for these categories. You can skip this.",
+                 "hi": "कुछ छात्रवृत्तियाँ सिर्फ़ इन वर्गों के लिए हैं। आप इसे छोड़ सकते हैं।"},
+        "options": [
+            {"value": "sc", "label": {"en": "SC (Scheduled Caste)", "hi": "SC (अनुसूचित जाति)"}},
+            {"value": "st", "label": {"en": "ST (Scheduled Tribe)", "hi": "ST (अनुसूचित जनजाति)"}},
+            {"value": "obc", "label": {"en": "OBC (Other Backward Class)", "hi": "OBC (अन्य पिछड़ा वर्ग)"}},
+            {"value": "ebc", "label": {"en": "EBC (Economically Backward Class)", "hi": "EBC (आर्थिक रूप से पिछड़ा वर्ग)"}},
+            {"value": "dnt", "label": {"en": "DNT (Denotified or Nomadic Tribe)", "hi": "DNT (विमुक्त या घुमंतू जनजाति)"}},
+            {"value": "general", "label": {"en": "General", "hi": "सामान्य"}},
+        ],
+    },
+    {
+        "id": "disability", "type": "yesno3", "show_if": STUDENT_ONLY,
+        "short": {"en": "Disability of 40% or more", "hi": "40% या ज़्यादा दिव्यांगता"},
+        "label": {"en": "Do you have a disability of 40% or more?",
+                  "hi": "क्या आपको 40% या उससे ज़्यादा दिव्यांगता है?"},
+        "hint": {"en": "As written on a disability certificate. You can skip this.",
+                 "hi": "जैसा दिव्यांगता प्रमाण पत्र पर लिखा है। आप इसे छोड़ सकते हैं।"},
+        "options": YES_NO_NOT_SURE,
+    },
 ]
+
+# The same question id always means the same question, so an answer given for one
+# scheme is used for the others too.
+AICTE_APPROVED = {
+    "id": "aicte_approved", "type": "yesno3", "options": YES_NO_NOT_SURE,
+    "short": {"en": "College approved by AICTE", "hi": "कॉलेज AICTE से मान्यता प्राप्त"},
+    "label": {"en": "Is your college approved by AICTE?",
+              "hi": "क्या आपका कॉलेज AICTE से मान्यता प्राप्त है?"},
+}
+LATERAL_ENTRY = {
+    "id": "lateral_entry", "type": "yesno3", "options": YES_NO_NOT_SURE,
+    "short": {"en": "Lateral entry to second year", "hi": "दूसरे साल में लेटरल एंट्री"},
+    "show_if": {"year": 2},
+    "label": {"en": "Did you join the second year directly (lateral entry)?",
+              "hi": "क्या आपने सीधे दूसरे साल में दाख़िला लिया (लेटरल एंट्री)?"},
+}
+OTHER_SCHOLARSHIP = {
+    "id": "other_scholarship", "type": "yesno3", "options": YES_NO_NOT_SURE,
+    "short": {"en": "Other scholarship or fee waiver", "hi": "दूसरी छात्रवृत्ति या फ़ीस माफ़ी"},
+    "label": {"en": "Do you get any other scholarship or fee waiver?",
+              "hi": "क्या आपको कोई दूसरी छात्रवृत्ति या फ़ीस माफ़ी मिल रही है?"},
+}
 
 SCHEME_QUESTIONS = {
     "csss": [
@@ -125,27 +186,11 @@ SCHEME_QUESTIONS = {
             "label": {"en": "Is your course a regular degree course (not distance or correspondence)?",
                       "hi": "क्या आपका कोर्स रेगुलर डिग्री कोर्स है (दूरस्थ या पत्राचार नहीं)?"},
         },
-        {
-            "id": "other_scholarship", "type": "yesno3", "options": YES_NO_NOT_SURE,
-            "short": {"en": "Other scholarship or fee waiver", "hi": "दूसरी छात्रवृत्ति या फ़ीस माफ़ी"},
-            "label": {"en": "Do you get any other scholarship or fee waiver?",
-                      "hi": "क्या आपको कोई दूसरी छात्रवृत्ति या फ़ीस माफ़ी मिल रही है?"},
-        },
+        OTHER_SCHOLARSHIP,
     ],
     "pragati": [
-        {
-            "id": "aicte_approved", "type": "yesno3", "options": YES_NO_NOT_SURE,
-            "short": {"en": "College approved by AICTE", "hi": "कॉलेज AICTE से मान्यता प्राप्त"},
-            "label": {"en": "Is your college approved by AICTE?",
-                      "hi": "क्या आपका कॉलेज AICTE से मान्यता प्राप्त है?"},
-        },
-        {
-            "id": "lateral_entry", "type": "yesno3", "options": YES_NO_NOT_SURE,
-            "short": {"en": "Lateral entry to second year", "hi": "दूसरे साल में लेटरल एंट्री"},
-            "show_if": {"year": 2},
-            "label": {"en": "Did you join the second year directly (lateral entry)?",
-                      "hi": "क्या आपने सीधे दूसरे साल में दाख़िला लिया (लेटरल एंट्री)?"},
-        },
+        AICTE_APPROVED,
+        LATERAL_ENTRY,
         {
             "id": "girls_in_family", "type": "count",
             "short": {"en": "Girls in the family getting it", "hi": "परिवार में यह पाने वाली लड़कियाँ"},
@@ -155,6 +200,21 @@ SCHEME_QUESTIONS = {
         },
     ],
     "ignoaps": [],
+    "pms-sc": [],
+    "pms-st": [],
+    "pms-obc": [],
+    "saksham": [AICTE_APPROVED, LATERAL_ENTRY],
+    "swanath": [
+        {
+            "id": "parent_loss", "type": "yesno3", "options": YES_NO_NOT_SURE,
+            "short": {"en": "Orphan, parent lost to Covid-19, or a martyr's child",
+                      "hi": "अनाथ, कोविड-19 में माता-पिता खोए, या शहीद की संतान"},
+            "label": {"en": "Is any one of these true for you?", "hi": "क्या इनमें से कोई एक बात आपके लिए सही है?"},
+            "hint": {"en": "You are an orphan, or you lost a parent to Covid-19, or your parent in the armed or central forces was martyred.",
+                     "hi": "आप अनाथ हैं, या कोविड-19 में माता या पिता को खोया है, या सेना या केंद्रीय बल में आपके माता या पिता शहीद हुए हैं।"},
+        },
+        AICTE_APPROVED, OTHER_SCHOLARSHIP,
+    ],
 }
 
 PROFILE_BY_ID = {q["id"]: q for q in PROFILE_QUESTIONS}

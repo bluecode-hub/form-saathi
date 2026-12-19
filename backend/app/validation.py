@@ -8,6 +8,7 @@ type and shape for its question, or it is dropped and the person is asked.
 import re
 from datetime import date
 
+from .questions import OLDEST_PASS_YEAR, SESSION_YEAR
 from .parsing import parse_phone, parse_pin
 
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
@@ -25,6 +26,7 @@ _CHOICES = {
     "yesno3": {"yes", "no", "not_sure"},
     "yesno": {"yes", "no"},
     "gender": {"female", "male", "other"},
+    "category": {"sc", "st", "obc", "ebc", "dnt", "general"},
 }
 
 
@@ -70,6 +72,9 @@ def clean_value(qtype: str, value, today: date):
     if qtype == "year":
         n = _int(value)
         return n if n is not None and 1 <= n <= 5 else None
+    if qtype == "pass_year":
+        n = _int(value)
+        return n if n is not None and OLDEST_PASS_YEAR <= n <= SESSION_YEAR else None
     if qtype == "count":
         n = _int(value)
         return n if n is not None and 0 <= n <= 20 else None

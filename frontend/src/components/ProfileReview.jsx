@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { parseAnswer } from "../api.js";
 import { pick, t } from "../i18n.js";
-import { displayValue, hasAnswers, isStale, profileSourceText, visibleQuestions } from "../profile.js";
+import { displayValue, hasAnswers, isHindi, isStale, profileSourceText, setEnglishSpelling, visibleQuestions } from "../profile.js";
 import useQuestions from "../useQuestions.js";
 import LoadError from "./LoadError.jsx";
 
@@ -11,6 +12,23 @@ export default function ProfileReview({ lang, profile, setProfile, onDelete }) {
   const [askDelete, setAskDelete] = useState(false);
   const [deleted, setDeleted] = useState(false);
 
+  // Answers saved in Hindi letters: suggest an English spelling, and ask before using it.
+  const [spellings, setSpellings] = useState({}); // Hindi text -> English spelling
+  const inHindi = lang === "en"
+    ? ["name", "guardian_name", "address", "college", "course"].filter((id) => isHindi(profile.fields[id]?.value))
+    : [];
+  const todo = inHindi.filter((id) => !(profile.fields[id].value in spellings)).join(" ");
+  useEffect(() => {
+    if (!todo) return;
+    for (const id of todo.split(" ")) {
+      const text = profile.fields[id].value;
+      parseAnswer(id, text)
+        .then((r) => setSpellings((x) => ({ ...x, [text]: r.ok && r.original ? r.value : null })))
+        .catch(() => {}); // the Hindi stays, and they can still change it
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [todo]);
+
   if (deleted) {
     return (
       <section className="step">
@@ -20,7 +38,7 @@ export default function ProfileReview({ lang, profile, setProfile, onDelete }) {
         </p>
         <div className="button-stack">
           <a className="btn btn-primary" href="#/profile">{s.makeProfileButton}</a>
-          <a className="btn btn-outline" href="#/">{s.back}</a>
+          <a className="btn btn-outline" href="#/">{s.home}</a>
         </div>
       </section>
     );
@@ -72,14 +90,25 @@ export default function ProfileReview({ lang, profile, setProfile, onDelete }) {
       <dl className="answer-list">
         {visible.map((q) => {
           const f = fields[q.id];
+          const latin = inHindi.includes(q.id) ? spellings[f.value] : null;
           return (
             <div key={q.id} className="answer-row">
               <dt>{pick(q.short, lang)}</dt>
               <dd>
                 {f ? (
                   <>
-                    <span className="answer-value">{displayValue(q, f.value, lang)}</span>
-                    <span className="answer-source">{profileSourceText(f, lang)}</span>
+                    <span className="answer-value">{latin || (lang === "hi" && f.hi) || displayValue(q, f.value, lang)}</span>
+                    {latin ? (
+                      <>
+                        <span className="answer-source">{s.spellingSuggested(f.value)}</span>
+                        <button type="button" className="btn btn-primary btn-small-primary" onClick={() => setProfile((p) => setEnglishSpelling(p, q.id, latin))}>
+                          {s.spellingYes}
+                          <span className="sr-only">: {pick(q.short, lang)}</span>
+                        </button>
+                      </>
+                    ) : (
+                      <span className="answer-source">{profileSourceText(f, lang)}</span>
+                    )}
                   </>
                 ) : (
                   <span className="answer-missing">{s.notAnswered}</span>
@@ -95,7 +124,10 @@ export default function ProfileReview({ lang, profile, setProfile, onDelete }) {
       </dl>
 
       <div className="button-stack">
-        <a className="btn btn-primary" href="#/matches">{s.seeMatches}</a>
+        {hasAnswers(profile) && <a className="btn btn-primary" href="#/matches">{s.seeMatches}</a>}
+        {visible.some((q) => !fields[q.id]) && (
+          <a className={`btn ${hasAnswers(profile) ? "btn-outline" : "btn-primary"}`} href="#/profile">{hasAnswers(profile) ? s.continueProfile : s.makeProfileButton}</a>
+        )}
         <a className="btn btn-outline" href="#/profile/document">{s.checkWithDocument}</a>
       </div>
 

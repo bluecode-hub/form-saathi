@@ -9,7 +9,9 @@ from app.main import app
 from app.schemes import JsonSchemeStore
 
 client = TestClient(app)
-EXPECTED_IDS = {"csss", "pragati", "ignoaps"}
+CHECKED = {"csss", "pragati", "ignoaps"}          # rules read on the official pages
+FROM_DATASET = {"pms-sc", "pms-st", "pms-obc", "saksham", "swanath"}
+EXPECTED_IDS = CHECKED | FROM_DATASET
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 
 
@@ -31,7 +33,7 @@ def all_texts(obj):
             yield from all_texts(item)
 
 
-def test_three_schemes_load(store):
+def test_all_schemes_load(store):
     assert {s.id for s in store.list()} == EXPECTED_IDS
 
 
@@ -56,7 +58,11 @@ def test_only_english_and_hindi(store):
 
 def test_checked_on_and_official_links(store):
     for scheme in store.list():
-        assert scheme.checked_on.isoformat() == "2026-12-17"
+        if scheme.id in CHECKED:
+            assert scheme.checked_on.isoformat() in ("2026-12-17", "2026-12-18")
+        else:                     # never claim a check that was not done
+            assert scheme.checked_on is None and scheme.last_date is None
+            assert "may be old" in scheme.notes[0].en
         assert scheme.details_url.startswith("https://www.myscheme.gov.in/")
 
 
@@ -101,7 +107,7 @@ def test_api_scheme_details():
     assert r.status_code == 200
     body = r.json()
     assert body["benefit"]["en"] == "Rs 50,000 for each year of study"
-    assert len(body["rules"]) == 5
+    assert len(body["rules"]) == 6
 
 
 def test_api_unknown_scheme_is_404():

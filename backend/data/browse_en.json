@@ -1,0 +1,3162 @@
+[
+ {
+  "id": "pm-sym",
+  "category": "old_age",
+  "state": "",
+  "name": "Pradhan Mantri Shram Yogi Maan-dhan",
+  "summary": "The scheme aims to provide old-age income security by offering monthly pension benefits to unorganized workers and their families.",
+  "benefit": [
+   "Minimum Assured Pension",
+   "₹3,000 per month after attaining 60 years of age.",
+   "Pension is payable for the lifetime of the subscriber.",
+   "Family Pension",
+   "On the death of the subscriber after pension commencement, the spouse receives 50% of the pension amount.",
+   "Family pension is applicable only to the spouse.",
+   "Government Contribution",
+   "Equal monthly contribution by the Central Government matches the subscriber’s contribution.",
+   "Continuation or Exit on Death/Disability Before 60 Years"
+  ],
+  "rules": [
+   "The applicant should be an unorganized worker.",
+   "The applicant should be aged between 18 and 40 years at the time of enrollment.",
+   "The applicant's monthly income should not exceed ₹15,000.",
+   "The applicant should have a savings bank account or Jan-Dhan account.",
+   "The applicant should possess a valid Aadhaar number.",
+   "The applicant should not be an income tax payer.",
+   "The applicant should not be covered under the Employees’ Provident Fund Organisation (EPFO), Employees’ State Insurance Corporation (ESIC), or National Pension System (NPS)."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/pm-sym"
+ },
+ {
+  "id": "pmkmdy",
+  "category": "old_age",
+  "state": "",
+  "name": "Pradhan Mantri Kisan Maandhan Yojana",
+  "summary": "The scheme aims to provide old-age social security through a minimum assured monthly pension of ₹ 3,000/- to Small and Marginal Farmers after attaining the age of 60 years.",
+  "benefit": [
+   "Monthly Pension Benefit",
+   "The subscriber will receive a minimum assured pension of ₹ 3,000/- per month after attaining the age of 60 years.",
+   "Family Pension Benefit",
+   "In case of death of the subscriber, the spouse will receive 50% of the pension amount as family pension.",
+   "Family pension is applicable only to the spouse.",
+   "Government Matching Contribution",
+   "The Government of India will contribute an amount equal to the subscriber’s monthly contribution to the pension fund.",
+   "Disablement Benefit"
+  ],
+  "rules": [
+   "The applicant should be a Small or Marginal Farmer.",
+   "The applicant should have cultivable landholding up to 2 hectares as per State or Union Territory land records.",
+   "The applicant should be between 18 and 40 years of age at the time of entry.",
+   "The applicant’s name should appear in land records as on 01.08.2019.",
+   "The applicant should possess an Aadhaar card.",
+   "The applicant should have a savings bank account or PM-KISAN account."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/pmkmdy"
+ },
+ {
+  "id": "avyay-napsc-hssc",
+  "category": "old_age",
+  "state": "",
+  "name": "AVYAY - National Action Plan for Senior Citizens: Health and Shelter for Senior Citizens",
+  "summary": "The scheme aims to improve the quality of life of Senior Citizens, particularly those who are indigent, by providing basic amenities like shelter, food, medical care and entertainment opportunities. The scheme provides financial assistance for projects such as maintenance of Senior Citizen Homes.",
+  "benefit": [
+   "Grant-in-Aid (GIA) for Senior Citizen Homes (25 beneficiaries)",
+   "Annual recurring expenditure grants are provided based on the classification of the city (X, Y, or Z), ranging from ₹25,04,355/- (X Category) to ₹24,38,355/- (Z Category).",
+   "Grant-in-Aid (GIA) for Senior Citizen Homes (50 beneficiaries/50 elderly women only)",
+   "Annual recurring expenditure grants range from ₹42,11,228/- (X Category) to ₹41,12,228/- (Z Category).",
+   "Grant-in-Aid (GIA) for Continuous Care Homes (minimum 20 beneficiaries)"
+  ],
+  "rules": [
+   "Indigent, having no sufficient means to maintain himself/herself, as determined by the State Government.",
+   "Afflicted with Alzheimer's disease/Dementia or seriously ill requiring continuous nursing care, for admittance into Continuous Care Homes.",
+   "State/Union Territory Government.",
+   "Panchayati Raj Institution (PRI).",
+   "Urban Local Body (ULB).",
+   "An Institution or Organization set up by the Government as autonomous/subordinate bodies.",
+   "A Government Recognized Educational Institution.",
+   "A recognized youth organization such as Nehru Yuva Kendra Sangathan (NYKS).",
+   "A Public Trust registered under the law for the time being in force.",
+   "A charitable company licensed under Section 25 of the Companies Act, 1958."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/avyay-napsc-hssc"
+ },
+ {
+  "id": "anioaas",
+  "category": "old_age",
+  "state": "Andaman and Nicobar Islands",
+  "name": "The Andaman & Nicobar Islands Old Age Assistance Scheme",
+  "summary": "The aim of the scheme is to provide social security by way of financial assistance to destitute, senior citizens who are without any means of subsistence and having no one to give financial support to them for their livelihood.",
+  "benefit": [
+   "The amount of assistance for persons in the age group 60-79 years shall be ₹2,500/- per month.",
+   "The amount of assistance for persons aged 80 years & above shall be ₹3,000/-.",
+   "Note 01: The scheme also included the beneficiaries of the Indira Gandhi National Old Age Pension Scheme (IGNOAPS).",
+   "Note 02: Payment of allowance shall be made through Bank Account on a monthly basis."
+  ],
+  "rules": [
+   "The applicant should be a permanent resident of the Union Territory of Andaman and Nicobar Islands or have resided in the Union Territory of Andaman and Nicobar Islands for more than 10 years at the time of making the application.",
+   "The age of the applicant should be 60 years or above.",
+   "The household income of the applicant does not exceed ₹4000/- per month.",
+   "The applicant should not be receiving any other financial assistance, pension, or grant from the government or any other source."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/anioaas"
+ },
+ {
+  "id": "ioap",
+  "category": "old_age",
+  "state": "Andhra Pradesh",
+  "name": "INDIRAMMA Old Age Pension (Rural)",
+  "summary": "\"INDIRAMMA Old Age Pension (Rural)\" aims to disburse monthly pensions to old age citizens, both male and female, who are 65 years of age or above and are destitute (with little or no means of subsistence and no family or relative to depend upon). To be eligible, they should be from a BPL family.",
+  "benefit": [
+   "Pension Amount: The scale of benefit under the pension will be notified by the Government of Andhra Pradesh.",
+   "Mode of Disbursement: The Panchayat Secretary disburses the pension to the eligible citizens, in the presence of Sarpanch, Gram Panchayat Members and the Office Bearers of Village Organization.",
+   "Time of Disbursement: The pension is disbursed on the first date of every month."
+  ],
+  "rules": [
+   "The applicant should be from a Below Poverty Line (BPL) family.",
+   "The applicant should be a local resident of the district.",
+   "The applicant should be from a rural area.",
+   "The applicant should not be covered under any other Pension Scheme.",
+   "The applicant should be 65 years of age or above in age.",
+   "The applicant should be destitute.",
+   "The applicant should have no means of subsistence.",
+   "The applicant should have no family or relatives to depend upon."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ioap"
+ },
+ {
+  "id": "ioap-u",
+  "category": "old_age",
+  "state": "Andhra Pradesh",
+  "name": "INDIRAMMA Old Age Pension (Urban)",
+  "summary": "\"INDIRAMMA Old Age Pension (Urban)\" scheme aims to provide monthly pensions to destitute elderly persons aged 65 years or above with little or no means of subsistence and no family or relative to depend upon. To be eligible, they should be from a BPL family, and be a resident of Andhra Pradesh.",
+  "benefit": [
+   "Pension Amount: The scale of benefit under the pension will be notified by the Government of Andhra Pradesh.",
+   "Mode of Disbursement: The Bill Collector disburses the pension to the eligible individuals in the presence of Ward members and office bearers of DWCUA.",
+   "Time of Disbursement: The pension is disbursed on the first date of every month."
+  ],
+  "rules": [
+   "The applicant should be from a Below Poverty Line (BPL) family.",
+   "The applicant should be from an urban area.",
+   "The applicant should be a local resident of a district of Andhra Pradesh.",
+   "The applicant should not be covered under any other Pension Scheme.",
+   "The applicant should be 65 years of age or above.",
+   "The applicant should be destitute (with little or no means of subsistence and no family or relative to depend upon)."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ioap-u"
+ },
+ {
+  "id": "sstsc",
+  "category": "old_age",
+  "state": "Andhra Pradesh",
+  "name": "Sanctioning Spectacles to Senior Citizens",
+  "summary": "The \"Sanctioning Spectacles to Senior Citizens\" scheme aims to provide spectacles to senior citizens. This initiative ensures that eligible senior citizens receive the necessary support to improve their vision and enhance their quality of life.",
+  "benefit": [
+   "Distribution of Daisy Players.",
+   "Category I: Parent/Guardian income up to ₹15,000/- per month – full cost covered.",
+   "Category II: Parent/Guardian income from ₹15,001 to ₹20,000/- per month – half of the cost covered.",
+   "Category III: Parent/Guardian income above ₹20,000/- per month – full cost to be borne by the beneficiary."
+  ],
+  "rules": [
+   "The applicant's age should be 60 years and above.",
+   "The applicant should not have availed the benefit of this scheme earlier."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/sstsc"
+ },
+ {
+  "id": "sasss",
+  "category": "old_age",
+  "state": "Andhra Pradesh",
+  "name": "Sanction of Adult Sticks to Senior Citizens",
+  "summary": "The \"Sanction of Adult Sticks to Senior Citizens\" scheme aims to provide walking sticks to senior citizens. This initiative ensures that eligible senior citizens receive the necessary support to enhance their mobility and independence.",
+  "benefit": [
+   "Eligible beneficiaries of this scheme will be provided with a DAISY Player to facilitate accessible learning and information access."
+  ],
+  "rules": [
+   "The applicant should have 40% or above disability and meet the eligibility criteria as specified in the RPwD Act, 2016.1. The applicant should be eligible for sanction only once in three years.",
+   "The applicant's family annual income should not exceed ₹3,00,000/-."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/sasss"
+ },
+ {
+  "id": "oapsapbandocwwb",
+  "category": "old_age",
+  "state": "Arunachal Pradesh",
+  "name": "Old Age Pension Scheme (APB&OCWWB)",
+  "summary": "The scheme “Old Age Pension Scheme” was started by the Department of Labour and Employment, Govt. of Arunachal Pradesh for the registered workers of Arunachal Pradesh Building & Other Construction Workers Welfare Board (APB&OCWWB).",
+  "benefit": [
+   "Cash assistance of ₹500/- per month, to the old age beneficiaries with an increase in ₹10/- on completion of every 5 years."
+  ],
+  "rules": [
+   "The applicant should be a permanent resident of Arunachal Pradesh.",
+   "The applicant must be employed in the Building and Other Construction works.",
+   "The applicant should be registered with Labour Welfare Board (APB&OCWWB).",
+   "The applicant with a membership for at least 1 year after the age of 60 years is eligible to apply under the scheme."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/oapsapbandocwwb"
+ },
+ {
+  "id": "oah",
+  "category": "old_age",
+  "state": "Bihar",
+  "name": "Old Age Home (Sahara)",
+  "summary": "This scheme is to bring qualitative improvement in the living standards of old people of the state. Establishment and expansion of rehabilitation programs/ services and capacity building for strengthening the delivery of rehabilitation programs and services.",
+  "benefit": [
+   "Construction and operation of old age home \"Sahara\"",
+   "These old age homes also include housing, clothes, food, medical facilities etc.",
+   "Facilities will be available for qualitative improvement in the standard of living, cooperation and proper care of destitute and poor old people of the state."
+  ],
+  "rules": [
+   "Applicants should come under the below poverty line ( BPL) category (or)",
+   "Annual Income should be below Rs. 60,000/"
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/oah"
+ },
+ {
+  "id": "mvpy-bihar",
+  "category": "old_age",
+  "state": "Bihar",
+  "name": "Mukhyamantri Vridhjan Pension Yojna",
+  "summary": "The scheme “Mukhyamantri Vridhjan Pension Yojna” is an old-age pension scheme implemented by the Department of Social Welfare, Government of Bihar to provide financial assistance to elderly citizens. Under the scheme, a monthly pension is given to individuals who are aged 60 years or above.",
+  "benefit": [
+   "A monthly pension of ₹400/- will be provided to individuals who are in the age group of 60-79 years.",
+   "A monthly pension of ₹500/- will be provided to the individuals whose age is 80 years and above.",
+   "Note: The pension amount is transferred directly to the beneficiary bank account using the Direct Benefit Transfer (DBT) method."
+  ],
+  "rules": [
+   "The applicant should be a permanent resident of Bihar.",
+   "The age of the applicant should be 60 years or above.",
+   "The applicant should not be a retired government employee, in order to avail of the benefits of the scheme.",
+   "The applicant should not be receiving any pension from government service, family pension or social security pension any other source for this purpose."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/mvpy-bihar"
+ },
+ {
+  "id": "ignoapsb",
+  "category": "old_age",
+  "state": "Bihar",
+  "name": "Indira Gandhi National Old Age Pension Scheme- Bihar",
+  "summary": "Under this scheme, a monthly pension is provided to elderly people (women/men) aged 60 years or above belonging to Below Poverty Line (BPL) families to support them financially. This scheme is centrally sponsored.",
+  "benefit": [
+   "Under this scheme, eligible beneficiaries will receive monthly pension as follows",
+   "Beneficiaries aged 60 to 79 years: ₹400/- per month",
+   "Beneficiaries aged 80 years or above: ₹500/- per month",
+   "Note: The pension amount is being paid to the beneficiaries under the Direct Benefit Transfer (DBT) process. In this process, the pension amount is paid directly into the accounts of the beneficiaries through PFMS from the state level on the basis of the account number provided by the beneficiaries."
+  ],
+  "rules": [
+   "The applicant (Woman/Man) should be a resident of Bihar.",
+   "The applicant should be a senior citizen.",
+   "The applicant should be 60 years of age or older.",
+   "The applicant should belong to a Below Poverty Line (BPL) family.",
+   "The applicant should not be receiving pension benefits under any social security scheme."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ignoapsb"
+ },
+ {
+  "id": "oapc",
+  "category": "old_age",
+  "state": "Chandigarh",
+  "name": "Old Age Pension - Chandigarh",
+  "summary": "The Old Age Pension scheme aims to provide financial assistance and support to elderly citizens who have reached a certain age and require regular income for their sustenance.",
+  "benefit": [
+   "Pension Amount- ₹1000/- per month."
+  ],
+  "rules": [
+   "The applicant's family's annual income should not exceed ₹1,50,000/",
+   "The applicant resident should be at UT, Chandigarh for more than 3 years.",
+   "The applicant's age should be 60 years and above."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/oapc"
+ },
+ {
+  "id": "ignoapsch",
+  "category": "old_age",
+  "state": "Chhattisgarh",
+  "name": "Indira Gandhi National Old Age Pension Scheme- Chhattisgarh",
+  "summary": "Under this scheme, financial assistance is provided to elderly people aged 60 years and above living Below the Poverty Line (BPL) to support them in living a respectful life.",
+  "benefit": [
+   "Eligible beneficiaries under this scheme will receive monthly financial assistance as follows",
+   "Beneficiaries aged 60 to 79 years: ₹500/- per month (Central contribution: ₹200/-, State contribution: ₹300/-). - Beneficiaries aged 80 years or above: ₹650/- per month (Central contribution: ₹500/-, State contribution: ₹150/-)."
+  ],
+  "rules": [
+   "The applicant should be a native of Chhattisgarh.",
+   "The applicant should be a senior citizen.",
+   "The applicant should be 60 years of age or older.",
+   "The applicant's name should be included in the list of families living Below Poverty Line.",
+   "The applicant should not be receiving pension benefits from any other Central or State Government pension scheme."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ignoapsch"
+ },
+ {
+  "id": "psoap",
+  "category": "old_age",
+  "state": "Dadra & Nagar Haveli and Daman & Diu",
+  "name": "Pension Scheme to Old Age Persons (Senior Citizen)",
+  "summary": "The objective of this scheme is to provide financial support to eligible senior citizens to cater to their basic needs. The scheme benefits senior citizens aged 60 years and above, providing a monthly pension of ₹1,500/- for those aged 60–69 years and ₹2,000/- for those aged 70 years and above.",
+  "benefit": [
+   "Quantum & Nature of Assistance",
+   "Senior citizens aged 60–69 years: Monthly pension of ₹1,500/-.",
+   "Senior citizens aged 70 years and above: Monthly pension of ₹2,000/-.",
+   "Note: The mode of fund transfer shall be Direct Benefit Transfer (DBT)."
+  ],
+  "rules": [
+   "The applicant should be a domicile of the Dadra & Nagar Haveli and Daman & Diu.",
+   "The applicant should be 60 years or older.",
+   "The applicant's annual family income should not exceed ₹1,50,000/-.",
+   "The applicant should not be receiving financial assistance under any other old age pension scheme."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/psoap"
+ },
+ {
+  "id": "oaa",
+  "category": "old_age",
+  "state": "Delhi",
+  "name": "Old Age Assistance",
+  "summary": "Old Age Assistance or Pension is a welfare scheme of Delhi Govt to provide assistance to Old age needy persons. The primary goal of this scheme is to offer eligible senior citizens financial help in the form of monthly pensions.",
+  "benefit": [
+   "Eligible candidates in the 60–69 age range financial assistance of Rs. 2,000/- per month.",
+   "The government also gives SC/ST/Minority group members an extra Rs. 500/- month.",
+   "Rs. 2,500/- per month will be given to people over 70 years."
+  ],
+  "rules": [
+   "Applicants must be 60 years or older.",
+   "They must have resided in Delhi for a minimum of five years before the date of application.",
+   "The applicant's annual family income from all sources, including rent, interest/dividends on savings and investments, earnings from farming, property sale proceeds, etc., should be less than Rs. 1,00,000.",
+   "The applicant must have an Aadhaar number.",
+   "The applicant must have a singly-operated account in any bank within the National Capital Territory of Delhi only for receiving payment through the Public Financial Management System (PFMS)."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/oaa"
+ },
+ {
+  "id": "fadedp",
+  "category": "old_age",
+  "state": "Gujarat",
+  "name": "Financial Assistance to Destitute Elderly and Disabled Person",
+  "summary": "The scheme \"Financial Assistance to Destitute Elderly and Disabled Person\" provides monthly financial aid to elderly individuals (60+) and severely disabled persons who meet specific income and dependency criteria.",
+  "benefit": [
+   "For beneficiaries aged 60 to 79 years: ₹1,000/- per month- For beneficiaries aged 80 years or more: ₹1,250/- per month"
+  ],
+  "rules": [
+   "Aged 60 years or more and does not have a son aged 21 years or above.",
+   "OR, aged 45 years or more and has a disability of more than 75%.",
+   "OR, listed in the BPL category (Score 0–20) in rural areas or included in the urban BPL list.",
+   "₹1,20,000 or less for rural residents.",
+   "₹1,50,000 or less for urban residents."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/fadedp"
+ },
+ {
+  "id": "ops",
+  "category": "old_age",
+  "state": "Himachal Pradesh",
+  "name": "Old-Age Pension Scheme",
+  "summary": "The Himachal Pradesh government offers an Old Age pension scheme to support elderly citizens who have no means of livelihood. The scheme offers financial assistance to eligible citizens based on their age and income level.",
+  "benefit": [
+   "₹ 850/- per month to pensioners aged between 60 years to 69 years.",
+   "₹ 1500/- per month to pensioners aged 70 years and above."
+  ],
+  "rules": [
+   "The applicants must be a resident of Himachal Pradesh state.",
+   "Such elderly persons whose age is 60 years or more and who do not have proper means of care/upbringing and who have minor children and whose family annual income from all sources does not exceed ₹ 35,000/- Or",
+   "Such elderly persons whose annual family income from all sources does not exceed ₹ 35000/- are eligible for the scheme."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ops"
+ },
+ {
+  "id": "isss-oap",
+  "category": "old_age",
+  "state": "Jammu and Kashmir",
+  "name": "Integrated Social Security Scheme - Old Age Pension",
+  "summary": "ISSS-OAP is a State Sponsored Scheme by the Social Welfare Dept. of the Govt. of Jammu and Kashmir wherein financial assistance is provided to Old Age Persons who have meager support or no source of livelihood. A pension of ₹1000 per pensioner per month is deposited directly into their Bank Account.",
+  "benefit": [
+   "A pension of ₹1000 per pensioner per month is deposited directly into their Bank Account through DBT mode."
+  ],
+  "rules": [
+   "The age of the applicant should be at least 60 Years for Men and at least 55 Years for Women.",
+   "The income of the applicant should be less than ₹ 75,000/- per annum or the applicant should be from the \"Below Poverty Line (BPL)\" Category."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/isss-oap"
+ },
+ {
+  "id": "ignoapsjak",
+  "category": "old_age",
+  "state": "Jammu and Kashmir",
+  "name": "Indira Gandhi National Old Age Pension Scheme (Jammu and Kashmir)",
+  "summary": "Launched on 15th August 1995, the \"Indira Gandhi National Old Age Pension Scheme\" is a pension scheme by the Social Welfare Department, Union Territory of Jammu and Kashmir. The scheme provides monthly financial assistance of ₹1,000/- to Below Poverty Line (BPL) individuals.",
+  "benefit": [
+   "Amount of Pension: ₹1000/- per month.",
+   "Mode of Disbursement: The amount is disbursed directly to the beneficiary through bank transfers or money orders."
+  ],
+  "rules": [
+   "The applicant should be a Jammu and Kashmir.",
+   "The applicant should be 60 years of age or older.",
+   "The applicant should belong to a Below Poverty Line (BPL) family."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ignoapsjak"
+ },
+ {
+  "id": "mrbpy",
+  "category": "old_age",
+  "state": "Jharkhand",
+  "name": "Mukhyamantri Rajya Bridhhabasta Pension Yojana",
+  "summary": "“Mukhyamantri Rajya Bridhhabasta Pension Yojana” is a Social Security Scheme by the Department of Women, Child Development & Social Security, Government of Jharkhand. The scheme provides financial asistance to the age group of 60 years and above.",
+  "benefit": [
+   "Amount: ₹ 1,000/- per month to the eligible beneficiary."
+  ],
+  "rules": [
+   "The applicant should be a permanent resident of Jharkhand.",
+   "The applicant should have attained the age of 60 years or more.",
+   "The applicant should have a Voter ID card and Aadhar Card.",
+   "The applicant should not be a beneficiary under any other Social Security pension scheme.",
+   "The applicant or their spouse should not be a Retired or permanently employed in Central and State Government or in public sector undertakings.",
+   "The applicant or their spouse should not be a recipient of Government pension or pension from Central and State Government or from public sector undertakings.",
+   "Applicant’s family is not an income tax payee."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/mrbpy"
+ },
+ {
+  "id": "vspgsc",
+  "category": "old_age",
+  "state": "Kerala",
+  "name": "Vayomadhuram Scheme For Providing Glucometer To Senior Citizens",
+  "summary": "The scheme “Vayomadhuram Scheme for Providing Glucometer to Senior Citizens” was launched by the Department of Social Justice, Government of Kerala.",
+  "benefit": [
+   "Glucometers are provided freely to elderly diabetic persons coming under Below Poverty Line (BPL) category.",
+   "Glucometers are provided to 1000 diabetic old age persons in each district of Kerala."
+  ],
+  "rules": [
+   "The applicant should be a native and resident of Kerala State.",
+   "The applicant’s age has to be 60 years or above.",
+   "The applicants should be from Below Poverty Line (BPL) category.",
+   "An authorized Doctor has to certify that the applicant is suffering from diabetes."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/vspgsc"
+ },
+ {
+  "id": "mspadsc",
+  "category": "old_age",
+  "state": "Kerala",
+  "name": "Mandahasam Scheme To Provide Artificial Dentures To Senior Citizens",
+  "summary": "The scheme “Mandahasam Scheme to Provide Artificial Dentures to Senior Citizens” was launched by the Department of Social Justice, Government of Kerala.",
+  "benefit": [
+   "Under the scheme, one beneficiary would get maximum financial assistance of ₹5,000/- for fixing the tooth.",
+   "Note: The benefit of this scheme is not given for only partial replacement of teeth."
+  ],
+  "rules": [
+   "The applicant should be a native and resident of Kerala State.",
+   "The applicant’s age has to be 60 years or above.",
+   "The applicants should be from Below Poverty Line (BPL) category.",
+   "The persons who have completely lost their teeth or those who have partially lost their teeth and are in a position to have them extracted as they are unusable are eligible to apply under the scheme.",
+   "The persons who have been certified by a qualified dentist in the prescribed form as unfit for placing artificial teeth."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/mspadsc"
+ },
+ {
+  "id": "isssoap",
+  "category": "old_age",
+  "state": "Ladakh",
+  "name": "Integrated Social Security Scheme: Old Age Pension",
+  "summary": "Under this scheme, pension is provided to old aged persons males (60 years & above) and females (55 and above) and who are destitute in the sense of having no means of subsistence from their own source of income or through financial support from family members or other sources.",
+  "benefit": [
+   "Amount of pension: ₹1,000/- per month per beneficiary"
+  ],
+  "rules": [
+   "The applicant should be a permanent resident of the Union Territory of Ladakh.",
+   "The applicant should belong to the Below Poverty Line (BPL) Category.",
+   "The applicant’s age should be 60 years and above for males and 55 years and above for females.",
+   "The applicant should have no means of subsistence from their own source of income or through financial support from family members or other sources."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/isssoap"
+ },
+ {
+  "id": "oaspsl",
+  "category": "old_age",
+  "state": "Lakshadweep",
+  "name": "Union Territory of Lakshadweep Pension Scheme for Old Age",
+  "summary": "The scheme aims to provide monthly financial assistance of ₹1,500/- to senior citizens in the UT. The scheme covers persons above 60 years of age who do not have any source of income.",
+  "benefit": [
+   "Eligible beneficiaries receive a pension of ₹1,500/- per month (₹18,000/- per annum).",
+   "Mode of Disbursement",
+   "The pension amount is disbursed directly to the beneficiary’s bank account.",
+   "Frequency of Disbursement",
+   "The pension amount is disbursed on a monthly basis."
+  ],
+  "rules": [
+   "The applicant should be a permanent resident of the Union Territory of Lakshadweep.",
+   "The applicant should be above 60 years of age.",
+   "The applicant’s monthly income should not exceed ₹1,500/- (₹18,000 per annum).",
+   "The applicant should not have any source of income.",
+   "The applicant should not be a beneficiary of any other similar pension scheme provided by the government."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/oaspsl"
+ },
+ {
+  "id": "ignvpy",
+  "category": "old_age",
+  "state": "Madhya Pradesh",
+  "name": "Indira Gandhi National Vridhavastha Pension Yojana",
+  "summary": "Under this scheme, the Madhya Pradesh government provides financial support to the citizens whose families live below the poverty line.",
+  "benefit": [
+   "Pension amount: ₹ 600/- per month."
+  ],
+  "rules": [
+   "The applicant should be a native of Madhya Pradesh.",
+   "The age of the applicant (male or female) is 60 years or more.",
+   "The applicant should belong to a family living below the poverty line as per the criteria set by the Government of India."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ignvpy"
+ },
+ {
+  "id": "sssvpy",
+  "category": "old_age",
+  "state": "Madhya Pradesh",
+  "name": "Samagra Samajik Suraksha Vridhavastha Pension Yojana",
+  "summary": "Initiative of the Department of Social Justice and Empowerment of Persons with Disabilities under the Madhya Pradesh started the scheme \"Samagra Samajik Suraksha Vridhavastha Pension Yojana\" for the older age people of the state.",
+  "benefit": [
+   "Pension amount: ₹ 600/- per month."
+  ],
+  "rules": [
+   "The applicant should be a native of Madhya Pradesh.",
+   "The applicant age should be more than 60 years.",
+   "The name should be mentioned on the Samagra portal."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/sssvpy"
+ },
+ {
+  "id": "sssvamnapy",
+  "category": "old_age",
+  "state": "Madhya Pradesh",
+  "name": "Samagra Samajik Suraksha Vridh Ashram Mai Nivaasarat Ant-vasi Pension Yojana",
+  "summary": "Under this scheme, the Madhya Pradesh government provides financial support to the citizens who live in old age homes recognized by the Department of Social Justice.",
+  "benefit": [
+   "Pension amount: ₹ 600/- per month."
+  ],
+  "rules": [
+   "The applicant is a native of Madhya Pradesh.",
+   "The applicant Resident above 60 years of age residing in Vridvashram.",
+   "The applicant's name is marked on the Samagra portal."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/sssvamnapy"
+ },
+ {
+  "id": "igoapsm",
+  "category": "old_age",
+  "state": "Maharashtra",
+  "name": "Indira Gandhi National Old Age Pension Scheme (Maharashtra)",
+  "summary": "The scheme \"Indira Gandhi National Old Age Pension\" is a social welfare scheme by the Social Justice & Special Assistance Department, Government of Maharashtra. In this scheme, ₹600 per month is provided to elderly individuals aged 65 years and above from BPL families.",
+  "benefit": [
+   "A monthly financial assistance of ₹600/-."
+  ],
+  "rules": [
+   "The applicant should be a resident of Maharashtra.",
+   "The applicant should be 65 years of age or older.",
+   "The applicant should be from a Below Poverty Line (BPL) family.",
+   "The applicant should not be receiving pension benefits under any social security scheme."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/igoapsm"
+ },
+ {
+  "id": "pbbwc60y",
+  "category": "old_age",
+  "state": "Manipur",
+  "name": "Pension to the Beneficiary Building Worker Who Has Completed 60 Years",
+  "summary": "The Manipur Building and Other Construction Workers' Welfare Board provides a monthly pension to workers who have completed 5 years of service as a registered beneficiary and reached 60.",
+  "benefit": [
+   "Pension of ₹500/- per month with an increase of ₹10/- for each additional year of service beyond the initial 5 years."
+  ],
+  "rules": [
+   "The applicant should be registered under the Manipur Building and Other Construction Workers' Welfare Board.",
+   "The registered applicant should be working as a building worker for not less than 5 years.",
+   "The applicant's age should be 60 years or above."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/pbbwc60y"
+ },
+ {
+  "id": "ssch",
+  "category": "old_age",
+  "state": "Mizoram",
+  "name": "State Senior Citizens Home",
+  "summary": "The Social Welfare & Tribal Affairs Department, Government of Mizoram launched the State Senior Citizens Home for the homeless aged persons. It provides shelter and facilities to homeless elderly individuals aged 60 and above, who lack family support.",
+  "benefit": [
+   "Safe and secure living space for homeless elderly residents.",
+   "Recreational and wellness programs to enhance quality of life.",
+   "Access to essential amenities and supportive care."
+  ],
+  "rules": [
+   "The applicant should be a resident of Mizoram.",
+   "The applicant's age should be 60 years or older.",
+   "The applicant should have no supporter/relative."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ssch"
+ },
+ {
+  "id": "hiai",
+  "category": "old_age",
+  "state": "Puducherry",
+  "name": "Home for the Aged and Infirm",
+  "summary": "The scheme “Home for the Aged and Infirm\" was launched by the Department of Social Welfare, Government of Puducherry. The objective of this scheme is to cater to the needs of persons who are aged/infirm, i.e. senior citizens, both male and female above the age of 60 years from BPL Family.",
+  "benefit": [
+   "Free Food, Lodging, Medical Facilities.",
+   "In-door Entertainments Such as Television, Radio, Books Etc.",
+   "4 Sets of Clothes Are Provided to Them Every Year.",
+   "₹ 5/- is Given to Them Daily as Pocket Money.",
+   "Annual Tour to Places of Interest is Conducted for the Inmates Subject to Their Health Conditions.",
+   "Annual Day Function is Also Celebrated Without Affecting Their Health Conditions.",
+   "The Inmates Can Continue to Stay in the Home Till the End of Their Life."
+  ],
+  "rules": [
+   "The applicant should have no one to look after them.",
+   "The applicant should be above 60 years of age.",
+   "The applicant should not be suffering from communicable disease or mental illness is not be admitted to the Home."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/hiai"
+ },
+ {
+  "id": "oadp",
+  "category": "old_age",
+  "state": "Puducherry",
+  "name": "Old Age And Destitute Pension",
+  "summary": "The Government of Puducherry introduced Old Age And Destitute Pension Scheme to extend a helping hand by way of monthly financial assistance to Old Age Persons/Widows/ Deserted Women/ Unmarried Women and Enuches so that they could defray some petty personal expenses without depending on others.",
+  "benefit": [
+   "₹1500/- per month for Old Age Persons, Destitute women, Widows, and Transgender with age less than 60 years.",
+   "₹2000/- per month for Old Age Persons, Destitute women, Widows, and Transgender with age between 60 years and 79 years.",
+   "₹3000/- per month for Old Age Persons, Destitute women, Widows, and Transgender with age 80 years and above."
+  ],
+  "rules": [
+   "Old Age both men and Women above fifty-five years.",
+   "Widows above 18 years of age.",
+   "Deserted Women consecutively deserted for the past seven years.",
+   "Unmarried Women above 40 years.",
+   "Transgender above 21 years."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/oadp"
+ },
+ {
+  "id": "fdbcsc",
+  "category": "old_age",
+  "state": "Puducherry",
+  "name": "Free Distribution of Blankets and Chappals to Senior Citizen",
+  "summary": "The scheme “Free Distribution of Blankets and Chappals to Senior Citizen\" was launched by the Dept of Social Welfare, Govt of Puducherry. The objective of this scheme is to enable the poor senior citizens, aged 60 years and above and residing in Puducherry, to receive blankets and chappals.",
+  "benefit": [
+   "One Blanket and One Pair of Chappals Every Year."
+  ],
+  "rules": [
+   "The applicant should be a Native/Resident of the Union Territory of Puducherry.",
+   "The age of the applicant should be 60 years or above.",
+   "The applicant should be a recipient of Old Age Pension."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/fdbcsc"
+ },
+ {
+  "id": "faoapstbc",
+  "category": "old_age",
+  "state": "Puducherry",
+  "name": "Financial Assistance to Old Age Pensioner Suffering From TB/ Cancer",
+  "summary": "“Financial Assistance to Old Age Pensioner Suffering From TB/ Cancer” by the Dept of Women & Child Development, Govt of Puducherry, was introduced to extend a helping hand by way of financial assistance to Old Age/Destitute Pensioners who are suffering from TB/Cancer to meet the medical expenses.",
+  "benefit": [
+   "₹500/- per month in addition to the old age pension amount."
+  ],
+  "rules": [
+   "The applicant should be a citizen of India.",
+   "The applicant should be 60 years or above in age.",
+   "The applicant should be a Old Age Pensioner or a Destitute Pensioner.",
+   "The applicant should be suffering from T.B./Cancer."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/faoapstbc"
+ },
+ {
+  "id": "gfaffeoadp",
+  "category": "old_age",
+  "state": "Puducherry",
+  "name": "Grant Of Financial Assistance For The Funeral Expenses Of Old Age/ Destitute Pensioner",
+  "summary": "The Government of Puducherry introduced the Grant Of Financial Assistance For The Funeral Expenses Of Old Age/Destitute Pensioner Scheme to extend a helping hand by way of monthly financial assistance to Old Age/Destitute Pensioners.",
+  "benefit": [
+   "₹ Rs.500/- pm in addition to the old age pension amount."
+  ],
+  "rules": [
+   "Old Age and Destitute pensioners suffering from T.B./Cancer."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/gfaffeoadp"
+ },
+ {
+  "id": "oapsp",
+  "category": "old_age",
+  "state": "Punjab",
+  "name": "Old Age Pension Scheme - Punjab",
+  "summary": "Punjab State Government started a pension for old age person of the state people.",
+  "benefit": [
+   "Amount : ₹ 1,500/- per month"
+  ],
+  "rules": [
+   "Beneficiary should be a Permanent Resident of Punjab.",
+   "The Annual Income of Beneficiary should not be more than Rs. 60,000/- per year.",
+   "The Age of Beneficiary should be",
+   "Men: 65 Years or Above.",
+   "Women :58 Years or Above.",
+   "Beneficiary should own any of the below mentioned amount of land",
+   "Maximum 2.5 Acre Nehri or Chahi Land, OR",
+   "Maximum 5 Acre Barani Land, OR",
+   "Waterlogged 5 Acre Land."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/oapsp"
+ },
+ {
+  "id": "oapspbocwwb",
+  "category": "old_age",
+  "state": "Punjab",
+  "name": "Old Age Pension Scheme (P.B.O.C.W.W.B)",
+  "summary": "The \"Old Age Pension Scheme'' by the BOCW Welfare Board, Department of Labour, Punjab, is a welfare scheme that provides pension to registered construction workers aged above 60 years and have completed 3 years of membership with the Board.",
+  "benefit": [
+   "Financial Assistance: A pension of ₹2,000/- Per Month."
+  ],
+  "rules": [
+   "The applicant should be a resident of Punjab.",
+   "The applicant should be a Building/ Construction Worker (Unorganised Worker).",
+   "The applicant should be between 18 and 60 years.",
+   "The applicant should have engaged in building and construction work for at least 90 days in a given year.",
+   "The applicant should have a monthly income of ₹15,000/- or below.",
+   "The applicant should not be a member of any other Welfare Fund established under any law.",
+   "The applicant should not have membership of the Employees' Provident Fund (EPF)/ National Pension System (NPS)/ Employees' State Insurance Corporation (ESIC).",
+   "The applicant should not be an income tax payer."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/oapspbocwwb"
+ },
+ {
+  "id": "ignoapsp",
+  "category": "old_age",
+  "state": "Punjab",
+  "name": "Indira Gandhi National Old Age Pension Scheme (Punjab)",
+  "summary": "In this scheme, persons aged between 60 and 79 years receive a pension of ₹200/- per month, while those aged 80 years and above receive ₹500/- per month. The scheme applies only to persons belonging to the Below Poverty Line (BPL) category.",
+  "benefit": [
+   "₹200/- month, for persons aged 60 to 79 years.",
+   "₹500/- month, for persons aged 80 years and above."
+  ],
+  "rules": [
+   "The applicant should be a resident of Punjab.",
+   "The applicant should be 60 years of age or older.",
+   "The applicant should be from a Below Poverty Line (BPL) family.",
+   "The applicant should not be receiving pension benefits under any social security scheme."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ignoapsp"
+ },
+ {
+  "id": "cbtfw60ya-p",
+  "category": "old_age",
+  "state": "Punjab",
+  "name": "Concessional Bus Travel Facility to Women above 60 years of age- Punjab",
+  "summary": "Under the scheme, all the women of 60 years and above residing in the State of Punjab have been given the benefit w.e.f. 12.11.1999 for 50% concession in bus fare in the Punjab Roadways and Pepsu Road Transport Corporation Buses.",
+  "benefit": [
+   "Under this scheme, 50% concession in bus fare for women in the State Government buses."
+  ],
+  "rules": [
+   "All women of 60 years and above residing in the State of Punjab can avail of the benefits under the scheme."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/cbtfw60ya-p"
+ },
+ {
+  "id": "mvspy",
+  "category": "old_age",
+  "state": "Rajasthan",
+  "name": "Mukhyamantri Vriddhjan Samman Pension Yojana",
+  "summary": "The Rajasthan government's Social Justice and Empowerment Department launched the \"Mukhyamantri Vriddhjan Samman Pension Yojana\" program, a social welfare initiative that aims to improve the lives of senior citizens residing in the state by providing them with monthly financial assistance.",
+  "benefit": [
+   "Pension amount : ₹1,000/- per month"
+  ],
+  "rules": [
+   "The applicant should be a native of Rajasthan and living in Rajasthan,",
+   "The female applicant should be 55 years or older.",
+   "The male applicant should be aged 58 years or older",
+   "The total annual income of the wife/husband from all sources should be less than ₹48,000/",
+   "People belonging to BPL/Antyodaya/Aastha Card holding families/Sahariya/Kathauri, Khairwa castes have been exempted from the income-related condition."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/mvspy"
+ },
+ {
+  "id": "slesvkspy",
+  "category": "old_age",
+  "state": "Rajasthan",
+  "name": "Suraksha Laghu Evan Simant Vriddhajan Krishak Samman Pension Yojana",
+  "summary": "The Rajasthan government's Social Justice and Empowerment Department launched the \"Suraksha Laghu Evan Seemaant Vrddhajan Krshak Sammaan Penshan Yojana\" program, a social welfare initiative that aims to improve the lives by providing them with monthly financial assistance.",
+  "benefit": [
+   "To a pensioner below 75 years of age : ₹750/- per month",
+   "To pensioners aged 75 years and above : ₹1,000/- per month"
+  ],
+  "rules": [
+   "The applicant should be a native of Rajasthan State.",
+   "The applicant should be a farmer.",
+   "The female applicant's age should be more than 55 years and the male more than 58 years."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/slesvkspy"
+ },
+ {
+  "id": "ignoapstn",
+  "category": "old_age",
+  "state": "Tamil Nadu",
+  "name": "Indira Gandhi National Old Age Pension Scheme -Tamil Nadu",
+  "summary": "The 'Indira Gandhi National Old Age Pension Scheme' was launched by the Social Welfare and Women Empowerment Department, Government of Tamil Nadu. A pension of ₹1,000 is provided to destitute old age persons of 60 years and above belonging to households below the poverty line.",
+  "benefit": [
+   "Pension",
+   "₹1,000/- per month.",
+   "Free Clothes during Pongal and Deepavali",
+   "One free dhoti to a male pensioner.",
+   "One free saree to a female pensioner.",
+   "Free Rice in Anganwadi Centres",
+   "2kg/month to those who are taking nutritious meal.",
+   "4kg/month to those who are not taking nutritious meal."
+  ],
+  "rules": [
+   "The applicant should be destitute.",
+   "The applicant's age should be 60 years and above.",
+   "The applicant should belong to the \"Below Poverty Line\" category."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ignoapstn"
+ },
+ {
+  "id": "oapsucmupt",
+  "category": "old_age",
+  "state": "Tamil Nadu",
+  "name": "Old Age Pension Scheme under Chief Minister’s Uzhavar Padhukappu Thittam",
+  "summary": "The 'Old Age Pension Scheme under Chief Minister’s Uzhavar Padhukappu Thittam' is a state scheme. The scheme aims to give a pension of ₹1,000/- to old-age farmers and destitute agricultural labourers who have membership card under CMPUT.",
+  "benefit": [
+   "Pension",
+   "₹1,000/- per month.",
+   "Free Clothes during Pongal and Deepavali",
+   "One free dhoti to a male pensioner.",
+   "One free saree to a female pensioner.",
+   "Free Rice in Anganwadi Centres",
+   "2kg/month to those who are taking nutritious meal.",
+   "4kg/month to those who are not taking nutritious meal."
+  ],
+  "rules": [
+   "The applicant should be destitute.",
+   "The applicant's age should be 60 years and above.",
+   "The applicant should be farmer or a landless agricultural labour.",
+   "The applicant's fixed assets should not exceed ₹1,00,000/-."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/oapsucmupt"
+ },
+ {
+  "id": "oap",
+  "category": "old_age",
+  "state": "Uttarakhand",
+  "name": "Old Age Pension Scheme - Uttarakhand",
+  "summary": "Under this scheme, a monthly pension of ₹1,500/- is provided to senior citizens (both husband and wife) in the state who are 60 years of age or above and whose family’s monthly income is up to ₹4,000/- or who belong to the BPL category.",
+  "benefit": [
+   "A pension of ₹1,500/- per month is provided to eligible beneficiaries."
+  ],
+  "rules": [
+   "The applicant must be a resident of Uttarakhand.",
+   "The applicant must be 60 years of age or above.",
+   "The applicant’s family monthly income must not exceed ₹4,000/- or the applicant must belong to the BPL category.",
+   "The applicant must not be receiving any other pension."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/oap"
+ },
+ {
+  "id": "ogoaih",
+  "category": "old_age",
+  "state": "Uttarakhand",
+  "name": "State Government-Run Old Age and Infirm Homes",
+  "summary": "Under this scheme, free residential, food, clothing, and healthcare are provided to destitute elderly individuals above 60 years in state-run residential facilities.",
+  "benefit": [
+   "The following facilities are provided to elderly individuals in government-run Old Age and Infirm Homes",
+   "Free accommodation",
+   "Free nutritious meals",
+   "Free clothing",
+   "Free medical care, etc."
+  ],
+  "rules": [
+   "The applicant must be a permanent resident of Uttarakhand.",
+   "The applicant should be a male or female.",
+   "The applicant's age must be 60 years or above.",
+   "There is no income ceiling for eligibility.",
+   "The applicant must not have a communicable disease (certified by a government doctor)."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ogoaih"
+ },
+ {
+  "id": "oapcwcsf",
+  "category": "old_age",
+  "state": "Uttarakhand",
+  "name": "Old Age Pension Scheme- On Completion Of 65 Years (UKBOCWWB)",
+  "summary": "The scheme aims to provide a monthly pension of ₹1,500/- to construction workers registered with the Uttarakhand Building and Other Construction Workers Welfare Board who have attained the age of 65 years.",
+  "benefit": [
+   "Pension Amount: ₹1,500/- Per Month"
+  ],
+  "rules": [
+   "The applicant must be a registered construction worker with the Uttarakhand Building and Other Construction Workers Welfare Board.",
+   "The applicant must have attained the age of 65 years."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/oapcwcsf"
+ },
+ {
+  "id": "oapcwcs",
+  "category": "old_age",
+  "state": "Uttarakhand",
+  "name": "Old Age Pension Scheme - On Completion of 60 Years (UKBOCWWB)",
+  "summary": "The scheme aims to provide a monthly pension of ₹1,000/- to construction workers registered with the Uttarakhand Building and Other Construction Workers Welfare Board who have attained the age of 60 years.",
+  "benefit": [
+   "Pension Amount: ₹1,000/- per month"
+  ],
+  "rules": [
+   "The applicant must be a construction worker registered with the Uttarakhand Building and Other Construction Workers Welfare Board.",
+   "The applicant must have completed 60 years of age."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/oapcwcs"
+ },
+ {
+  "id": "oapwb",
+  "category": "old_age",
+  "state": "West Bengal",
+  "name": "Old Age Pension",
+  "summary": "In 2010, the Women and Child Development and Social Welfare Department of the West Bengal State Government introduced the \"Old Age Pension\" scheme.",
+  "benefit": [
+   "₹1,000/- per month."
+  ],
+  "rules": [
+   "Applicant must be a resident of West Bengal State.",
+   "Applicant must be 60 years old or above, but in the case of physically and mentally handicapped individuals, the age limit for eligibility is 55 years.",
+   "Applicant should not have any relation capable of providing financial support (here “relation” means: Son/ Grand Son/ Husband/Wife/ Unmarried daughter/ Parents).",
+   "The income of the applicant should not exceed ₹ 1,000/- per month.",
+   "The applicant should not be a recipient of any other Government pension.",
+   "The applicant should be residing in the State for not less than ten years on the date of making the application."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/oapwb"
+ },
+ {
+  "id": "jjoaps",
+  "category": "old_age",
+  "state": "West Bengal",
+  "name": "Jai Johar (Old Age Pension) Scheme",
+  "summary": "“Jai Johar (Old Age Pension)” is a Social Security Scheme by the Tribal Development Dept, Govt of West Bengal. The scheme is aimed at the ST residents of West Bengal of the age of 60 years and above. A monthly pension of ₹ 1,000/- is transferred to the individual bank account of the beneficiary.",
+  "benefit": [
+   "A monthly pension of ₹1,000/- is transferred directly to the individual bank account of the beneficiary."
+  ],
+  "rules": [
+   "The applicant should be a permanent resident of West Bengal.",
+   "The applicant should belong to the Scheduled Tribe (ST) category.",
+   "The applicant should have attained the age of 60 years or more.",
+   "The applicant should not be a beneficiary under any other Social Security pension scheme.",
+   "The applicant should not be a recipient of Government pension or pension from any other organization."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/jjoaps"
+ },
+ {
+  "id": "obs",
+  "category": "old_age",
+  "state": "West Bengal",
+  "name": "Toposili Bandhu (Old Age Pension) Scheme",
+  "summary": "\"Toposili Bandhu\" (Old Age Pension) scheme was initiated by the Backward Classes Welfare Department and Tribal Development Department of West Bengal Government.",
+  "benefit": [
+   "Pension : ₹1,000/- per month."
+  ],
+  "rules": [
+   "The applicant should be a permanent resident of West Bengal.",
+   "The applicant should belong to the Scheduled Caste (SC) category.",
+   "The applicant should have attained the age of 60 years or more.",
+   "The applicant should not be a beneficiary under any other Social Security pension scheme.",
+   "The applicant should not be a recipient of Government pension or pension from any other organization."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/obs"
+ },
+ {
+  "id": "olahwucf",
+  "category": "old_age",
+  "state": "West Bengal",
+  "name": "Old Age Pension To Handloom Weavers Under Coop. Fold",
+  "summary": "The “Old Age Pension To Handloom Weavers” scheme implemented by the MSME and Textiles Dept., aims to provide monthly financial assistance in the form of pension to a weaver member of a handloom cooperative society.",
+  "benefit": [
+   "An amount of ₹1000/- per month."
+  ],
+  "rules": [
+   "The applicant should be a resident of West Bengal.",
+   "The age of the applicant should be 60 years or above.",
+   "The applicant should be a weaver member of a handloom cooperative society.",
+   "The applicant should have worked for at least 10 years under the cooperative society on the date of making the application.",
+   "The applicant should not have any source of income.",
+   "The applicant should not be in a position to earn his/her livelihood.",
+   "The applicant should be permanently incapacitated for work due to physical or mental infirmity.",
+   "The applicant should not have any relation who can maintain him/her.",
+   "The applicant should not have availed any pension from the State Government or Government of India."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/olahwucf"
+ },
+ {
+  "id": "pmrs",
+  "category": "student",
+  "state": "",
+  "name": "Pre-Matric Scholarship",
+  "summary": "The scholarship is designed to provide OBC students with the necessary financial resources studying at pre-matriculation stage to enable them to complete their education.",
+  "benefit": [
+   "Monthly Rs. 150/- for a maximum of 10 months.",
+   "Annually Rs. 750/- ad hoc grant in one go."
+  ],
+  "rules": [
+   "Native and studying in Uttar Pradesh.",
+   "Annual income of the parents/guardians of the students upto Rs. 2 Lakh.",
+   "Students studying in government schools, aided and recognized educational institutes (provided the availability of the budget). ।"
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/pmrs"
+ },
+ {
+  "id": "nmmss",
+  "category": "student",
+  "state": "",
+  "name": "National Means-cum-Merit Scholarship Scheme",
+  "summary": "The objective of the scheme is to award scholarships to meritorious students of economically weaker sections to arrest their drop out at class VIII and encourage them to continue their education at secondary stage.",
+  "benefit": [
+   "Under this scheme, 1,00,000 fresh scholarships @ ₹12,000/- per annum (₹1,000 per month) are awarded to the meritorious students every year at Class IX level, which can be continued upto Class Xll.",
+   "The awardees will be required to open bank accounts preferably in SBI, or any public sector bank or any scheduled bank which has core banking facility.",
+   "The amount of scholarships will be disbursed to students directly into their bank accounts by electronic transfer through Direct Benefit Transfer (DBT)."
+  ],
+  "rules": [
+   "Mental Ability Test (MAT), 90 minutes duration: 90 multiple-choice questions testing verbal and non-verbal meta-cognitive abilities like reasoning and critical thinking. The questions in the test may be on analogy. classification. numerical series, pattern perception, hidden figure, etc.",
+   "Scholastic Aptitude Test (SAT), 90 minutes duration: 90 multiple-choice questions covering subjects, namely, science, social studies, and mathematics, as taught in classes 7th and 8th.",
+   "The students must pass both the MAT and the SAT with at least 40 % marks in aggregate taken together for these two tests. For the SC/ST students, this cut-off will be 32% marks."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/nmmss"
+ },
+ {
+  "id": "nsfpgs",
+  "category": "student",
+  "state": "",
+  "name": "National Scholarship For Post Graduate Studies",
+  "summary": "A scheme started by Ministry of Education for the student Higher education.",
+  "benefit": [
+   "Scholarships of Rs.15,000/- per month for 10 months in a year."
+  ],
+  "rules": [
+   "Applicant must be pursuing first postgraduate degree.",
+   "Applicant who have already completed a postgraduate degree are not eligible to apply.",
+   "Applicant must be enrolled in first year of postgraduate program.",
+   "Applicant must be under 30 years old.",
+   "Applicant must be enrolled in full-time program.",
+   "Applicant must be pursuing recognized postgraduate degree program."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/nsfpgs"
+ },
+ {
+  "id": "pmsssc",
+  "category": "student",
+  "state": "",
+  "name": "Pre- Matric Scholarships Scheme for Scheduled Castes & Others",
+  "summary": "The Pre-Matric Scholarship Scheme for Scheduled Castes & others is a Centrally Sponsored Scheme implemented by the Ministry of Social Justice and Empowerment, Government of India.",
+  "benefit": [
+   "The students shall be given a consolidated academic allowance, as follows",
+   "Day Scholar:- ₹3,500/- per annum1. Hosteller",
+   "Component 1- ₹7,000/- per annum",
+   "Component 2- ₹8,000/- per annum (For Class III-X)",
+   "In addition, a 10% extra allowance shall be given to Divyang (Disabled) students."
+  ],
+  "rules": [
+   "The scholarships are open to Nationals of India only.",
+   "Component 1: Pre Matric Scholarship for SC students",
+   "Component 2: Pre-Matric scholarship for children of parents/guardians engaged in Unclean and hazardous Occupation",
+   "Persons who are Manual Scavengers.",
+   "Tanners & Flayers.",
+   "Waste pickers.",
+   "Persons engaged in hazardous cleaning.",
+   "Eligible for one scholarship at a time for classes I to X. Notify awarding body if another scholarship is received."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/pmsssc"
+ },
+ {
+  "id": "iu-sss-ner",
+  "category": "student",
+  "state": "",
+  "name": "“Ishan Uday” Special Scholarship Scheme For North Eastern Region",
+  "summary": "A scholarship scheme by the Ministry of Education and the University Grants Commission. Taking special interest with regard to the promotion of higher education in the NER, i.e. for improving the GER, promoting higher education, and encouraging children belonging to the economically weaker sections.",
+  "benefit": [
+   "UGC will award 10,000 (ten thousand) fresh scholarships per year.",
+   "₹5,400/- per month for general degree courses and ₹7,800/- per month for technical/medical/professional/paramedical courses.",
+   "The scholar would be awarded from the date of joining the course, as certified by the University/Institution/ College."
+  ],
+  "rules": [
+   "Universities/Institutions/Colleges included under Section 2(f) and 12 (B) of the UGC Act.",
+   "Deemed to be Universities included under Section 3 of the UGC Act, 1956 and eligible to receive grants-in-aid from UGC.",
+   "Universities/Institutions/Colleges funded by the Central / State Government.",
+   "Institutes of National Importance.",
+   "Institutions recognised by other Statutory councils within as well as outside.",
+   "The admission should have been made to a University/ Institution/ College with the AISHE code.",
+   "Scholarship granted under the scheme will be renewed during the period of the first degree course, subject to good conduct and maintenance of prescribed attendance."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/iu-sss-ner"
+ },
+ {
+  "id": "pmssrpf",
+  "category": "student",
+  "state": "",
+  "name": "Prime Minister's Scholarship Scheme for Railway Protection Force",
+  "summary": "Prime Minister’s Scholarship Scheme (PMSS) for RPF was announced by Hon’ble Prime Minister of India in his address to the nation from the historical Red Ford on 15th August 2005 to encourage higher technical and professional education for the dependent wards of Ex/Serving RPF/RPSF personnel& widows.",
+  "benefit": [
+   "The amount of the scholarship would be as follows",
+   "(i) ₹2500/- per month for male students",
+   "(ii) ₹3000/- per month for female students",
+   "Letter from Hon’ble Prime Minister - All applicants selected under the new category will be given a personal letter from Hon’ble Prime Minister in appropriate language.",
+   "Duration of the Scholarship: Two to five years as per the duration of the course.",
+   "Note: The payment of the scholarship will be granted after approval of the DG/RPF as per order of merit in each year."
+  ],
+  "rules": [
+   "The dependent wards of Ex/Serving RPF/RPSF personnel and widows (below the Rank of Gazetted officer) are eligible to apply under the scheme.",
+   "Students who have taken regular admission are only eligible for PMSS.",
+   "Students should have secured 60% and above in Minimum Entry Qualification (MEQ) i.e. 12th Std., Diploma/Graduation.",
+   "The scholarship is admissible for only two wards per family and should be ensured by the beneficiaries as well as by the concerned zonal Railways/RPSF.",
+   "Only the institutes/universities/colleges having AISHE regulations will be permissible/eligible.",
+   "Students studying abroad are not eligible for this scheme.",
+   "No distance learning course is permitted under this scheme."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/pmssrpf"
+ },
+ {
+  "id": "pmyasasvipmsobcebcdnts",
+  "category": "student",
+  "state": "",
+  "name": "PM-YASASVI: Pre-Matric Scholarship for OBC, EBC and DNT Students",
+  "summary": "The objective of the Centrally Sponsored Scheme of Pre-Matric Scholarship for OBC, EBC, and DNT students (who are not covered under SC, ST, or OBC) is welfare and motivation to the children of these categories by providing financial assistance at pre-matriculation or secondary stage.",
+  "benefit": [
+   "Coverage Value of Scholarship",
+   "The students shall be given a consolidated academic allowance of ₹4,000/- per annum.",
+   "Note: The entire scholarship amount both from the State and Central Government will be paid directly into the account of the students or parents ONLY through DBT preferably through an Aadhaar Based Payment System (Aadhaar Payment Bridge-AePS)."
+  ],
+  "rules": [
+   "The scholarships are open to Nationals of India only.",
+   "Scholarship award will be sanctioned in the case of students whose parents/guardians income from all sources does not exceed ₹2,50,000/- per annum.",
+   "The students should be studying in Class IX and X on a full-time basis in Government Schools only.",
+   "They should belong to either of the OBC, EBC, or DNT (who are not covered under SC, ST, or OBC) categories through a valid certificate."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/pmyasasvipmsobcebcdnts"
+ },
+ {
+  "id": "psgs-dip",
+  "category": "student",
+  "state": "",
+  "name": "Pragati Scholarship Scheme For Girl Students (Technical Diploma)",
+  "summary": "A scholarship scheme by AICTE for Girl Students admitted in 1st or 2nd Year of the technical diploma course in an AICTE approved institution. The benefits are provided for a period of max. of 3 years for first-year students and a max. of 2 years for second-year admitted students (later entry).",
+  "benefit": [
+   "₹ 50,000/- per annum for every year of study, i.e. maximum 3 years for first-year admitted students and maximum 2 years for second-year admitted students, through lateral entry as lump sum amount towards payment of college fee, purchase of computer, stationeries, books, equipment, software, etc. No other additional grant will be payable instead of hostel charges medical charges, etc."
+  ],
+  "rules": [
+   "The applicant must be a Girl Student.1. The applicant must be pursuing either the First year of the Diploma course OR the Second year of the Diploma course through lateral entry.1. The annual income of the family (from all sources) must not be more than ₹ 8,00,000 per annum during the current financial year.1. All eligible girls (who submit an online scholarship form) from the following 13 Union Territories and North Eastern States i.e., Andaman and Nicobar Islands (UT), Jammu and Kashmir (UT), Ladakh (UT), Dadra and Nagar Haveli & Daman and Diu (UT), Lakshadweep (UT), Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, & Tripura will be given a scholarship by AICTE."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/psgs-dip"
+ },
+ {
+  "id": "pgssgategpatqsaicte",
+  "category": "student",
+  "state": "",
+  "name": "Post Graduate Scholarship Scheme for GATE/GPAT Qualified Students-AICTE",
+  "summary": "AICTE in order to ensure the development of technical education in India awards Post Graduate Scholarship of ₹12,400/- per month to full-time GATE/CEED qualified students admitted to AICTE approved post-graduate programs in AICTE approved Institutions/University Dept. as per AICTE approved intake.",
+  "benefit": [
+   "Amount of Scholarship",
+   "The Scholarship under the scheme is ₹12,400/- per month per student.",
+   "Other Entitlements: Students are eligible for the following leaves",
+   "Casual leave: 15 days in an academic year",
+   "Medical leave: Maximum of one month (30 days) in an academic year"
+  ],
+  "rules": [
+   "Having a valid GATE/CEED score at the time of admission.",
+   "Must be admitted as a full-time scholar.",
+   "Students of final years of dual degree integrated programmes would also be entitled to a PG Scholarship from the 9th semester onwards i.e. only for one year in the final year.",
+   "Admitted in AICTE approved Institutions/University Departments & AICTE approved programs viz. Master of Engineering, Master of Technology, and Master of Design."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/pgssgategpatqsaicte"
+ },
+ {
+  "id": "pgspcscstc",
+  "category": "student",
+  "state": "",
+  "name": "Post-Graduate Scholarships for Professional Courses for SC/ST Candidates",
+  "summary": "The scheme has been initiated to provide opportunity to deprived sections of the society, viz. SC/ST for undertaking postgraduate level studies in Professional subjects like Engineering & Technology, Management, Pharmacy etc. in recognised Indian Universities/Institutions/Colleges.",
+  "benefit": [
+   "The tenure of the award is for two/three years depending upon the tenure of the postgraduate course and not for an extended period of study, if any.",
+   "Candidates selected for the award of PG scholarships (under ME/M.Tech.) shall be provided a Scholarship @ ₹7800/-per month for the duration of the PG Scholarship.",
+   "For other courses, the amount of scholarship will be paid @₹4500/- per month.",
+   "No contingency is payable to the students selected under the scheme with effect from the selection year 2017-18."
+  ],
+  "rules": [
+   "Universities/Institutions/Colleges included under section 2(f) & and 12(B) of UGC Act.",
+   "Deemed to be Universities included under Section 3 of the UGC Act, 1956, and eligible to receive grants-in-aid from UGC.",
+   "Universities/Institutions/College funded by Central/State Government.",
+   "Institutes of National Importance."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/pgspcscstc"
+ },
+ {
+  "id": "sak-dip",
+  "category": "student",
+  "state": "",
+  "name": "AICTE – Saksham Scholarship Scheme For Specially-Abled Student (Diploma)",
+  "summary": "Saksham is a Scholarship Scheme by the Ministry of Education, implemented by AICTE, aimed at providing encouragement and support to specially-abled children to pursue technical education. This is an attempt to give every young specially-abled student the opportunity to study further.",
+  "benefit": [
+   "₹50,000/- per annum for every year of study i.e. maximum 3 years for the first year admitted students and maximum 2 years for the second year admitted students through lateral entry as lump sum amount towards payment of college fee, purchase of computer, stationeries, books, equipment, software, etc.",
+   "After selection, the awardee will be paid a scholarship through DBT mode on annual basis."
+  ],
+  "rules": [
+   "The candidate should be admitted to the First year of the Diploma level course OR the Second year of the Diploma level course through lateral entry in any of the AICTE-approved institutions of the respective year.",
+   "Specially-abled students have a disability of not less than 40%.",
+   "Family income from all sources should not be more than ₹ 8 lakh per annum during the current financial year. A valid income certificate issued by State /UT Government needs to be enclosed."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/sak-dip"
+ },
+ {
+  "id": "icar-pms-scstc",
+  "category": "student",
+  "state": "",
+  "name": "ICAR - Post Matric Scholarship For Scheduled Caste / Scheduled Tribes Candidates",
+  "summary": "The scheme \"Post-Matric Scholarship to Scheduled Castes / Scheduled Tribes Candidates\" was introduced by ICAR, Dept. of Agricultural Research and Education, to enable the students belonging to the weaker sections of society to complete undergraduate courses.",
+  "benefit": [
+   "VALUE OF SCHOLARSHIP",
+   "The value of the scholarship will be ₹ 1,000/- per month along with a contingent grant of ₹ 750/- per annum for the payment of tuition fees, purchase of books, cost of uniforms, etc.",
+   "DURATION OF SCHOLARSHIP",
+   "The duration of the scholarship will cover the whole of the normal period of the particular degree program to which the candidate is admitted."
+  ],
+  "rules": [
+   "The applicant must be a citizen of India.",
+   "The applicant must belong to Scheduled Castes / Scheduled Tribes communities as defined by the Government of India.",
+   "The applicant must have been admitted to Agricultural Universities in any of the Agriculture & Allied Sciences undergraduate degree programs, viz. B.Sc.(Agri.), B.V.Sc., B.Sc.(Agril. Engg.), B.Sc.(Home Science), B.F.Sc., B.Sc.(Forestry) etc."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/icar-pms-scstc"
+ },
+ {
+  "id": "pmsswsutpp",
+  "category": "student",
+  "state": "",
+  "name": "Prime Minister’s Scholarship Scheme for the Wards of States/UTs Police Personnel",
+  "summary": "The scheme was introduced by the Ministry of Home Affairs, Government of India from the academic session 2019-20 to encourage higher technical & professional education for the dependent wards of States/UTs Police Personnel who are martyred during Terror/Naxal attacks.",
+  "benefit": [
+   "The benefits under the scheme is a follows",
+   "Amount of Scholarship",
+   "₹3,000/- per month for girls.",
+   "₹2,500/- per month for boys",
+   "Note: The above scholarship amount is to be paid annually after selection @ ₹36,000/- to each girl & ₹30,000/- to each boy.",
+   "Duration of Scholarship",
+   "Up to 5 years (depending upon the duration of the course being pursued by the applicant and as approved by the respective regulatory body)."
+  ],
+  "rules": [
+   "Wards admitted in 2nd year of technical/professional Bachelor Degree Course (BE/B. Tech etc) through lateral entry after completion of Diploma courses are eligible for PMSS.",
+   "In case of applicant passed the XII exam from CBSE, marks obtained in the best of five subjects out of 500 will be considered for calculating the percentage of marks in MEQ.",
+   "Only First professional degree courses like BE, B Tech, BDS, MBBS, B.Ed., BBA, BCA, B Pharma, B.Sc (Nursing, Agriculture, etc.) duly recognized by the respective Government Regulatory Bodies, such as All India Council for Technical Education (AICTE), Medical Council of India (MCI), University Grant Commission (UGC)."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/pmsswsutpp"
+ },
+ {
+  "id": "shreyas",
+  "category": "student",
+  "state": "",
+  "name": "Scholarships for Higher Education for Young Achievers Scheme (SHREYAS) (OBC & Others)",
+  "summary": "The scheme aims to ensure the educational empowerment of OBC and EBC students. Through this scheme, fellowships and interest subsidies on overseas education loans are provided to eligible beneficiaries.",
+  "benefit": [
+   "The scheme provides 1,000 Junior Research Fellowships per year for eligible OBC students. Out of the total 1,000 slots, 750 fellowship slots are allocated for subjects covered under the University Grants Commission National Eligibility Test – Junior Research Fellowship.",
+   "The remaining 250 fellowship slots are allocated for subjects covered under the Council of Scientific and Industrial Research–University Grants Commission National Eligibility Test – Junior Research Fellowship for Science streams."
+  ],
+  "rules": [
+   "The applicant must be a student belonging to the Other Backward Classes category.",
+   "The applicant should have qualified the University Grants Commission National Eligibility Test – Junior Research Fellowship or the Council of Scientific and Industrial Research–University Grants Commission National Eligibility Test – Junior Research Fellowship, as per the relevant examination notifications.",
+   "The applicant should be eligible for the award of the National Fellowship for Other Backward Classes and should secure placement in a University, Indian Institute of Technology, or recognised institution."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/shreyas"
+ },
+ {
+  "id": "nfandshests",
+  "category": "student",
+  "state": "",
+  "name": "National Fellowship & Scholarship For Higher Education Of Scheduled Tribe (ST) Students",
+  "summary": "It is a Central Sector Scheme, fully funded by Ministry of Tribal Affairs to grant scholarship to meritorious Scheduled Tribe (ST) students for pursuing higher education in India.",
+  "benefit": [
+   "A. Value of Fellowship",
+   "The applicant selected for the scholarship will be entitled to the stipend as stipulated in the following table subject to fulfillment of conditions laid down in the scheme.",
+   "Course: M.Phil",
+   "Stream: Humanities & Social Sciences",
+   "Scholarship Monthly: Rs.31000/",
+   "Contingency Annually: Rs.10,000/",
+   "Course: M.Phil",
+   "Stream: Science/Engineering Technology",
+   "Scholarship Monthly: Rs.31000/",
+   "Contingency Annually: Rs.12,000/",
+   "Course: Ph.D.",
+   "Stream: Humanities & Social Sciences"
+  ],
+  "rules": [
+   "Eligibility",
+   "Duration: 5 years or the date of dissertation submission, whichever is earlier.",
+   "Income Criteria: There are no income criteria for eligibility in respect of this scholarship.",
+   "Age limit: Maximum 36 years, as of the first day of July of the relevant year of the award of scholarship.",
+   "The Ministry of Tribal Affairs is authorized to select and notify the list of reputed premier Institutions.",
+   "The present list of 252 notified Institutions is given in Annexure- I.",
+   "Students who have been admitted to these notified institutions are not eligible to apply under the Post-Matric Scholarship Scheme of this Ministry, in order to avoid duplication."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/nfandshests"
+ },
+ {
+  "id": "pmsswwcpfp",
+  "category": "student",
+  "state": "",
+  "name": "Prime Minister's Scholarship Scheme for the Wards/Widows of Central Police Force Personnel",
+  "summary": "The scheme aims to encourage higher technical and professional education for the wards of widows and ex-CPF personnel. Service conditions of Central Police Forces (CPFs) Personnel are extremely exacting, tough, rigorous, and peculiar to the Services.",
+  "benefit": [
+   "Amount of Scholarship",
+   "₹1250/- per month for boys",
+   "₹1500/- per month for girls",
+   "Duration of the Scholarship",
+   "Two to five years as approved by the concerned regulatory body for the programme."
+  ],
+  "rules": [
+   "Persons eligible for the scholarship",
+   "(a) Wards and widows of CPFs personnel died in harness.",
+   "(b) Wards of ex-CPFs personnel disabled while on duty.",
+   "(c) Wards of ex-CPFs personnel in receipt of Gallantry Awards.",
+   "(d) Wards & widows of Ex-CPFs/in-service personnel (Below Officer Rank i.e. up to the rank of Subedar Major /Inspector only).",
+   "Order of preference: If the number of applications for scholarship exceeds the approved number of scholarships, the order of preference for allotment of scholarships will be as under"
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/pmsswwcpfp"
+ },
+ {
+  "id": "csspostmsossi",
+  "category": "student",
+  "state": "",
+  "name": "Centrally Sponsored Scheme of Post-Matric Scholarship for OBC Students for studying in India",
+  "summary": "The objective of the scheme is to provide financial assistance to OBC students studying at the post-matriculation or post-secondary stage to enable them to complete their education. These scholarships shall be available for studies in India only and will be disbursed via Direct Benefit Transfer.",
+  "benefit": [
+   "Maintenance Allowance",
+   "Group A",
+   "Degree and Post Graduate level courses including M.Phil., PhD and Post Doctoral research in Medicine (Allopathic, Indian and other recognized systems of medicines), Engineering, Technology, Planning, Architecture, Design, Fashion Technology, Agriculture, Veterinary and Allied Sciences, Management, Business Finance/Administration, Computer Science/Applications.",
+   "Post Graduate Diploma courses in various branches of management & medicine.",
+   "C.A./ I.C.W.A./ C.S./ I.C.F.A. etc."
+  ],
+  "rules": [
+   "The applicant should be an Indian national.",
+   "The applicant should belong to OBCs, as notified by their State Govt./ UT Admn.",
+   "The applicant should be pursuing post-matriculation or post-secondary courses in a recognized institution.",
+   "The applicant should be permanently settled and should have passed a recognized Matriculation or Higher Secondary or any higher examination."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/csspostmsossi"
+ },
+ {
+  "id": "pgsgategpatqspmtmempugc",
+  "category": "student",
+  "state": "",
+  "name": "Post Graduate Scholarship for GATE/GPAT Qualified Students for Pursuing M.Tech/M.E./M.Pharm-UGC",
+  "summary": "University Grants Commission is implementing the scheme of Post Graduate Scholarship for GATE/GPAT Qualified Students for Pursuing M.Tech/M.E./M.Pharm courses (including integrated dual degree courses).",
+  "benefit": [
+   "The Scholarship under the scheme is ₹12,400/- per month per student.",
+   "An annual contingency of ₹5,000/- will be given to the eligible student."
+  ],
+  "rules": [
+   "The GATE/GPAT qualified students who have taken admission in M.E/M.Tech/M.Pharm courses and integrated dual degree programme in Central, State, Deemed, and Private Universities will be provided scholarships by UGC.",
+   "The students must be admitted as full-time scholars."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/pgsgategpatqspmtmempugc"
+ },
+ {
+  "id": "pmsswcapfar",
+  "category": "student",
+  "state": "",
+  "name": "Prime Minister’s Scholarship Scheme for the Wards of Central Armed Police Forces & Assam Rifles",
+  "summary": "The scheme was introduced by the Ministry of Home Affairs, Government of India from the academic year 2006-07 to encourage higher technical & professional education for the dependent wards & widows of Central Armed Police Forces & Assam Rifles (CAPFs & AR) Personnel.",
+  "benefit": [
+   "The benefits under the scheme is as follows",
+   "Amount of Scholarship",
+   "₹3,000/- per month for girls.",
+   "₹2,500/- per month for boys",
+   "Note: The above scholarship amount is to be paid annually after selection @ ₹36,000/- to each girl & ₹30,000/- to each boy.",
+   "Duration of Scholarship",
+   "Up to 5 years (depending upon the duration of the course being pursued by the applicant and as approved by the respective regulatory body)."
+  ],
+  "rules": [
+   "Wards admitted in 2nd year of technical/professional Bachelor Degree Course (BE/B. Tech etc.) through lateral entry after completion of Diploma courses are eligible for PMSS.",
+   "In case of applicant passed the XII exam from CBSE, marks obtained in the best of five subjects out of 500 will be considered for calculating the percentage of marks in MEQ.",
+   "Only First professional degree courses like BE, B Tech, BDS, MBBS, B.Ed., BBA, BCA, B Pharma, B.Sc (Nursing, Agriculture, etc.) duly recognized by the respective Government Regulatory Bodies, such as All India Council for Technical Education (AICTE), Medical Council of India (MCI), University Grant Commission (UGC)."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/pmsswcapfar"
+ },
+ {
+  "id": "necms",
+  "category": "student",
+  "state": "",
+  "name": "Financial Support To The Students Of N.E.R For Higher Professional Courses (NEC Merit Scholarship)",
+  "summary": "The scholarship scheme aims to support students of the North Eastern States undergoing studies in different disciplines at different levels in Institutions inside as well as outside the North-East but within the country.",
+  "benefit": [
+   "Rates of Scholarships (₹ per annum) for fresh and renewal cases (existing students)",
+   "The present rate of scholarship for related Subjects/Courses at different levels is as under",
+   "Diploma: ₹ 20,000/",
+   "Degree: ₹ 22,000/",
+   "Postgraduate: ₹ 25,000/",
+   "M.Phil./Ph.D.: ₹ 30,000/",
+   "The number of Fresh Scholarships to be awarded every year to candidates of different NER states at different levels may be as given below",
+   "State: Arunachal Pradesh",
+   "Diploma: 20",
+   "Degree: 130",
+   "PG Degree: 52",
+   "M.Phil / PhD: 7",
+   "Total: 209",
+   "State: Assam"
+  ],
+  "rules": [
+   "Level: Diploma",
+   "Qualifying Examination: HSLC / HSSLC / Secondary School Leaving / Senior Secondary Leaving certificate examination from a recognized State/Central board with a minimum of 60% marks in aggregate.",
+   "Level: Degree",
+   "Qualifying Examination: HSSLC/Senior Secondary Leaving certificate examination from a recognized State/Central board with a minimum of 60% marks in aggregate.",
+   "Level: Post Graduate",
+   "Qualifying Examination: Degree level examination in any discipline (BA / BSc / BE / BTech / MBBS / LLB / BCA / BBA etc.) of any recognized Institute/ University with a minimum of 60% marks in aggregate.",
+   "Level: M.Phil. / Ph.D."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/necms"
+ },
+ {
+  "id": "csspremsobcsi",
+  "category": "student",
+  "state": "",
+  "name": "Centrally Sponsored Scheme of Pre-matric Scholarship to Other Backward Classes (OBC) for Studies in India",
+  "summary": "\"Centrally Sponsored Scheme of Pre-matric Scholarship to Other Backward Classes for Studies in India\" is a Scholarship Scheme by the Ministry of Social Justice and Empowerment. The objective is to award scholarships to school-going children of poorer OBC parents.",
+  "benefit": [
+   "Scholarship",
+   "Hostellers: Class 3rd to 10th: ₹ 500/- per month for 10 months.",
+   "Day Scholars: Class 1st to 10th: ₹ 100/- per month for 10 months.",
+   "Ad-Hoc Grant",
+   "An ad-hoc grant of ₹ 500/- per student per annum to all students i.e. hostlers as well as day scholars will also be given."
+  ],
+  "rules": [
+   "The scholarship award will be sanctioned in the case of students whose parents/guardians' income from all sources does not exceed ₹ 2,50,000/- per annum.",
+   "The scholarship will be tenable only in such institutions and for such pre-matriculation courses, which have been duly recognized by the concerned State Government and Union Territory Administrations.",
+   "Regular attendance records of not less than 60% in the previous year should be a pre-requisite for availing scholarship.",
+   "The scholar obtaining benefits under this scheme shall not be allowed to avail of benefits under any other pre-matric scholarship scheme.",
+   "30% of the beneficiaries should be reserved for girl students."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/csspremsobcsi"
+ },
+ {
+  "id": "pre-sc",
+  "category": "student",
+  "state": "",
+  "name": "Centrally-Sponsored Scheme Of Pre-Matric Scholarship For Scheduled Caste Students Studying In Classes 9th & 10th",
+  "summary": "A scholarship scheme by Ministry of Social Justice & Empowerment for regular, full-time students from Scheduled Castes studying in Class 9th and 10th in a Govt. School / a School recognized by Govt. / CBSE / State Board of Secondary Education.",
+  "benefit": [
+   "Scholarship (₹ per month) (for 10 months in an academic year): ₹ 225 for Day Scholars, ₹ 525 for Hostellers.1. Books and Ad hoc Grant (₹ per annum): ₹ 750 for Day Scholars, ₹ 1000 for Hostellers.",
+   "Additional Monthly Allowances for Person with Disability (PwD) studying in private unaided Schools",
+   "Reader Allowance (for Blind students) – ₹ 160",
+   "Transport Allowance (if the students do not reside in the hostel which is within the premises of the Educational Institution) – ₹ 160"
+  ],
+  "rules": [
+   "The applicant must be a student.",
+   "The applicant must be studying in Class 9th or Class 10th.",
+   "The applicant must be from Scheduled Caste.",
+   "The Total Income of parents/guardian of the applicant must be less than or equal to ₹ 2.5 lakh per annum."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/pre-sc"
+ },
+ {
+  "id": "mcms-ugsvb-aass",
+  "category": "student",
+  "state": "",
+  "name": "Merit·cum·Means Scholarships For Under Graduate Studies In Various Branches Of Agriculture And Animal Science Subjects",
+  "summary": "The scheme of \"Merit·cum·Means Scholarships For Under Graduate Studies In Various Branches Of Agriculture And Animal Science Subjects\" was introduced by ICAR with a view to attracting meritorious undergraduate students to prosecute their studies up to graduation level.",
+  "benefit": [
+   "The value of the scholarships for undergraduate studies in Agriculture (including Agricultural Engineering & Home Science) and Animal Science subjects will be ₹ 1,000/- per month per student. The scholarship will be tenable for the full duration of the degree course in the concerned subject."
+  ],
+  "rules": [
+   "The applicant should have domiciled in India.",
+   "The applicant should be a student who meets the Means Test condition as defined in the scheme guidelines.",
+   "The applicant should have secured at least 60% marks or equivalent grade points in the qualifying examination.",
+   "The applicant should be considered on inter-se merit in case of a tie, with preference given to those with higher marks in science subjects.",
+   "The applicant should pursue undergraduate studies in Agriculture, Agricultural Engineering, Home Science, Dairy, or Animal Husbandry.",
+   "The applicant should be from a family whose parents' annual income does not exceed ₹1,00,000 to be eligible for the scholarship."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/mcms-ugsvb-aass"
+ },
+ {
+  "id": "pmscteoicphh",
+  "category": "student",
+  "state": "",
+  "name": "Pre-Matric Scholarships to the Children of Those Engaged in Occupations Involving Cleaning and Prone to Health Hazards",
+  "summary": "The objective of the scheme is to provide financial assistance to children whose parents/guardians belong to one of the following categories, to pursue Pre-Matric education: Tanners, Flayers, Waste Pickers and Persons who are either presently engaged in Manual Scavenging.",
+  "benefit": [
+   "Rate of Scholarship",
+   "Day Scholars: Class 1st to 10th: ₹ 110/- per month for ten months.",
+   "Hostellers: Class 3rd to 10th: ₹ 700/- per month for ten months.",
+   "Ad-Hoc Grant",
+   "₹ 750/- per student per annum to all-day scholars.",
+   "₹ 1000/- per student per annum to hostellers.",
+   "Additional Provisions for Students with Disabilities"
+  ],
+  "rules": [
+   "Tanners & Flayers.",
+   "Waste Pickers.",
+   "Persons who are Manual Scavengers as defined under section 2(I) (g) of the Manual Scavengers Act 2013.",
+   "Persons engaged in hazardous cleaning as defined in Section 2(I) (d) of the Manual Scavengers Act 2013.",
+   "The students may not be allowed to take up employment or render help to parents in their work during the course of their studies.",
+   "The award will be discontinued if a student fails to secure annual promotion except in case of unavoidable reasons to be certified by the Head of the Institution in which the student is studying."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/pmscteoicphh"
+ },
+ {
+  "id": "dacsspostmsebcs",
+  "category": "student",
+  "state": "",
+  "name": "Dr. Ambedakar Centrally Sponsored Scheme of Post-Matric Scholarships for the Economically Backward Class (EBC) Students",
+  "summary": "The objective of the scheme is to provide financial assistance to the Economically Backward Class (EBC) students studying at the post-matriculation or post-secondary stage to enable them to complete their education. These scholarships shall be available for studies in India only.",
+  "benefit": [
+   "Maintenance Allowance",
+   "Group A",
+   "Degree and Post Graduate level courses including M.Phil., PhD and Post Doctoral research in Medicine (Allopathic, Indian and other recognized systems of medicines), Engineering, Technology, Planning, Architecture, Design, Fashion Technology, Agriculture, Veterinary and Allied Sciences, Management, Business Finance/Administration, Computer Science/Applications.",
+   "Post Graduate Diploma courses in various branches of management & medicine.",
+   "C.A./ I.C.W.A./ C.S./ I.C.F.A. etc."
+  ],
+  "rules": [
+   "The scholarships will be open to Indian nationals belonging to the General Category (Other than Schedule Caste, Schedule Tribe and Other Backward Classes).",
+   "These scholarships will be given for the study of all recognized post-matriculation or post-secondary courses pursued in Government institutions.",
+   "Students pursuing Post-graduate courses in medicine will be eligible if they are not allowed to practice during the period of their course."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/dacsspostmsebcs"
+ },
+ {
+  "id": "sgassobcaniphsaislecxixii",
+  "category": "student",
+  "state": "Andaman and Nicobar Islands",
+  "name": "Scheme for Grant of Additional Scholarship to the Students of Other Backward Classes of Andaman and Nicobar Islands, for Pursuing Higher Studies Anywhere in India after Secondary Level (Except Class XI & XII)",
+  "summary": "The objective of the scheme is to provide additional scholarship to the OBC students belonging to the non-creamy layer of Andaman & Nicobar Islands for pursuing higher education after Secondary (X)/Senior Secondary (XII), in government-recognized Polytechnic/ITI/College/University anywhere in India.",
+  "benefit": [
+   "Value of Scholarship",
+   "Under this scheme, an amount of ₹1000/- per month shall be sanctioned to the eligible students belonging to the OBC category.",
+   "Payment and Mode of Disbursal of Scholarship",
+   "The scholarship shall be payable for a duration of ten months in an academic session."
+  ],
+  "rules": [
+   "All courses leading to a Degree of Graduation and Post-Graduation.",
+   "M.Phil, Ph.D., and Post-Doctoral Programmes (D.Litt., D.Sc. etc.)",
+   "Post-Doctoral Research in Medicine (Allopathy, Indian and other recognized systems of medicines), Engineering, Technology, Planning, Architecture, Design, Fashion Design and Technology, Agriculture, Veterinary and allied Sciences, Management, Business Finance/Administration, Computer Science/Applications etc.",
+   "Post-Graduate Diploma courses in various branches of Management and medicine, Commercial Pilot License (including helicopter pilot and multiengine rating) course, etc.",
+   "C.A/I.C.W.A./C.S./I.C.F.A./ etc."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/sgassobcaniphsaislecxixii"
+ },
+ {
+  "id": "sgassbstaniphsaip-sscp10p2c",
+  "category": "student",
+  "state": "Andaman and Nicobar Islands",
+  "name": "Scheme for Grant of Additional Scholarship to the Students Belonging to Scheduled Tribes of Andaman and Nicobar Islands for Pursuing Higher Studies Anywhere in India Post-Senior Secondary Courses (Post 10+2 Courses)",
+  "summary": "The objective of the scheme is to provide additional financial assistance (scholarship) to the ST students pursuing higher education after Senior Secondary i.e. 12th Standard in the Colleges/Universities anywhere in India, as an incentive to supplement the cost of their education.",
+  "benefit": [
+   "Value of Additional Scholarship",
+   "Under this scheme of additional scholarships for Scheduled Tribe Students, an amount of ₹1000/- per month shall be given to the eligible students.",
+   "Payment and mode of disbursal of additional scholarship",
+   "The additional scholarship shall be payable for ten months in an academic session.",
+   "The additional scholarship shall be normally admissible to the pass-out students of the previous academic session."
+  ],
+  "rules": [
+   "All courses leading to a Graduate Degree, e.g. B.A/B.Sc./B.Com. etc.",
+   "All Post-Graduate Courses, e.g. M.A/M.Sc./M.Com/M.Ed/M. Pharma. etc.",
+   "Degree and Post-Graduate level courses including M.Phil, Ph.D and Post-Doctoral Research in Medicine (Allopathy, Indian and other recognized systems of medicines), Engineering, Technology, Planning, Architecture, Design, Fashion Technology, Agriculture, Veterinary and allied Sciences, Management, Business Finance/ Administration, Computer Science/Applications, etc.",
+   "Post-Graduate Diploma courses in various branches of Management and medicine, Commercial Pilot License (including helicopter pilot and multiengine rating) course, etc."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/sgassbstaniphsaip-sscp10p2c"
+ },
+ {
+  "id": "pscbocw",
+  "category": "student",
+  "state": "Andhra Pradesh",
+  "name": "Providing Scholarships to Children of BOC Workers",
+  "summary": "The Andhra Pradesh Building & Other Construction Workers Welfare Board provides scholarships to children of registered workers. The scheme covers up to two children per family. Students of 9th to 12th grade (Intermediate), ITI and Graduation level will receive financial assistance.",
+  "benefit": [
+   "9th to 12th Grade or ITI: ₹1,200/- per year- Professional Courses at the Graduation Level: ₹5,000/- per year"
+  ],
+  "rules": [
+   "The worker should be registered with the AP Building & Other Construction Workers Welfare Board.",
+   "The children of workers not enrolled under Chandranna Bima are eligible.",
+   "The student should have enrolled in 9th to 12th grade or ITI/ Professional Courses (Graduation Level).",
+   "Each family can receive scholarships for a maximum of two children."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/pscbocw"
+ },
+ {
+  "id": "sasstsap",
+  "category": "student",
+  "state": "Arunachal Pradesh",
+  "name": "Arunachal Pradesh State Stipend Scheme",
+  "summary": "Under this scheme, provide financial support to scheduled tribe (ST) students pursuing higher and technical education through stipends and book grants.",
+  "benefit": [
+   "Tangible Benefits",
+   "Monthly Stipend for the duration of the course (except vacation periods).",
+   "Initial Book Grant for the first year.",
+   "Subsequent Book Grant for the following years.",
+   "Mode of Disbursement",
+   "For students within Arunachal Pradesh: Disbursed by the Head of Institution.",
+   "For students outside Arunachal Pradesh: Disbursed via Demand Draft by the Sanctioning Authority to Heads of Institutions.",
+   "Frequency of Disbursement",
+   "Monthly, except for vacation periods."
+  ],
+  "rules": [
+   "If a girl student fails in a class, she may be allowed to receive the stipend once more for the same class, in the following year, with a specific recommendation from the Head of the Institution."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/sasstsap"
+ },
+ {
+  "id": "cms-g",
+  "category": "student",
+  "state": "Assam",
+  "name": "Combined Merit Scholarship",
+  "summary": "The scheme aims to provide merit-based scholarship to students of Assam studying in first semester degree and master degree courses in recognized institutions. It benefits academically meritorious students who have obtained at least 60% marks in their last qualifying examination.",
+  "benefit": [
+   "Financial Assistance",
+   "For Degree Courses: ₹300/- per month.",
+   "For Master Degree Courses: ₹500/- per month.",
+   "The scheme provides 200 scholarships for degree students (three years duration) and 100 scholarships for master degree students (two years duration).",
+   "Selection: Based on merit and budget allocation.",
+   "Coverage: Students pursuing general degree and master degree courses in Arts, Science, and Commerce disciplines.",
+   "Mode of Disbursement",
+   "Mode: Direct Benefit Transfer system."
+  ],
+  "rules": [
+   "The applicant must be pursuing general degree or master's degree courses in Arts, Science, or Commerce discipline in any recognized institution.",
+   "The applicant must be domiciled in Assam (Permanent Resident Certificate document mandatory).",
+   "The applicant must have obtained minimum 60% marks in Higher Secondary examination for those applying for Combined Merit Degree Scholarship scheme.",
+   "The applicant must have obtained minimum 60% marks in General Degree (Three Year Degree Course) examination for those applying for Combined Merit Master Degree Scholarship scheme.",
+   "The applicant must possess relevant qualification from any recognized institution."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/cms-g"
+ },
+ {
+  "id": "pmpms",
+  "category": "student",
+  "state": "Assam",
+  "name": "Pre-Matric & Post-Matric Scholarship",
+  "summary": "The scheme aims to provide stipend and financial assistance to students belonging to the Tea Tribes and Adivasi community. The benefits include financial assistance and stipends for poor students from Class 9th up to normal Three Years Degree Courses (e.g. Bachelor of Arts, Bachelor of Science, etc.",
+  "benefit": [
+   "The benefits are to provide stipend to Pre-Matric and Post-Matric Scholarship to the students belonging to the Tea Tribes and Adivasi community for the benefit of poor students.",
+   "The scheme is to provide financial assistance to the students of the Tea Tribes and Adivasi community pursuing their studies at the post-matriculation or post-secondary stage to enable them to complete their education.",
+   "Conditions for Availment/Continuation"
+  ],
+  "rules": [
+   "The applicant must be a permanent resident of Assam.",
+   "The applicant must belong to the Tea Tribes and Adivasi Community.",
+   "The applicant must produce a valid Caste certificate which is duly certified or issued by the District Commissioner of the concerned district or his or her designated officer.",
+   "The applicant must submit an undertaking on the annual family income stating that it is not exceeding ₹5,00,000/- per annum.",
+   "The Pre-Matric Scholarship is awarded to students from Class 9th to Class 10th."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/pmpms"
+ },
+ {
+  "id": "sshspms",
+  "category": "student",
+  "state": "Assam",
+  "name": "Simon Sing Horo Special Post-Matric Scholarship",
+  "summary": "The scheme aims to provide a one-time incentive of ₹10,000/- to students of the Tea Tribes and Adivasi Community who have cleared High School Leaving Certificate or Higher Secondary School Leaving Certificate examinations during the current year.",
+  "benefit": [
+   "The benefit is a one-time incentive of ₹10,000/- each."
+  ],
+  "rules": [
+   "The applicant must be a permanent resident of Assam.",
+   "The applicant must belong to the Tea Tribes and Adivasi Community.",
+   "The applicant must have passed one of the following examinations",
+   "The applicant's family income must not exceed ₹5,00,000/- per annum."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/sshspms"
+ },
+ {
+  "id": "pmssb",
+  "category": "student",
+  "state": "Bihar",
+  "name": "Post-Matric Scholarship Scheme-Bihar",
+  "summary": "The “Post-Matric Scholarship Scheme-Bihar” aims to provide financial assistance to eligible students from Extremely Backward Classes (EBC) and Other Backward Classes (OBC) for their post-secondary education.",
+  "benefit": [
+   "Scholarship and maintenance allowance will be payable on the basis of the criteria prescribed in the resolution issued by the Government of India from time to time."
+  ],
+  "rules": [
+   "Extremely Backward Classes (EBC): ₹2,50,000/-.",
+   "Other Backward Classes (OBC): ₹3,00,000/-."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/pmssb"
+ },
+ {
+  "id": "pmsscstb",
+  "category": "student",
+  "state": "Bihar",
+  "name": "Post-Matric Scholarship for Scheduled Castes (SC) and Scheduled Tribes (ST) Students-Bihar",
+  "summary": "The “Post-Matric Scholarship for Scheduled Castes (SC) and Scheduled Tribes (ST) Students-Bihar” aims to provide financial assistance to eligible students from Schedule Castes (SC) and Scheduled Tribes (ST) for their post-secondary education.",
+  "benefit": [
+   "Scholarship and maintenance allowance will be payable on the basis of the criteria prescribed in the resolution issued by the Government of India from time to time."
+  ],
+  "rules": [
+   "The applicant should be a permanent resident of Bihar state.",
+   "The caste of the applicant should be included in the list of Scheduled Castes (SC) and Scheduled Tribes (ST) issued by the state government.",
+   "The applicant should be studying in higher classes after passing the Matriculation/Entry Examination.",
+   "The family’s annual income must not exceed ₹3,00,000/-."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/pmsscstb"
+ },
+ {
+  "id": "swbcbocwwb",
+  "category": "student",
+  "state": "Chandigarh",
+  "name": "Scholarship to the Ward of Beneficiary (CBOCWWB)",
+  "summary": "Under this scheme, financial assistance in the form of scholarship shall be granted to the children/wards of workers who are registered under the CBOCWWB on the basis of the percentage of marks obtained in 10th, 12th & Graduation.",
+  "benefit": [
+   "Rate of scholarship on the basis of percentage of marks obtained in 10th, 12th & Graduation"
+  ],
+  "rules": [
+   "The worker/beneficiary should be working in the Establishment, registered under the Punjab Labour Welfare Fund Act, 1965 and his contribution towards labour welfare fund should regularly been received by the Board.",
+   "Any worker/beneficiary will be eligible to avail the benefit of the scheme only after 06 months of becoming the beneficiary member of the Chandigarh Building and Other Construction Workers Welfare Board at least for the last six months.",
+   "The scholarship application will not be entertained on getting a compartment in any of the subjects."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/swbcbocwwb"
+ },
+ {
+  "id": "nsych",
+  "category": "student",
+  "state": "Chhattisgarh",
+  "name": "Naunihal Scholarship Yojana",
+  "summary": "Chhattisgarh Naunihal Scholarship Scheme has been started by the Government of Chhattisgarh in 2017.",
+  "benefit": [
+   "The \"Scholarship\" amount mentioned against each class and course will be payable in lump sum annually."
+  ],
+  "rules": [
+   "Applicant should be resident of Chhattisgarh.",
+   "Only two children from a same will get the benefits.",
+   "There is no requirement for a specific grade to obtain the scholarship",
+   "There will be no requirement of marks to avail the benefits of the scheme.",
+   "After admission in college/polytechnic or other course for engineering or medical education, the students receiving scholarship amount under this scheme will be required to study for minimum 1 year in that course. In case of first year dropout, the scholarship amount will have to be returned.",
+   "The beneficiary should have worked as a construction worker for at least 90 days in the period of one year before the date of application."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/nsych"
+ },
+ {
+  "id": "dssmp",
+  "category": "student",
+  "state": "Chhattisgarh",
+  "name": "Divyangjan Scholarship Scheme",
+  "summary": "\"Divyangjan Scholarship Scheme\" provides financial assistance for the education and training of differently-abled children, who are regular students in a school or college. The application needs to be submitted to the District Office, Panchayat and Social Welfare / Janpad Panchayat Office.",
+  "benefit": [
+   "₹150/- per month for the Students of 1st to 5th Standard",
+   "₹170/- per month for the Students of 6th to 8th Standard",
+   "₹190/- per month for the Students of 9th to 12th Standard"
+  ],
+  "rules": [
+   "The applicant should be a resident of Chhattisgarh.",
+   "The applicant should be a Student.",
+   "The applicant should be differently-abled.",
+   "The applicant should have a disability of 40% or above.",
+   "The applicant should be a regular student in a college/technical school."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/dssmp"
+ },
+ {
+  "id": "bplscs",
+  "category": "student",
+  "state": "Chhattisgarh",
+  "name": "BPL Scholarship for College Students",
+  "summary": "The scheme “BPL Scholarship For College Students” was implemented by the Department of Higher Education, Government of Chhattisgarh since 2005 to provide financial assistance to meritorious students from BPL category families to meet a part of their day-to-day expenses while pursuing higher studies.",
+  "benefit": [
+   "The rate of scholarship for Post Graduate Level (PG) students is ₹500/- per month.",
+   "The rate of scholarship for Graduate Level (UG) students is ₹300/- per month.",
+   "The renewal applicants will get a full scholarship i.e. ₹3000 for UG Classes and ₹5000 for PG Classes.",
+   "Note 01: The scholarship amount is transferred directly to the student's bank account using the Direct Benefit Transfer (DBT) method.",
+   "Note 02: The students are required to seed the Aadhaar with the bank account."
+  ],
+  "rules": [
+   "The students of Graduate Level (UG) & Post Graduate Level (PG) who are studying in any Government college of Chhattisgarh, under the Higher Education Department are eligible to apply under the scheme.",
+   "The student's guardian should have a BPL Card.",
+   "The student is not getting the benefit of any other scholarship scheme.",
+   "The students should pass the annual examination in the first attempt.",
+   "The student attendance should not be shortened."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/bplscs"
+ },
+ {
+  "id": "pmsfssd",
+  "category": "student",
+  "state": "Delhi",
+  "name": "Post Matric Scholarship for SC students (Delhi)",
+  "summary": "The scheme \"Post Matric Scholarship for SC Students\" aims to support SC students financially for post-matriculation studies. Benefits include fee reimbursement and monthly allowances. Intended beneficiaries are SC students with a family income below ₹2,50,000/- annually.",
+  "benefit": [
+   "Maintenance Allowance (per month)",
+   "Group 1 (e.g., Medicine, Engineering): Hostellers ₹1,200/-, Day Scholars ₹550/",
+   "Group 2 (e.g., Pharmacy, Nursing): Hostellers ₹820/-, Day Scholars ₹530/",
+   "Group 3 (e.g., BA/BSc): Hostellers ₹570/, Day Scholars ₹300/",
+   "Group 4 (e.g., ITI, Polytechnic): Hostellers ₹380/-, Day Scholars ₹230/",
+   "Other Benefits",
+   "Reimbursement of Compulsory Non-refundable Fees.",
+   "Study Tour Charges.",
+   "Thesis Typing/Printing Charges for Research Scholars.",
+   "Book Allowance for Correspondence Courses."
+  ],
+  "rules": [
+   "The applicant should be a Student.",
+   "The applicant should be from a Scheduled Caste.",
+   "The annual income of the family of the applicant should not exceed ₹2,50,000/-.",
+   "The applicant should be enrolled in a recognized post-matriculation/post-secondary course in India.",
+   "The applicant should not be availing of any other scholarship for the same course from any other source."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/pmsfssd"
+ },
+ {
+  "id": "smstomsssfc",
+  "category": "student",
+  "state": "Delhi",
+  "name": "Scholarship/Merit scholarship to OBC/MIN/SC/ST students from Class I to XII",
+  "summary": "The scheme aims to provide financial assistance to students from SC/ST/OBC/Minority communities studying in classes I to XII in government or recognised schools in Delhi. The scheme offers varying scholarship amounts based on class and academic performance, ensuring support for education.",
+  "benefit": [
+   "Class 1st to 8th SC/ST/Minority Students",
+   "₹1,000/- per Annum (No % of Marks Required).",
+   "OBC Students (6th to 8th)",
+   "₹600/- per Annum (55% to 60% Marks in Previous Class).",
+   "₹720/- per Annum (Above 60% Marks in Previous Class).",
+   "Class 9th to 10th SC/ST/OBC/Minority Students",
+   "₹1,620/- per Annum (55% to 60% Marks in Previous Class).",
+   "₹2,040/- per Annum (Above 60% Marks in Previous Class).",
+   "Class 11th to 12th SC/ST/OBC/Minority Students",
+   "₹3,000/- per Annum (55% to 70% Marks in Previous Class)."
+  ],
+  "rules": [
+   "The applicant should be from Scheduled Caste (SC)/Scheduled Tribe (ST)/Other Backward Classes (OBC)/Minority (including Jain) community",
+   "Students from the Scheduled Caste (SC)/Scheduled Tribe (ST)/Minority category should be studying in Class 1st to 12th.",
+   "Students from the Other Backward Classes (OBC) category should be studying in Class 6th to 12th.",
+   "The applicant should be studying in a Government/Aided/Recognised school affiliated to the Directorate of Education/Kendriya Vidyalaya Sangathan/National Open School/Schools affiliated to NDMC/Delhi Cantonment Board, East Delhi Municipal Corporation, North Delhi Municipal Corporation, and South Delhi Municipal Corporation."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/smstomsssfc"
+ },
+ {
+  "id": "smssssictpi",
+  "category": "student",
+  "state": "Delhi",
+  "name": "Scholarship/Merit Scholarship Schools SC/ST/OBC/Min (Studying in College/Technical/ Professional Institutions)",
+  "summary": "The scheme provides monthly financial aid to SC/ST/OBC/Minority students pursuing higher education. Benefits include scholarships for hostellers and day scholars, with eligibility based on academic performance and income criteria.",
+  "benefit": [
+   "Course of Study Group-A",
+   "Degree courses in medical/engineering/B.Sc. (Agri)/Veterinary Science/Forensic Science/Higher Technical and professional studies, and degree-level courses in Indian medicine (B.A.M.S. and comparable courses in Ayurvedic, Unani/Tibbia, and Homeopathy systems of Medicine): Hostellers: ₹1,620/- per month for 12 months",
+   "Day Scholars: ₹900/- per month for 12 months."
+  ],
+  "rules": [
+   "The applicant should be a resident of Delhi.",
+   "The applicant should belong to the SC/ST/OBC/Minority category.",
+   "The applicant should be enrolled in a recognized school, college, or institution in India.",
+   "The applicant should be a student.",
+   "The applicant should have secured a 60% or above marks in the previous examination.",
+   "If the applicant is from OBC/Minority Community, his/her annual family income should not exceed ₹2,00,000/-."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/smssssictpi"
+ },
+ {
+  "id": "ggssnc-goa",
+  "category": "student",
+  "state": "Goa",
+  "name": "Government of Goa State Scholarship to NDA Cadets",
+  "summary": "The scheme supports NDA cadets from humble financial backgrounds undergoing training at NDA. The scheme aims to attract cadets from economically disadvantaged sections of society opting to serve the country by taking up such challenging jobs/training.",
+  "benefit": [
+   "Scholarship of ₹ 1,000/- per month during the period of training (subject to a maximum of 24 months or duration of the course whichever is less).1. One Time Outfit Allowance of ₹ 12,000/-."
+  ],
+  "rules": [
+   "The cadet should have been born in Goa and/or domiciled in Goa for a period of at least 15 years.",
+   "The income limit of the cadet’s parents/ guardians shall not exceed ₹ 15,000/- per month (₹ 1,80,000 per annum).",
+   "In case the cadet is SC/ST/OBC, the income limit of the cadet’s parents/ guardians shall not exceed ₹ 37,500/- per month (₹ 4,50,000 per annum).",
+   "The cadet should not be receiving financial assistance/scholarship/freeship from any other source."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ggssnc-goa"
+ },
+ {
+  "id": "kkn-si",
+  "category": "student",
+  "state": "Goa",
+  "name": "Kalakar Kritadnyata Nidhi: Scholarships/Incentives",
+  "summary": "The scheme aims to provide financial support to the wards of recognized Goan artists who are pursuing higher education, thereby addressing the economic challenges faced by artist families in supporting their children's educational aspirations and ensuring continuity of educational opportunities.",
+  "benefit": [
+   "A monthly scholarship of ₹750/- is sanctioned to eligible wards during the currency of the academic year.",
+   "The vacation period is excluded from the scholarship disbursement period.",
+   "The scholarship is disbursed on a half-yearly basis."
+  ],
+  "rules": [
+   "The artist must be a Goan, i.e., born and brought up in Goa.",
+   "The artist must be recognized by the Directorate of Art & Culture, Government of Goa.",
+   "The income of the family of the artist (from all sources) must not exceed ₹2,00,000/- per annum.",
+   "The artist must not be less than 50 years in age. (The Government may relax the age criteria for deserving cases under special circumstances.)",
+   "The ward must be enrolled in a recognized educational institution.",
+   "The ward must be pursuing Postgraduate, Degree, or Professional courses.",
+   "The ward may be enrolled in educational institutions within the state or outside the state."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/kkn-si"
+ },
+ {
+  "id": "mbssds",
+  "category": "student",
+  "state": "Goa",
+  "name": "Merit Based Scholarship Scheme for Dhangar Students",
+  "summary": "\"Merit Based Scholarship Scheme for Dhangar Students\" by the Directorate of Social Welfare, Government of Goa aims to motivate students by providing merit-based awards and financial incentives (ranging from ₹5,000/- to ₹20,000/-) to high-performing students who are economically weak.",
+  "benefit": [
+   "Financial Award",
+   "First 5 Rank Holders from SSC: ₹20,000 each",
+   "First 5 Rank Holders from HSSC (Science Stream): ₹20,000/- each",
+   "First 5 Rank Holders from HSSC (Commerce Stream): ₹20,000/- each",
+   "First 5 Rank Holders from HSSC (Arts Stream): ₹20,000/- each",
+   "First 5 Rank Holders from HSSC (Vocational Stream): ₹20,000/- each",
+   "Certificate of Appreciation",
+   "Felicitation in a Public Ceremony",
+   "Mode of Disbursement",
+   "The amount of Financial Award is disbursed through Electronic Bank Transfer.",
+   "Merit-based Awards"
+  ],
+  "rules": [
+   "The applicant must belong to the Dhangar community.",
+   "The applicant must be among the top 5 rank holders in their respective examination (SSC or HSSC).",
+   "The applicant has no income ceiling restrictions.",
+   "The applicant must belong to the Dhangar community.",
+   "The applicant's annual family income should be less than ₹2,00,000/-.",
+   "The applicant must achieve the minimum qualifying percentage as per the benefit slabs."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/mbssds"
+ },
+ {
+  "id": "fssg",
+  "category": "student",
+  "state": "Gujarat",
+  "name": "Fellowship Scholarship Scheme",
+  "summary": "The \"Fellowship Scholarship Scheme\" by the Education Department, Government of Gujarat, aims to provide financial help to students by granting an annual monetary award to those who secure 70% or more marks in Class 10th and pursue higher education.",
+  "benefit": [
+   "Annual Scholarship: Financial assistance is provided every year to eligible students."
+  ],
+  "rules": [
+   "The applicant must have secured at least 70% marks in Class 10th.",
+   "The applicant must be pursuing higher secondary school (Class 11th onwards), college, or higher education.",
+   "The applicant’s personal/ family annual income must not exceed ₹2,50,000/-."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/fssg"
+ },
+ {
+  "id": "stdsuk",
+  "category": "student",
+  "state": "Gujarat",
+  "name": "Scholarship to Disabled Students",
+  "summary": "The scheme \"Scholarship to Disabled Students\" by the Social Justice and Empowerment Department aims to provide financial assistance to students with disabilities. Through this scheme, annual scholarships are offered to support the education of eligible students from Class 1 onwards.",
+  "benefit": [
+   "Scholarship Assistance",
+   "₹1,500/- per year for students with disabilities studying in Class 1st to 8th.",
+   "₹2,000/- to ₹4,500 per year for students studying in Class 9th and above."
+  ],
+  "rules": [
+   "The applicant must be a resident of Gujarat.",
+   "The applicant should be a student.",
+   "The applicant must have at least 40% of any of the 21 benchmark disabilities listed under the Rights of Persons with Disabilities Act, 2016. - The applicant should have passed the last annual examination with a minimum of 40% marks.",
+   "The applicant should possess a valid PH (Person with Disability) Identity Card.",
+   "The applicant should be currently studying in a recognized educational institution."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/stdsuk"
+ },
+ {
+  "id": "agsg",
+  "category": "student",
+  "state": "Gujarat",
+  "name": "Advocate Graduate Stipend Gujarat",
+  "summary": "Under this scheme, junior lawyers receive stipends up to ₹10,000 per month and their senior advocates receive an allowance of ₹5,000 per month.",
+  "benefit": [
+   "Stipend to junior tribal advocates",
+   "₹10,000 per month for the first year.",
+   "₹8,000 per month for the second year.",
+   "₹6,000 per month for the third year.",
+   "Allowance to senior advocate (mentor)",
+   "₹5,000 per month for three years."
+  ],
+  "rules": [
+   "The applicant should be a Scheduled Tribe (ST) youth.",
+   "The applicant should have completed LLB degree.",
+   "The applicant should have obtained a charter within two years of graduation.",
+   "The applicant should begin legal practice as a junior lawyer under a senior advocate.",
+   "The applicant should be practicing in tribal areas of Gujarat."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/agsg"
+ },
+ {
+  "id": "eees",
+  "category": "student",
+  "state": "Haryana",
+  "name": "Rajiv Gandhi Scholarship Scheme",
+  "summary": "The scheme aims to encourage brilliant students and inculcate a spirit of competition among them. Under this scheme, scholarships/incentives are provided to meritorious students studying in Class VI to Class XII in government schools.",
+  "benefit": [
+   "Scholarship Amount",
+   "₹ 750/- per annum for middle-class students (Class VI to VIII).",
+   "₹ 1,000/- per annum for High and Senior Secondary students (Class IX to XII)."
+  ],
+  "rules": [
+   "The applicant should be a student of a government school in Haryana.",
+   "The applicant should be studying in Class VI to Class XII.",
+   "The applicant should have secured the first position in the preceding class.",
+   "The applicant should have obtained a first division in the preceding examination."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/eees"
+ },
+ {
+  "id": "smcsugpg",
+  "category": "student",
+  "state": "Haryana",
+  "name": "Haryana State Merit Scholarship Scheme",
+  "summary": "The scheme aims to support meritorious students from economically backward sections in pursuing higher education. Under this scheme, financial assistance is provided to students pursuing Degree, Post-Graduate, and Doctorate courses.",
+  "benefit": [
+   "Name of the Examination based on which Scholarships are Awarded & Scholarship Rates",
+   "Note",
+   "Conditions for Receiving Benefits",
+   "The applicant must maintain satisfactory academic performance.",
+   "The applicant must comply with the institution’s discipline and attendance requirements.",
+   "Mode of Disbursement",
+   "Scholarships are directly transferred to the beneficiary’s bank account via Direct Benefit Transfer (DBT).",
+   "Frequency of Disbursement"
+  ],
+  "rules": [
+   "The applicant must be a citizen of India and a domiciled resident of Haryana.",
+   "The applicant must have passed the qualifying examination from Punjab, Kurukshetra University, or any other recognized examining body.",
+   "The applicant must be enrolled in a recognized course in a higher education institution in Haryana or Chandigarh.",
+   "The applicant must have obtained at least a Second Division in the qualifying examination.",
+   "For Rural Area Merit Scholarships, the applicant must have secured at least 40% marks in Matric/Higher Secondary (Final)/Pre-University Examinations.",
+   "The applicant must not be receiving any other merit-based scholarship, except for need-based scholarships from specific welfare boards."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/smcsugpg"
+ },
+ {
+  "id": "hpms",
+  "category": "student",
+  "state": "Haryana",
+  "name": "Haryana Post Matric Scholarship For Minority",
+  "summary": "Launched in June 2006 under the Prime Minister's New 15 Point Programme for the Welfare of Minorities, the \"Post-Matric Scholarship for Students Belonging to the Minority Communities\" by the Ministry of Minority Affairs, Government of India, aims to provide better opportunities for higher education.",
+  "benefit": [
+   "Admission and Tuition Fee",
+   "Classes 11 and 12: Up to ₹7,000/- per annum",
+   "Technical/Vocational Courses (11 and 12): Up to ₹10,000/- per annum",
+   "Undergraduate/Postgraduate: Up to ₹3,000/- per annum",
+   "Monthly Maintenance Allowance (for 10 months)",
+   "Classes 11 and 12 (including technical courses)",
+   "Hostellers: ₹380/- per month",
+   "Day Scholars: ₹230/- per month",
+   "Undergraduate/Postgraduate (non-technical)",
+   "Hostellers: ₹570/- per month",
+   "Day Scholars: ₹300/- per month",
+   "M.Phil and Ph.D.",
+   "Hostellers: ₹1,200/- per month"
+  ],
+  "rules": [
+   "Priority to students from BPL families.",
+   "30% of scholarships are earmarked for girl students."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/hpms"
+ },
+ {
+  "id": "svucy",
+  "category": "student",
+  "state": "Himachal Pradesh",
+  "name": "Swami Vivekananda Utkrisht Chhatravriti Yojana",
+  "summary": "The scheme “Swami Vivekananda Utkrisht Chhatravriti Yojana” is a Scholarship Scheme by the Dept. of Education, Govt. of Himachal Pradesh. An amount of ₹ 18,000/- per year will be given to the general category students for two successive years after matric. 2000 scholarships are awarded every year.",
+  "benefit": [
+   "A scholarship of ₹18,000/-."
+  ],
+  "rules": [
+   "The student should be a resident of Himachal Pradesh.",
+   "The applicant should be a Student.",
+   "The applicant should have passed Class 10th.",
+   "The applicant should have come in merit (in top 2000).",
+   "The applicant should be from the general category.",
+   "The applicant should be enrolled in Class 11th or any professional/technical course in a recognized institute."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/svucy"
+ },
+ {
+  "id": "ssstss",
+  "category": "student",
+  "state": "Himachal Pradesh",
+  "name": "Sainik School Sujanpur Tihra Scholarship Scheme",
+  "summary": "The scheme “Sainik School Sujanpur Tihra Scholarship Scheme” was started by the Department of Education, Himachal Pradesh. Under the scheme, scholarship is given to the students of Himachal Pradesh who are studying in Sainik School Sujanpur Tihra.",
+  "benefit": [
+   "Under the scheme, the scholarship will be given to the eligible students at the rate of ₹18,000/- per annum.",
+   "The students will also be given Dietary Money @ ₹10/- per day for 295 days.",
+   "Clothing Allowance @ ₹1,500/- per annum for the first year and ₹750/- per annum for the subsequent years."
+  ],
+  "rules": [
+   "The students studying at Sainik School Sujanpur Tihra and Bonafide residents of Himachal Pradesh from Class VI to XII will be eligible to apply for the scholarship.",
+   "The student makes satisfactory progress in his standard.",
+   "The student is not reported adversely regarding discipline.",
+   "No scholarship holder under this scheme draws a scholarship for financial assistance from any other source.",
+   "If the student fails in any Class the scholarship will be suspended for that particular class."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ssstss"
+ },
+ {
+  "id": "hpsjmmssgs",
+  "category": "student",
+  "state": "Himachal Pradesh",
+  "name": "H.P. Swaran Jayanti Middle Merit Scholarship Scheme",
+  "summary": "The “H.P. Swaran Jayanti Middle Merit Scholarship Scheme” scheme was launched by the Department of Elementary Education, Government of Himachal Pradesh for students studying in Class V is meant to identify the talent and nurture it at an early stage.",
+  "benefit": [
+   "The selected students may be eligible for the scholarship as given below"
+  ],
+  "rules": [
+   "All the students studying in Class 5th as regular students in the Government Schools are eligible to apply for the State Level examination to be conducted by the SCERT, Solan (H.P.)."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/hpsjmmssgs"
+ },
+ {
+  "id": "wfctnsjkbocwwb",
+  "category": "student",
+  "state": "Jammu and Kashmir",
+  "name": "Workers for Class 9th to 12th Through National Scholarship (JKBOCWWB)",
+  "summary": "Launched on 1st January 2018, the \"Workers for Class 9th to 12th\" scheme, under the MUHAFIZ Scheme by the Building and Other Construction Workers Welfare Board, Labour Dept., J&K, provides ₹1,200 per year for up to two children of registered BOC workers through the National Scholarship Portal.",
+  "benefit": [
+   "An annual scholarship of ₹1,200 per child (up to two children)"
+  ],
+  "rules": [
+   "The applicant should be a resident of Jammu & Kashmir.",
+   "The applicant should be a Building/ Construction Worker.",
+   "The applicant should be between 18 and 60 years.",
+   "The applicant should have engaged in any building or other construction work for at least 90 days during the preceding 12 months.",
+   "The applicant should be registration is renewed annually.",
+   "One of the student's parents must be a registered member of the Building and Other Construction Workers (BOC) Welfare Board.",
+   "The applicant must be studying in classes 9th to 12th."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/wfctnsjkbocwwb"
+ },
+ {
+  "id": "vcy",
+  "category": "student",
+  "state": "Jharkhand",
+  "name": "Valmiki Chhatravritti Yojana",
+  "summary": "The \"Valmiki Chhatravritti Yojana\" by the Department of Higher and Technical Education, Government of Jharkhand, aims to provide financial assistance and encouragement to orphaned and differently-abled students to pursue higher education and benefits include full tuition fee reimbursement.",
+  "benefit": [
+   "₹4,000/- per month for daily needs and study materials."
+  ],
+  "rules": [
+   "The applicant must be a resident of Jharkhand state or must have passed class 10th from a recognized school in Jharkhand for diploma courses or should have passed classes 10th and 12th from recognized schools/colleges in Jharkhand for degree or higher-level courses.1. The applicant should be an orphaned/differently abled student.",
+   "The applicant's age should not exceed 40 years as of the application deadline."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/vcy"
+ },
+ {
+  "id": "mmsfs",
+  "category": "student",
+  "state": "Jharkhand",
+  "name": "Maanki Munda Scholarship for Female Students",
+  "summary": "The \"Maanki Munda Scholarship for Female Students\" scheme was launched by the Department of Higher & Technical Education, Govt. of Jharkhand. This scholarship program aims to make the girl students aware of enrollment in technical education, making them self-reliant & providing financial assistance.",
+  "benefit": [
+   "₹15,000/- per year for female students enrolled in Diploma courses.",
+   "₹30,000/- per year for female students enrolled in B.Tech/B.E. courses."
+  ],
+  "rules": [
+   "The applicant should be a resident of Jharkhand state.",
+   "The applicant should be a female student.",
+   "The student should be enrolled in B.Tech. Programme at BIT Sindri in 2nd, 3rd, and 4th year.",
+   "The student already availing/applied for any other scholarship from any other source viz state govt. or central govt. cannot apply for this scholarship.",
+   "The student should have obtained a minimum of 50% marks in the previous year without any back paper.",
+   "The student's annual family income from all sources should not exceed ₹8,00,000/-."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/mmsfs"
+ },
+ {
+  "id": "jsscpmss-1",
+  "category": "student",
+  "state": "Jharkhand",
+  "name": "Jharkhand State Scheduled Caste Pre-Matric Scholarship Scheme",
+  "summary": "The \"Jharkhand State Scheduled Caste Pre-Matric Scholarship Scheme\" enhances the participation of Scheduled Caste students in pre-matric education and provides them with equal educational opportunities. The scheme aims to encourage students to continue their education and reduce dropout rates.......",
+  "benefit": [
+   "Financial assistance to cover educational expenses",
+   "NOTE",
+   "Direct transfer of scholarships to beneficiaries’ bank accounts via PFMS.",
+   "Residential students receive higher scholarship amounts compared to non-residential students.",
+   "Class 9th and 10th scholarships are funded jointly by the state (40%) and central (60%) governments."
+  ],
+  "rules": [
+   "The applicant/parents/guardians should be a native of Jharkhand.",
+   "The applicant should be a student.",
+   "The applicant must belong to the Scheduled Caste Jharkhand.",
+   "The applicant must be enrolled in a state government-recognized school.",
+   "There is no income limit for students from Class 1st to 8th.1. The applicant's annual family income should not exceed ₹2,50,000/- for Class 9th and 10th."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/jsscpmss-1"
+ },
+ {
+  "id": "msk",
+  "category": "student",
+  "state": "Kerala",
+  "name": "Margadeepam Scholarship",
+  "summary": "The scheme aims to provide educational financial support to minority community students in Kerala. It offers ₹1,500/- annual scholarship to eligible students from Class 1st to Class 8th studying in government and government-aided schools.",
+  "benefit": [
+   "Financial Assistance",
+   "Scholarship amount of ₹1,500/- per student per academic year.",
+   "One-time Direct Benefit Transfer (DBT) to Aadhaar-linked bank accounts in the name of selected students.",
+   "Conditions",
+   "The beneficiary must maintain an active Aadhaar-linked bank account with a nationalized or scheduled bank in their own name for Direct Benefit Transfer.",
+   "The beneficiary must provide accurate banking details to the institutional head for successful fund transfer."
+  ],
+  "rules": [
+   "The applicant must be a permanent resident of Kerala.",
+   "The applicant must be studying in Class 1st to Class 8th.",
+   "The applicant must be studying in a Government or Government-aided school.",
+   "The applicant must belong to a minority religious community (Hindu, Christian (all denominations), Sikh, Buddhist, Jain, or Parsi).",
+   "The applicant's family annual income must not exceed ₹2,50,000/-.",
+   "30% scholarships are reserved for female students.",
+   "The applicant (male students) may be considered for female-reserved positions if adequate female applications are not received."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/msk"
+ },
+ {
+  "id": "mtskrl",
+  "category": "student",
+  "state": "Kerala",
+  "name": "Mother Teresa Scholarship",
+  "summary": "The scheme aims to support the higher education of students belonging to minority communities. Through this scheme, an amount per annum is provided to students from minority religious communities domiciled in Kerala who are pursuing a diploma in nursing and paramedical courses from government.",
+  "benefit": [
+   "The selected candidates will receive a scholarship of ₹15,000/- per annum."
+  ],
+  "rules": [
+   "The applicant must be domiciled in Kerala.",
+   "The applicant must belong to the Muslim, Christian, Sikh, Buddhist, Parsi, or Jain communities.",
+   "The applicant must have received seats in nursing or paramedical courses on a merit basis (including in Government, Aided colleges and merit quota in Self-financing colleges).",
+   "The applicant must have secured 45% marks or more in the qualifying examination.",
+   "The applicant must have an annual family income less than ₹8,00,000/- from all sources if belonging to the Above Poverty Line (APL) category.",
+   "For students belonging to the Below Poverty Line (BPL) category, there is no income criteria."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/mtskrl"
+ },
+ {
+  "id": "apjkrl",
+  "category": "student",
+  "state": "Kerala",
+  "name": "APJ Abdul Kalam Scholarship",
+  "summary": "The scheme aims to provide financial assistance to minority students pursuing Polytechnic Diploma courses. Through this scheme, scholarships are provided to eligible minority students. The scheme is implemented by the Directorate of Minority Welfare.",
+  "benefit": [
+   "Financial support of ₹6,000/- per annum for selected scholars.",
+   "The scholarship is intended for students pursuing three-year diploma courses in government, aided, or government-approved self-financing polytechnic institutions.",
+   "Frequency of Disbursement",
+   "The scholarship is a one-time benefit."
+  ],
+  "rules": [
+   "BPL (Below Poverty Line) category applicants will be given preference.",
+   "30% of the scholarships are reserved for girls. If the specified percentage of girls is not met, eligible boys will also be considered for the scholarship.",
+   "The selection of minority students is based on family annual income and marks, proportionate to the population."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/apjkrl"
+ },
+ {
+  "id": "ssmp",
+  "category": "student",
+  "state": "Madhya Pradesh",
+  "name": "Sanskrit Scholarship",
+  "summary": "Under this scheme, students studying Sanskrit at various levels—Post Graduate (M.A. Classic), Acharya, Graduate (B.A. Classic), Shastri, Uttar Madhyama, Purva Madhyama, and Prathama—in any government or aided non-government college receive a monthly scholarship of ₹300/- for 10 months.",
+  "benefit": [
+   "Under this scheme, students studying Sanskrit at various levels will receive scholarships as follows",
+   "Note 2: The scholarship is provided for 10 months."
+  ],
+  "rules": [
+   "Post Graduate: 50% marks in degree examination.",
+   "Acharya: 50% marks in Shastri or equivalent examination.",
+   "Graduate: 50% marks in 10+2 or equivalent examination.",
+   "Shastri: 45% marks in Purva Madhyama.",
+   "Uttar Madhyama: 45% marks in Prathma or equivalent.",
+   "Purva Madhyama: On the basis of merit in the 5th examination."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/ssmp"
+ },
+ {
+  "id": "pks",
+  "category": "student",
+  "state": "Madhya Pradesh",
+  "name": "Pratibha Kiran Scholarship",
+  "summary": "Pratibha Kiran Scholarship has been launched by the Government of Madhya Pradesh. Through this scheme, scholarship will be provided every year to girl students living below the poverty line.",
+  "benefit": [
+   "Assistance up to ₹5000/- is provided annually to the girl student."
+  ],
+  "rules": [
+   "The applicant of the scheme should be a permanent resident of Madhya Pradesh.",
+   "The applicant can be a resident of the urban area of MP state.",
+   "The candidate of the scheme should have passed class 12th with 60% or more then.",
+   "The candidate who wants to apply for the scheme should belong below the poverty line. Financial assistance under the scheme will only be provided to BPL girl students."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/pks"
+ },
+ {
+  "id": "nss",
+  "category": "student",
+  "state": "Madhya Pradesh",
+  "name": "Nishadraj Scholarship Scheme",
+  "summary": "The scheme aims to promote higher education among children of fisher families working in federation reservoirs by providing scholarships of up to ₹20,000 for technical courses and up to ₹10,000 for non-technical courses.",
+  "benefit": [
+   "Scholarship up to ₹20,000 or the actual expenditure (whichever is lower) for technical courses such as Medical, Engineering, CLAT-based Law courses, and equivalent technical programs.",
+   "Scholarship up to ₹10,000 or the actual expenditure (whichever is lower) for non-technical courses such as B.A., B.Sc., B.Com., B.C.A., B.F.F.C., B.Sc. Agriculture, Law, and similar parallel courses.",
+   "NOTE: Scholarship amount is transferred through Direct Benefit Transfer (DBT)."
+  ],
+  "rules": [
+   "The applicant should be a child of a fisher family working in the federation’s reservoirs.",
+   "The applicant should be a student.",
+   "The student must belong to General, Other Backward Classes (OBC), Scheduled Castes (SC), Scheduled Tribes (ST), Minority communities, or Below Poverty Line (BPL) categories.",
+   "The applicant should be enrolled in a recognized technical course (Medical, Engineering, CLAT-based Law, etc.) or a non-technical course (B.A., B.Com., B.Sc., Agriculture, etc.).",
+   "The applicant should be pursuing higher education at the time of application."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/nss"
+ },
+ {
+  "id": "tfefvs",
+  "category": "student",
+  "state": "Maharashtra",
+  "name": "Tuition Fees And Examination Fees To Vjnt Students",
+  "summary": "The Government of Maharashtra launched a scheme namely \"Tuition fees and examination fees to Vimukta Jati and Nomadic Tribes (VJNT) students.",
+  "benefit": [
+   "All types of compulsory fees such as Tuition fees, and Exams. Fees & other fees are reimbursed to the concerned college/institution."
+  ],
+  "rules": [
+   "He should belong to the Vimukta Jatis & Nomadic Tribes(VJNT) category.",
+   "Reimbursement will be sanctioned to the students, whose parents' income is between ₹ 1,00,000 to ₹ 4,50,000."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/tfefvs"
+ },
+ {
+  "id": "rcsmms",
+  "category": "student",
+  "state": "Maharashtra",
+  "name": "Rajarshri Chhatrapati Shahu Maharaj Merit Scholarship",
+  "summary": "The \"Rajarshri Chhatrapati Shahu Maharaj Merit Scholarship\" is an initiative by the Maharashtra Government, specifically designed to encourage scheduled caste students to pursue higher secondary education. The scholarship aims to enhance the educational standards & competitiveness of students.",
+  "benefit": [
+   "Scholarship Rate",
+   "Class 11th: ₹300/- per month.",
+   "Class 12th: ₹300/- per month.",
+   "Duration",
+   "Ten months",
+   "Note: Totaling ₹3,000 per academic year."
+  ],
+  "rules": [
+   "The boy/girl should belong Scheduled Caste.",
+   "The applicant should be studying in classes 11th and 12th in Junior Colleges and Colleges.",
+   "The applicant should have passed the Class 10th examination with 75% or more marks.",
+   "Backward-class students who have been admitted to class 11th in the junior college/college are eligible for this scholarship."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/rcsmms"
+ },
+ {
+  "id": "sheambgoc",
+  "category": "student",
+  "state": "Maharashtra",
+  "name": "Scholarships For Higher Education Abroad To Meritorious Boys And Girls From Open Category",
+  "summary": "The scheme “Scholarships for Higher Education Abroad to Meritorious Boys and Girls from open category” was launched by the Department of Higher and Technical Education, Government of Maharashtra on 4th October 2018.",
+  "benefit": [
+   "The full tuition fee mentioned by the university will be paid by the government.",
+   "The full amount of personal health insurance will be paid by the government.",
+   "Subsistence allowance for the entire academic period (GBP 9900 for UK and USD 15400 for all countries except the UK) for the entire academic period as per the rate prescribed by the government.",
+   "The beneficiary will enjoy trip airfare (one time only)."
+  ],
+  "rules": [
+   "The candidate and the candidate's mother/father or guardian should be citizens of India and residents of the state of Maharashtra.",
+   "This scheme is applicable to the students from the open/unreserved category.",
+   "Students from the reserved category who wish to apply from the open category are eligible to apply for the scholarships.",
+   "For PG, Diploma after Graduation and Ph.D courses from a foreign educational institution, THE (Times Higher Education) / or QS (Quacquarelli Symonds) Ranking must be within 200.",
+   "Unconditional Offer Letter from the educational institution of abroad.",
+   "Annual family income should be less than ₹ 8,00,000/-."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/sheambgoc"
+ },
+ {
+  "id": "bas",
+  "category": "student",
+  "state": "Meghalaya",
+  "name": "Border Areas Scholarship",
+  "summary": "The scheme aims to provide annual scholarships to economically weaker students from border areas, supporting them in pursuing education up to the degree level.",
+  "benefit": [
+   "Financial assistance in the form of annual scholarships/subsidies.",
+   "Awarded year-wise based on promotion examination results.",
+   "Intended to support education up to the Degree level for students from notified border area villages."
+  ],
+  "rules": [
+   "The applicant should be a student residing in a village notified as a Border Area village by the Border Areas Department.",
+   "The applicant's father and mother should have income derived entirely from the Border Area.",
+   "The applicant should pass year-wise promotion examinations to continue receiving the scholarship.",
+   "The applicant should maintain good conduct, regular attendance, and satisfactory academic progress.",
+   "The applicant should not leave studies before completing the course."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/bas"
+ },
+ {
+  "id": "cmss",
+  "category": "student",
+  "state": "Meghalaya",
+  "name": "Chief Minister's Scholarship Scheme",
+  "summary": "Under this scheme, financial support is provided to students from Class XI to Ph.D. level. It offers a fixed annual scholarship of ₹6,000 for post-matric studies, which is paid directly into the students’ bank accounts. This scholarship is often provided in addition to other scholarships.",
+  "benefit": [
+   "An eligible student shall be awarded a fixed scholarship of ₹6,000/- (Rupees six thousand only) per annum."
+  ],
+  "rules": [
+   "The student must be a domicile of Meghalaya.",
+   "The student must have a valid bank account, mobile number, and email ID.",
+   "Students pursuing part-time or correspondence courses are not eligible.",
+   "The student must have secured at least 35% marks in the preceding academic year.",
+   "The scholarship is available only to students pursuing full-time regular courses in recognized institutions, including"
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/cmss"
+ },
+ {
+  "id": "sosfss",
+  "category": "student",
+  "state": "Meghalaya",
+  "name": "Scheme of Scholarship for Sainik Schools",
+  "summary": "\"Scheme Of Scholarship For Sainik Schools\" was launched by the Directorate Of Higher and Technical Education, Meghalaya, to prepare young boys for a career in the Cadre of the Armed Forces. The scholarships are awarded to students whose family income is less than ₹8,000/- per month.",
+  "benefit": [
+   "Scholarship of ₹20,000/-, awarded to the students whose family income is below ₹5,000/- per month.",
+   "Scholarship of ₹10,000/-, awarded to the students whose family income is between ₹5,000/- to ₹8,000/- per month."
+  ],
+  "rules": [
+   "The applicant should be a student of the Sainik School, Goalpara.",
+   "The applicant should belong to the Scheduled Tribe (ST)/ Scheduled Caste (SC), or the applicant should be a child of Service Personnel (including the ex-servicemen community).",
+   "The student should be studying in class 12th.",
+   "The student should be fluent in the English language.",
+   "The parents of the student' should be permanent residents of Meghalaya.",
+   "The student's family income should be less than ₹8,000/- per month."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/sosfss"
+ },
+ {
+  "id": "pmms",
+  "category": "student",
+  "state": "Mizoram",
+  "name": "Post Matric Merit Scholarship",
+  "summary": "The objective of the Scheme is to provide financial assistance to permanent residents of Mizoram States securing 60% marks in Board/University Examination. The scheme is 100% funded by the State Plan Fund.",
+  "benefit": [
+   "Tuition fees",
+   "Maintenance allowance (for boarding and lodging expenses)",
+   "Other related expenses like books, stationery, etc."
+  ],
+  "rules": [
+   "The applicant should be a bonafide permanent resident of Mizoram, or the child/ward of a bonafide permanent resident of Mizoram.",
+   "The applicant should be pursuing regular studies in a recognized post-matric institution in India.",
+   "The applicant should have secured at least 60% marks or a first division/class in the last Board or University examination.",
+   "The applicant pursuing postgraduate courses in Medicine will be eligible only if they are not allowed to practice during the course duration."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/pmms"
+ },
+ {
+  "id": "hssm",
+  "category": "student",
+  "state": "Mizoram",
+  "name": "Handicapped Students Stipend Mizoram",
+  "summary": "Under this scheme, provide financial support to differently-abled students for purchasing essential items like books and uniforms. Students enrolled in both government and private schools are eligible to receive a monthly stipend.",
+  "benefit": [
+   "Upto Class 4th - ₹30/- per month per student (360/- per annum)",
+   "Class 5th to Class 7th - ₹40/- per month per student (480/- per annum)",
+   "Class 8th to Class 12th - ₹85/- per month per student (1020/- per annum)"
+  ],
+  "rules": [
+   "The applicant should be a resident of Mizoram.",
+   "The applicant should be a disabled person.",
+   "The applicant should be a student enrolled in government or private school.",
+   "The applicant should be from the Below Poverty Line (BPL) family."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/hssm"
+ },
+ {
+  "id": "sssscm",
+  "category": "student",
+  "state": "Mizoram",
+  "name": "Scholarship Scheme of Sainik School Chhingchhip, Mizoram",
+  "summary": "The scheme aims to award financial scholarships to eligible boys of Mizoram domicile who are admitted to Sainik School Chhingchhip, specifically to foster their development and prepare them for future entry into the officer’s cadre of the Armed Forces. Benefits include coverage for School Fee, etc.",
+  "benefit": [
+   "Benefit Component: School Fee, Dietary Charge, Clothing Money (New/Subsequent Year)",
+   "Parent Income Category (per month): Scheduled Caste/Scheduled Tribe: Up to ₹50,000/- OR General Category: Up to ₹25,000/",
+   "Benefit Rate: Rate I (Full)",
+   "State Government's Share: 100% of Fee/Charge + ₹2,000/- (For Fee only)",
+   "Central Share: NIL",
+   "Benefit Component: School Fee, Dietary Charge, Clothing Money (New/Subsequent Year)"
+  ],
+  "rules": [
+   "The applicant should belong to Mizoram State only.",
+   "The applicant must qualify in the Annual Entrance examination conducted by the All India Sainik School Society.",
+   "The applicant must be admitted to Sainik School Chhingchhip, Mizoram.",
+   "The applicant must not be covered under any other Scholarship scheme.",
+   "The applicant must submit Income certificates/salary certificates at the time of admission for the grant of scholarship.",
+   "For Scheduled Caste (SC) and Scheduled Tribe (ST): The income of the parent/guardian should not exceed ₹1,00,000/- (One lakh) per month.",
+   "For General Category: The income of the parent/guardian should not exceed ₹50,000/- (Fifty Thousand) per month."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/sssscm"
+ },
+ {
+  "id": "shs",
+  "category": "student",
+  "state": "Nagaland",
+  "name": "State Horticulture Scholarship",
+  "summary": "The “State Horticulture Scholarship” is a scholarship scheme, launched by the Department of Horticulture, Government of Nagaland to provide scholarship/stipend to students who are pursuing B.Sc. (Horticulture) M.Sc. (Horticulture) Ph.D. (Horticulture) courses.",
+  "benefit": [
+   "Under the scheme, scholarships/Stipends will be given to students according to the course/programme in which they are enrolled.",
+   "Time frame: Applicant shall be awarded the stipend for a fixed number of years as follows",
+   "B.Sc. (Horticulture): 4 Years",
+   "M.Sc. (Horticulture): 2 Years",
+   "Ph.D. (Horticulture): 3 Years"
+  ],
+  "rules": [
+   "Applicant should be an indigenous inhabitant of Nagaland.",
+   "The students who are pursuing B.Sc. Hons. (Horticulture), M.Sc. Horticulture and Ph. D. Horticulture are eligible to apply.",
+   "The institution in which the applicant is currently studying must be recognized by UGC.",
+   "Applicant should not be receiving any form of financial assistance in the form of a Scholarship/Stipend from any other sources."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/shs"
+ },
+ {
+  "id": "nsms",
+  "category": "student",
+  "state": "Nagaland",
+  "name": "Nagaland State Merit Scholarship",
+  "summary": "The Directorate of Higher Education has launched the Nagaland State Merit Scholarship for the students of classes from 11th to 12th and UG Degree to PG degree so that they will be able to secure their scholarship rights or seats after getting online registration under this scholarship.",
+  "benefit": [
+   "Benefits",
+   "Nagaland State Merit Scholarship will provide social security provisions to the students of Nagaland state.",
+   "This will proven to be an amazing opportunity.",
+   "Students of post-matric classes will be able to secure their scholarship rights.",
+   "Students will be given the scholarship amount either on a monthly basis or a yearly basis.",
+   "The only selection criteria will be that the student will need to secure at least 70% to 80% marks in the previous year’s exam."
+  ],
+  "rules": [
+   "The student must be a permanent resident or citizen of Nagaland state.",
+   "The applicant must be a student in a Post-matric class.",
+   "The student must secure 70% or 80% marks in the last year’s exam for getting a scholarship renewal.",
+   "Students in the ST category will also be given scholarship enrollment."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/nsms"
+ },
+ {
+  "id": "nsbgs",
+  "category": "student",
+  "state": "Nagaland",
+  "name": "NEC Stipend And Book Grant Scheme",
+  "summary": "The scheme aims to promote national integration, global understanding, social responsibility, and encourage scientific, imaginative, and innovative thinking among students.",
+  "benefit": [
+   "The selection of the students will mainly depend upon their academic performance and the need for the scholarship.",
+   "The selected students will receive stipends and book grants for studies in India only."
+  ],
+  "rules": [
+   "The applicant should be a permanent resident of Nagaland State.",
+   "The applicant should belong to Scheduled Tribe (ST) or General category.",
+   "The applicant should have secured a minimum of 60% marks in the last qualifying examination if belonging to the ST category.",
+   "The applicant should have secured a minimum of 75% marks in the last qualifying examination if belonging to the General category.",
+   "The applicant should be pursuing a Higher Professional course approved by the North Eastern Council (NEC)."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/nsbgs"
+ },
+ {
+  "id": "kalias",
+  "category": "student",
+  "state": "Odisha",
+  "name": "KALIA Scholarship",
+  "summary": "The objective of the scheme is to extend financial assistance to the children of the beneficiaries under KALIA for pursuing Professional/Technical courses in the State of Odisha.",
+  "benefit": [
+   "The tuition fees, annual fees, one-time fees, hostel charges, and any other fees deposited by the student in the colleges/universities/institutions except the caution money/any other refundable money as admissible shall be released to the concerned student Account directly through DBT."
+  ],
+  "rules": [
+   "The children of all the eligible beneficiaries under the KALIA scheme under the two different components, namely Support to Cultivators for Cultivation and Livelihood Support to Landless Agricultural Households are eligible for the scholarship.",
+   "The parent of the student must be eligible under KALIA during verification at the Chief District Agriculture Officer (CDAO) level.",
+   "The student must have obtained admission in a Government institution of the State on a merit basis."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/kalias"
+ },
+ {
+  "id": "bs",
+  "category": "student",
+  "state": "Odisha",
+  "name": "Banishree Scholarship",
+  "summary": "The aim provides assistance and encourages them to study as well as acquire technical/ professional/ vocational training.",
+  "benefit": [
+   "Rates of Scholarship",
+   "A. Inside the State",
+   "Primary (Standard I to V): ₹400/",
+   "Middle and High School (Standard VI to VIII and IX to XI) (Not covered by the Government of India Scholarship) : ₹500/",
+   "College (+2 & +3) (Not covered by the Government of India Scholarship) : ₹600/",
+   "College (P.G.) (Not covered by the Government of India Scholarship) : ₹700/",
+   "Technical and vocational training (Not covered by Govt. of India Scholarship) : ₹700/",
+   "B. Outside the State"
+  ],
+  "rules": [
+   "Pursuing primary education (Std. I to V).",
+   "Reading in middle & high schools (std. VI to X),",
+   "Not covered by Govt. of India Scholarship.",
+   "Reading in colleges/universities, not covered by Government of India Scholarship.",
+   "Reading in special schools registered under PWD, Act 1995, but not receiving grant-in-aid from State/ Central Govt.",
+   "Pursuing distance education through recognized universities/Govt. institutes.",
+   "Pursuing technical/ vocational/ professional education in any of the recognized institutes.",
+   "The applicant must be a bonafide resident of Odisha.",
+   "The applicant should be a regular student of an educational institution.",
+   "The parental/family income of the applicant is not more than ₹60,000/- per annum."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/bs"
+ },
+ {
+  "id": "sfgcs",
+  "category": "student",
+  "state": "Odisha",
+  "name": "Sudakshya For Girls Child Scholarship",
+  "summary": "This scholarship provides financial assistance to all deserving students who want to pursue higher studies. Under this scholarship scheme, the students fulfilling the eligibility criteria will receive a maintenance allowance and other benefits.",
+  "benefit": [
+   "Reimbursement of Admission and Hostel Fee.",
+   "Maintenance Allowances will be given of ₹1,500/- per month for Hostellers and ₹500/- for Day Scholars.",
+   "Reimbursable cost of uniform ₹3,000/-.",
+   "Maintenance Allowances ₹1,000/- per month for Apprenticeship Training after ITI inside the state and ₹1,500/- per month for outside the state.",
+   "One Month Maintenance Allowances of ₹5,000/- after completion of 6 months on Jobs outside the State."
+  ],
+  "rules": [
+   "The applicant must be a resident of Odisha state.",
+   "The applicant must be a girl child.",
+   "The applicant must belong to the General/ST/SC/OBC/SEBC/EBC category.",
+   "The applicant must be pursuing I.T.I. / I.T.C., Polytechnic/ Diploma courses."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/sfgcs"
+ },
+ {
+  "id": "ciwesm-as",
+  "category": "student",
+  "state": "Puducherry",
+  "name": "Cash Incentive to Wards of ESM (Academic Scholarship)",
+  "summary": "Through this scheme, the academically meritorious wards of the ESM / Widows of ESM pursuing higher education are provided cash incentive of ₹1,000 per month. The application should be submitted within three months from the date of publication of the result of the respective exam.",
+  "benefit": [
+   "Cash Incentive of ₹1,000 per month."
+  ],
+  "rules": [
+   "The applicant should be a Ward of an ESM / Ward of the Widow of an ESM.",
+   "The applicant should be registered with the Department of Sainik Welfare, Puducherry.",
+   "The applicant should have scored 95% in Class 11th/12th.",
+   "The applicant should have scored 90% in the semester/annual exam of a non-professional course (80% in the case of professional course).",
+   "The applicant should not be in receipt of any other academic scholarship."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ciwesm-as"
+ },
+ {
+  "id": "grsscgs",
+  "category": "student",
+  "state": "Puducherry",
+  "name": "Grant Of Retention Scholarship to Scheduled Caste Girl Students",
+  "summary": "The objective of the scheme is to provide financial assistance to Scheduled Caste Girls Students to pursue their studies in Primary Education. Because of this assistance, the parents of those students may not lose any income that they would otherwise get by sending their girls to work.",
+  "benefit": [
+   "The scholarship shall be granted for 10 months in an academic year at the following rates",
+   "Under this scheme, ₹1,000/- per year to girl students studying from I to V Standard i.e. (₹100/- per month per girl student for 10 months in an academic year).",
+   "Note 01: The benefit of this scheme will be available only to bonafide students so long as they continue their studies satisfactorily in the recognized institutions of the Union Territory of Puducherry."
+  ],
+  "rules": [
+   "All the Scheduled Caste Girls Students of the Union Territory of Puducherry are eligible for the scholarship.",
+   "The concession envisaged under the scheme will be granted to Scheduled Caste Girls Students who are native of the Union Territory of Puducherry or are residing in the Union Territory of Puducherry for a continuous period of not less than five years.",
+   "The concession will be granted to the Scheduled Caste Girls Students studying from I Standard to V Standard either in Government or private recognized educational institutions.",
+   "Annual income of the parent guardian shall not exceed ₹24000/-."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/grsscgs"
+ },
+ {
+  "id": "rtfwesw-sw",
+  "category": "student",
+  "state": "Puducherry",
+  "name": "Reimbursement of Tuition Fees to the Wards of Ex-Servicemen/Widows (Sainik Welfare)",
+  "summary": "\"Reimbursement of Tuition Fees to the Wards of Ex-Servicemen/Widows (Sainik Welfare)\" is a Welfare Scheme by the Dept of Sainik Welfare, Puducherry. The wards of the ESM / Widows of ESM studying in Government-recognized Institutions are provided reimbursement of their tuition fees.",
+  "benefit": [
+   "Monthly Stipend (in ₹) According to the Level of Qualification",
+   "School: 1,000.",
+   "Military/Sainik Schools: 2,000.",
+   "School for Special Children: 2,000.",
+   "Diploma in Polytechnic: 800.",
+   "NDA/IMA (National Defence Academy/Indian Military Academy): 2,000.",
+   "Bachelor Degree: 1,000.",
+   "Master Degree: 1,500.",
+   "Professional Course (MBBS/BE/BTech) (Bachelor of Medicine and Bachelor of Surgery / Bachelor of Engineering / Bachelor of Technology): 2,000."
+  ],
+  "rules": [
+   "The applicant should be a Ward of an Unemployed ESM / Ward of the Widow of an ESM.",
+   "The applicant should be registered with the Department of Sainik Welfare, Puducherry.",
+   "The Ward should be studying in a Government-recognized Institution.",
+   "The scheme is applicable for upto two wards of the Unemployed ESM / Widow of an ESM."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/rtfwesw-sw"
+ },
+ {
+  "id": "sspboceeb",
+  "category": "student",
+  "state": "Punjab",
+  "name": "Stipend Scheme (P.B.O.C.W.W.B)",
+  "summary": "The \"Stipend Scheme'' scheme by the BOCW Welfare Board, Department of Labour, Punjab, is a welfare scheme that provides financial support as stipend for the education of children of registered construction workers, including hostel fees, and extends to evening classes for the workers themselves.",
+  "benefit": [
+   "Stipend shall not be granted in the fail cases in the last class.",
+   "If the Beneficiary has availed such benefits from any other department/ institute of Punjab Government, he/ she will also be entitled to get benefit under this scheme."
+  ],
+  "rules": [
+   "The applicant should be a resident of Punjab.",
+   "The applicant should be a Building/ Construction Worker (Unorganised Worker).",
+   "The applicant should be between 18 and 60 years.",
+   "The applicant should have engaged in building and construction work for at least 90 days in a given year.",
+   "The applicant should have a monthly income of ₹15,000/- or below.",
+   "The applicant should not be a member of any other Welfare Fund established under any law.",
+   "The applicant should not have membership of the Employees' Provident Fund (EPF)/ National Pension System (NPS)/ Employees' State Insurance Corporation (ESIC).",
+   "The applicant should not be an income tax payer."
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/sspboceeb"
+ },
+ {
+  "id": "ssds-punjab",
+  "category": "student",
+  "state": "Punjab",
+  "name": "Scholarships to Students with Disabilities Scheme",
+  "summary": "The objective of the scheme is to assist students with disabilities to secure education, academic, technical, or professional training to enable them to earn a living and to become useful members of society.",
+  "benefit": [
+   "Under this scheme, scholarship @ ₹200/- per month per Student with Disability for education for class 1st to 8th.",
+   "Scholarship @₹300/- per month per the student with Disability for education/training from 9th Class onwards.",
+   "Note: The Directorate shall credit the scholarship online in the bank account of the student."
+  ],
+  "rules": [
+   "All students of Punjab having 40 % and above disability (In any disability contained in the schedule of RPwD Act 2016) certificate.",
+   "The monthly income of family/guardians should not exceed ₹5,000/- per month.",
+   "The candidate should have secured at least 40% marks in the previous annual examination.",
+   "The scholarship will be provided to each student with disability from 1st class onwards."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ssds-punjab"
+ },
+ {
+  "id": "assgsdra",
+  "category": "student",
+  "state": "Punjab",
+  "name": "Attendance Scholarship Scheme for Girl Students with Disabilities of Rural Areas",
+  "summary": "The objective of this scheme is to uplift the status of the girls with disabilities in the rural areas & also to make them reliant by paying incentives in the form of Attendance Scholarship to these girls.",
+  "benefit": [
+   "Rate of Scholarship",
+   "₹2,500/- per annum to the girl students up to 10th standard.",
+   "₹3,000/- per annum to the girl students from 10+1 onwards upto higher education.",
+   "Note: The Directorate shall credit the scholarship online in the bank account of the student."
+  ],
+  "rules": [
+   "All rural girl students of Punjab having 40 % and above disability (In any disability contained in the schedule of RPwD Act 2016).",
+   "The monthly income of the family/guardians of the girl student should not exceed ₹5,000/- per month.",
+   "The minimum attendance of the girl students should be 70%.",
+   "The scholarship will be provided to the girl students from 1st Standard onwards up to higher education."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/assgsdra"
+ },
+ {
+  "id": "usr",
+  "category": "student",
+  "state": "Rajasthan",
+  "name": "Urdu Scholarship- Rajasthan",
+  "summary": "The scheme aims to promote the Urdu language among female students at the undergraduate and postgraduate levels. Under this scheme, a monthly scholarship is provided to undergraduate and postgraduate students who are studying Urdu as an optional subject.",
+  "benefit": [
+   "A monthly scholarship of ₹100/- for students studying Urdu at the undergraduate level.",
+   "A monthly scholarship of ₹150/- for students studying Urdu at the postgraduate level."
+  ],
+  "rules": [
+   "The applicant should be a native of Rajasthan.",
+   "At graduation level, only female students are eligible.",
+   "At post-graduation level, both male and female students are eligible.",
+   "The applicant should be studying Urdu as an optional subject at the graduation or post-graduation level.",
+   "For graduation level applicants, a minimum of 50% marks in the previous qualifying examination is required.",
+   "For post-graduation level applicants, the student should have passed graduation/post-graduation with at least second division.",
+   "It is mandatory to study Urdu as a subject to receive the scholarship.",
+   "The scholarship is applicable only for those who are regularly enrolled in recognized colleges/universities."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/usr"
+ },
+ {
+  "id": "ssfsap",
+  "category": "student",
+  "state": "Rajasthan",
+  "name": "Vishesh Yogyajan Chhatravriti Yojana",
+  "summary": "Under this scheme, scholarships and tuition fee reimbursement are provided to specially-abled students belonging to families with an annual income not exceeding ₹2.00 lakh, who are regularly studying in government and recognized educational institutions.",
+  "benefit": [
+   "Scholarship Grant",
+   "Financial assistance is provided as a scholarship to the students.",
+   "Tuition Fee Reimbursement",
+   "The scheme covers the tuition fee expenses for students studying in government-recognized institutions."
+  ],
+  "rules": [
+   "The applicant should be a native of Rajasthan.",
+   "The applicant should be a student.",
+   "The applicant should have at least 40% disability.",
+   "The applicant should be a regular student in a government or recognized educational institution.",
+   "The applicant’s family annual income should not exceed ₹2,00,000/-.",
+   "The applicant should have passed the previous academic year.",
+   "The applicant should not be a recipient of any other state government or NGO/trust-provided scholarship or allowance."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ssfsap"
+ },
+ {
+  "id": "ais-sc",
+  "category": "student",
+  "state": "Rajasthan",
+  "name": "Ambedkar International Scholarship - SC",
+  "summary": "The \"Ambedkar International Scholarship - SC\" Scheme by the Rajasthan Social Justice and Empowerment Department provides financial assistance to meritorious SC students for pursuing Ph.D. studies in foreign universities in Humanities and Social Sciences.",
+  "benefit": [
+   "Financial Assistance: ₹25,00,000/- is granted to selected candidates in three installments",
+   "₹10,00,000/- in the first year",
+   "₹10,00,000/- in the second year",
+   "₹5,00,000/- in the third year",
+   "Scholarship Validity:* Up to three years."
+  ],
+  "rules": [
+   "Sociology.",
+   "Public Administration.",
+   "Law.",
+   "Economics.",
+   "Political Science.",
+   "Anthropology."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ais-sc"
+ },
+ {
+  "id": "hcmmsss",
+  "category": "student",
+  "state": "Sikkim",
+  "name": "Hon’ble Chief Minister’s Merit Scholarship Scheme-Sikkim",
+  "summary": "This scheme aims to provide free education up to the Graduation level to talented and deserving children from underprivileged families with an opportunity to study in reputed public schools both within and outside the state.",
+  "benefit": [
+   "Free Education: Full waiver of academic fees up to the Graduation level for selected students.- School Admission: Admission into reputed public schools empanelled by the HRD Department within and outside the state."
+  ],
+  "rules": [
+   "If the first-ranked student does not qualify, the next eligible student in rank will be considered.",
+   "The eligible candidates must appear for the Selection Test conducted by the Examination Section of HRD Department."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/hcmmsss"
+ },
+ {
+  "id": "sgssds",
+  "category": "student",
+  "state": "Sikkim",
+  "name": "Sikkim Grant of Scholarship to Students with Disabilities Scheme",
+  "summary": "The Government of Sikkim has introduced the Sikkim Grant of Scholarship to Students with Disabilities Scheme, 2014. This scheme aims to provide financial assistance to differently-abled students to help them secure academic education and technical or professional training.",
+  "benefit": [
+   "Financial assistance for academic education and technical/professional training.",
+   "Coverage of expenses including cash incentives, books, stationery, uniforms, and allowances.",
+   "Support for students pursuing education within or outside Sikkim, but within India.",
+   "Note: The scholarship will be disbursed through the Direct Benefit Transfer Scheme or any other decided mode."
+  ],
+  "rules": [
+   "The student's age should be 5 years and above.",
+   "The student must be disabled, with disability percentage of 40% or above as certified by Medical Authorities as defined in section 2 (t) of the Persons with Disabilities Act, 1995.",
+   "The student must be a regular student at a recognized College, University, or School of a recognized Board.",
+   "The student should pass the examination in one attempt during a particular academic session, If fails the examination during an academic session are not eligible for the scholarship for the same class in the next academic year.",
+   "The student must not be receiving any other similar scholarship from other departments or ministries."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/sgssds"
+ },
+ {
+  "id": "pmstn",
+  "category": "student",
+  "state": "Tamil Nadu",
+  "name": "Postmatric Scholarship",
+  "summary": "The scheme offers financial assistance to Backward Classes (BC), Most Backward Classes (MBC) students studying in 11th and 12th standard in English Medium schools. It covers tuition fees and examination fees to promote education among students from economically weaker backgrounds.",
+  "benefit": [
+   "Financial Assistance",
+   "Tuition fee assistance of ₹500/- (₹50/- per month for 10 months).",
+   "Full examination fee coverage for 12th-standard students."
+  ],
+  "rules": [
+   "The beneficiary should be a student.",
+   "The beneficiary should be a resident of Tamil Nadu.",
+   "The beneficiary should belong to the Backward Classes (BC), Most Backward Classes (MBC), and Denotified Communities (DNC).",
+   "Parents' income should not exceed ₹1,00,000/- (for Backward Classes (BC) students).",
+   "There should be no graduate in the family (for Backward Classes (BC) students).",
+   "The beneficiary should be studying in 11th or 12th standard in an English medium school."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/pmstn"
+ },
+ {
+  "id": "pmsp",
+  "category": "student",
+  "state": "Tamil Nadu",
+  "name": "Pre-Matric Scholarship Scheme",
+  "summary": "The scheme offers financial assistance to students from Backward Classes (BC) and Most Backward Classes (MBC) studying in English medium from 6th to 10th standard. It covers tuition and examination fees.",
+  "benefit": [
+   "Tuition Fee for 6th to 8th Standard: ₹200/- per year (₹20/- per month for 10 months). - Tuition Fee for 9th to 10th Standard: ₹250/- per year (₹25/- per month for 10 months). - Examination Fee for 10th Standard: Full coverage of the examination fee."
+  ],
+  "rules": [
+   "The beneficiary should be a student.",
+   "The beneficiary should be a resident of Tamil Nadu.",
+   "The beneficiary should belong to the Backward Classes (BC), Most Backward Classes (MBC), and Denotified Communities (DNC).",
+   "Parents' income should not exceed ₹1,00,000/- (for Backward Classes (BC) students).",
+   "There should be no graduate in the family (for Backward Classes (BC) students).",
+   "The beneficiary should be studying in 11th or 12th standard in an English medium school."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/pmsp"
+ },
+ {
+  "id": "fesftydpc",
+  "category": "student",
+  "state": "Tamil Nadu",
+  "name": "Free Education Scholarship for Three-Year Diploma (Polytechnic Courses)",
+  "summary": "This scheme provides free education scholarships for students from Backward Classes, Most Backward Classes, and Denotified Communities pursuing 3-year Diploma courses in Government and Government-Aided Polytechnics.",
+  "benefit": [
+   "Financial Assistance",
+   "Full payment of tuition fees.",
+   "Coverage of special and other non-refundable compulsory fees.",
+   "Full reimbursement of examination fees as per government norms."
+  ],
+  "rules": [
+   "The beneficiary should be a student.",
+   "The beneficiary should be a resident of Tamil Nadu.",
+   "The beneficiary should belong to the Backward Classes (BC), Most Backward Classes (MBC), and De-notified Communities (DNC).",
+   "The beneficiary should be pursuing studying in 3 year Diploma courses in Government and Government Aided Polytechnics.",
+   "The beneficiary’s family income should not exceed ₹1,00,000/- annually.",
+   "There should not be any Diploma/ Graduate in the family."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/fesftydpc"
+ },
+ {
+  "id": "obcpms",
+  "category": "student",
+  "state": "Uttar Pradesh",
+  "name": "OBC Pre Matric Scholarship-Uttar Pradesh",
+  "summary": "The Uttar Pradesh Social Welfare Department offers a Pre Matric Scholarship for Other Backward Class (OBC) students. This scholarship aims to financially assist students from these categories to pursue secondary education and complete their matriculation.",
+  "benefit": [
+   "₹150/- per months (for max 10 months).",
+   "₹750/- per annum (residential students)."
+  ],
+  "rules": [
+   "Beneficiary must be a resident of Uttar Pradesh.",
+   "Beneficiary must belong to the Other Backward Class (OBC) caste category.",
+   "Beneficiaries who are dependents of people in occupations traditionally considered untouchable.",
+   "Beneficiaries' parents' annual income should not be more than ₹2,00,000/-.",
+   "All the children of the applicant's parents will be eligible.",
+   "Students cannot receive other scholarships alongside this one (with some exceptions).",
+   "Beneficiary's age limit is 12 to 20 years old (as of July 1st)."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/obcpms"
+ },
+ {
+  "id": "gpmsup",
+  "category": "student",
+  "state": "Uttar Pradesh",
+  "name": "General Pre Matric Scholarship-Uttar Pradesh",
+  "summary": "The Uttar Pradesh Social Welfare Department offers a Pre Matric Scholarship for General category students. This scholarship aims to financially assist students from these categories to pursue secondary education and complete their matriculation.",
+  "benefit": [
+   "For complete course duration : ₹3,000/- annually."
+  ],
+  "rules": [
+   "Beneficiary must be a resident of Uttar Pradesh.",
+   "Beneficiary must belong to the General category.",
+   "Beneficiaries who are dependents of people in occupations traditionally considered untouchable.",
+   "Beneficiaries' parents' annual income should not be more than ₹2,50,000/-.",
+   "All the children of the applicant's parents will be eligible.",
+   "Students cannot receive other scholarships alongside this one (with some exceptions).",
+   "Beneficiary's age limit is 12 to 20 years old (as of July 1st)."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/gpmsup"
+ },
+ {
+  "id": "pmcup",
+  "category": "student",
+  "state": "Uttar Pradesh",
+  "name": "SC/ST Pre Matric Scholarship - Uttar Pradesh",
+  "summary": "The Uttar Pradesh Social Welfare Department offers a Pre Matric Scholarship for Scheduled Caste (SC) or Scheduled Tribe (ST) students. This scholarship aims to financially assist students from these categories to pursue secondary education and complete their matriculation.",
+  "benefit": [
+   "Component-1",
+   "₹3,500/- per annum (Day Students).",
+   "₹7,000/- per annum (residential students).",
+   "Component-2",
+   "₹3,500/- per annum (Day Students).",
+   "₹8,000/- per annum (residential students)."
+  ],
+  "rules": [
+   "Component 1: Beneficiaries' parents' annual income should not be more than ₹2,50,000/-.",
+   "Component 2: No income criteria."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/pmcup"
+ },
+ {
+  "id": "ssduk",
+  "category": "student",
+  "state": "Uttarakhand",
+  "name": "Saksham Scholarship",
+  "summary": "The scheme aims to support meritorious differently-abled students pursuing graduate-level studies in the state by providing them with financial assistance in the form of scholarships.",
+  "benefit": [
+   "Financial assistance of ₹50,000/- per annum is provided for Graduate-level studies."
+  ],
+  "rules": [
+   "The applicant must be a student.",
+   "The applicant must be a resident of Uttarakhand.",
+   "The applicant must have at least 40% disability.",
+   "The applicant’s annual family income must not exceed ₹8,00,000/-."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/ssduk"
+ },
+ {
+  "id": "macuk",
+  "category": "student",
+  "state": "Uttarakhand",
+  "name": "Scholarship on Merit Basis",
+  "summary": "The scheme aims to encourage meritorious students pursuing undergraduate and postgraduate studies at Uttarakhand Sanskrit University by awarding scholarships to those who secure the highest marks in the relevant course, class, or subject.",
+  "benefit": [
+   "Under this scheme, one student from each undergraduate and postgraduate class at Uttarakhand Sanskrit University is awarded a scholarship equal to the tuition fee of their respective class."
+  ],
+  "rules": [
+   "The applicant must be enrolled in an undergraduate or postgraduate course at Uttarakhand Sanskrit University.",
+   "The student must have secured the highest marks in the relevant course, class, or subject."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/macuk"
+ },
+ {
+  "id": "sssuk",
+  "category": "student",
+  "state": "Uttarakhand",
+  "name": "Swanath Scholarship Scheme",
+  "summary": "The scheme aims to provide financial support to diploma and graduate-level students who are orphans, whose parents or either parent has died due to COVID-19, or who are dependents of martyrs from the military or central armed forces.",
+  "benefit": [
+   "Eligible students at the diploma or graduation level will receive financial assistance of ₹50,000/- per annum."
+  ],
+  "rules": [
+   "The applicant must be a student.",
+   "The applicant must be a resident of Uttarakhand.",
+   "The applicant must be an orphan, have lost one or both parents due to COVID-19, or be a dependent of a martyr from the military or central armed forces.",
+   "The applicant’s annual family income must not exceed ₹8,00,000/-."
+  ],
+  "more": false,
+  "url": "https://www.myscheme.gov.in/schemes/sssuk"
+ },
+ {
+  "id": "svmcms",
+  "category": "student",
+  "state": "West Bengal",
+  "name": "Swami Vivekananda Merit-cum-Means Scholarship",
+  "summary": "\"Swami Vivekananda Merit-cum-Means Scholarship\" started by the Higher Education Department of West Bengal State for the financial assistance to the student.",
+  "benefit": [
+   "Scholarship Details are follow"
+  ],
+  "rules": [
+   "High School (HS)",
+   "Diploma Courses",
+   "Undergraduate (UG)",
+   "Postgraduate (PG)",
+   "Research Level"
+  ],
+  "more": true,
+  "url": "https://www.myscheme.gov.in/schemes/svmcms"
+ }
+]

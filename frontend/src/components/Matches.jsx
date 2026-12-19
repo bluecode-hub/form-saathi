@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { fetchQuestions, fetchSchemes, matchProfile } from "../api.js";
 import { pick, t } from "../i18n.js";
 import { hasAnswers, profileValues, schemeAnswerValues } from "../profile.js";
+import Fold from "./Fold.jsx";
 import StatusBadge from "./StatusBadge.jsx";
 import LoadError from "./LoadError.jsx";
 
@@ -23,7 +24,7 @@ export default function Matches({ lang, profile }) {
       .then(async ([questions, schemes]) => {
         const result = await matchProfile(
           profileValues(questions.profile, profile.fields),
-          schemeAnswerValues(profile)
+          schemeAnswerValues(profile, schemes.map((x) => x.id))
         );
         setData({ questions, schemes, result });
       })
@@ -48,69 +49,68 @@ export default function Matches({ lang, profile }) {
   const byId = Object.fromEntries(schemes.map((x) => [x.id, x]));
   const shortName = Object.fromEntries(questions.profile.map((q) => [q.id, q.short]));
   const { counts } = result;
-  const results = [...result.results].sort((a, b) => ORDER[a.status] - ORDER[b.status]);
+  const results = [...result.results].sort((a, b) => ORDER[a.status] - ORDER[b.status] || a.questions_left - b.questions_left);
+
+  const card = (r) => {
+    const possible = r.status !== "not_eligible";
+    const profileMissing = possible ? r.missing.filter((id) => !id.includes(".")) : [];
+    return (
+      <li key={r.scheme_id} className={`card match-card match-${r.status}`}>
+        <h2 className="card-title">{pick(byId[r.scheme_id]?.short_name, lang)}</h2>
+        <StatusBadge status={r.status} lang={lang} left={r.questions_left} />
+        {possible && (
+          <a className="btn btn-primary btn-wide" href={`#/apply/${r.scheme_id}`}>
+            {s.fillFormShort}
+          </a>
+        )}
+        <Fold title={s.seeWhy} className="fold-plain">
+          <ul className="check-list">
+            {r.checks.map((c) => (
+              <li key={c.id} className={`check check-${c.status}`}>
+                <span className="check-icon" aria-hidden="true">{ICON[c.status]}</span>
+                <span className="sr-only">
+                  {{ pass: s.checkPass, fail: s.checkFail, unknown: s.checkUnknown }[c.status]}:{" "}
+                </span>
+                {pick(c.text, lang)}
+              </li>
+            ))}
+          </ul>
+          {profileMissing.map((id) => (
+            <a key={id} className="btn btn-small" href={`#/profile/edit/${id}`}>
+              {s.answerNow}: {pick(shortName[id], lang)}
+            </a>
+          ))}
+          <a className="card-more" href={`#/scheme/${r.scheme_id}`}>
+            {s.readMore} <span aria-hidden="true">→</span>
+          </a>
+        </Fold>
+      </li>
+    );
+  };
 
   return (
     <section>
       <h1>{s.matchesTitle}</h1>
-      <p className="headline">{s.matchHeadline(counts.may_be_eligible, counts.total)}</p>
-      {counts.may_match > 0 && <p className="headline-sub">{s.matchMore(counts.may_match)}</p>}
+      <p className="headline">{s.matchHeadline(counts.may_be_eligible, counts.may_match, counts.total)}</p>
+
+      {result.only_one && (
+        <p className="panel panel-note">
+          <span aria-hidden="true">ⓘ </span>
+          {pick(result.only_one, lang)}
+        </p>
+      )}
 
       <ul className="card-list">
-        {results.map((r) => {
-          const scheme = byId[r.scheme_id];
-          const profileMissing = r.missing.filter((id) => !id.includes("."));
-          const schemeMissing = r.missing.filter((id) => id.includes("."));
-          return (
-            <li key={r.scheme_id} className={`card match-card match-${r.status}`}>
-              <h2 className="card-title">{pick(scheme?.short_name, lang)}</h2>
-              <StatusBadge status={r.status} lang={lang} />
-              {r.status === "may_match" && <p className="questions-left">{s.questionsLeft(r.questions_left)}</p>}
-
-              <ul className="check-list">
-                {r.checks.map((c) => (
-                  <li key={c.id} className={`check check-${c.status}`}>
-                    <span className="check-icon" aria-hidden="true">{ICON[c.status]}</span>
-                    <span className="sr-only">
-                      {{ pass: s.checkPass, fail: s.checkFail, unknown: s.checkUnknown }[c.status]}:{" "}
-                    </span>
-                    {pick(c.text, lang)}
-                  </li>
-                ))}
-              </ul>
-
-              {r.status !== "not_eligible" && profileMissing.length > 0 && (
-                <div className="button-stack">
-                  {profileMissing.map((id) => (
-                    <a key={id} className="btn btn-small" href={`#/profile/edit/${id}`}>
-                      {s.answerNow}: {pick(shortName[id], lang)}
-                    </a>
-                  ))}
-                </div>
-              )}
-              {r.status !== "not_eligible" && schemeMissing.length > 0 && (
-                <p className="hint">{s.schemeQuestionsLater}</p>
-              )}
-
-              {r.status !== "not_eligible" && (
-                <div className="button-stack">
-                  <a className="btn btn-primary" href={`#/apply/${r.scheme_id}`}>
-                    {s.fillFormShort}
-                  </a>
-                </div>
-              )}
-              <a className="card-more" href={`#/scheme/${r.scheme_id}`}>
-                {s.readMore} <span aria-hidden="true">→</span>
-              </a>
-            </li>
-          );
-        })}
+        {results.filter((r) => r.status !== "not_eligible").map(card)}
       </ul>
+      {counts.not_eligible > 0 && (
+        <Fold title={s.notMatching(counts.not_eligible)} className="">
+          <ul className="card-list">{results.filter((r) => r.status === "not_eligible").map(card)}</ul>
+        </Fold>
+      )}
 
       <p className="hint">{s.matchNote}</p>
-      <div className="button-stack">
-        <a className="btn btn-outline" href="#/profile/review">{s.myProfile}</a>
-      </div>
+      <a className="btn btn-quiet" href="#/schemes">{s.seeAllSchemes}</a>
     </section>
   );
 }

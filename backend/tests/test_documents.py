@@ -75,6 +75,8 @@ def test_unknown_document_is_404():
 
 def test_parse_english_only():
     r = client.post("/api/parse", json={"question_id": "address", "text": "गली 2, लखनऊ", "english_only": True})
+    assert r.json()["value"] == "Gali 2, Lucknow" and r.json()["confirm"] is True   # suggested, not saved
+    r = client.post("/api/parse", json={"question_id": "address", "text": "ॐ 2", "english_only": True})
     assert r.json()["ok"] is False
     r = client.post("/api/parse", json={"question_id": "name", "text": "सुनीता कुमारी", "english_only": True})
     assert r.json()["ok"] is True and r.json()["value"] == "Sunita Kumari"

@@ -111,7 +111,7 @@ a { color: var(--primary); }
 .text-input:focus { outline: 4px solid #f2a900; outline-offset: 1px; border-color: var(--primary); }
 .field-label { display: block; font-weight: 700; margin: 0.75rem 0 0.4rem; }
 .option-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
-.btn-option { background: var(--card); color: var(--ink); border-color: var(--line); justify-content: flex-start; font-size: 1.15rem; min-height: 60px; }
+.btn-option { background: var(--card); color: var(--ink); border-color: var(--line); justify-content: flex-start; text-align: left; font-size: 1.15rem; min-height: 60px; }
 .btn-option:hover { border-color: var(--primary); }
 .btn-option.is-chosen { border-color: var(--primary); border-width: 3px; background: var(--help-bg); }
 .step-nav { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 1.5rem; }
@@ -213,6 +213,51 @@ a.btn-option { text-decoration: none; }
 .practice-label { font-weight: 700; font-size: 0.95rem; color: var(--muted); }
 .practice-box { border: 2px solid var(--line); border-radius: 8px; padding: 0.45rem 0.7rem; min-height: 2.4rem; background: #fcfcfa; overflow-wrap: anywhere; }
 .demo-ref { font-size: 1.3rem; letter-spacing: 0.05em; }
+
+/* ---------- Simple screens: one big action, details on a tap ---------- */
+.home { padding-top: 1rem; }
+.home .btn-huge { margin-top: 0.5rem; }
+.quiet-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; margin-top: 0.5rem; }
+.home-browse { margin: 2rem 0 0.75rem; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; min-height: 120px; padding: 0.75rem; text-align: center; font-size: 1.15rem; font-weight: 700; color: var(--ink); text-decoration: none; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); }
+.tile:hover { border-color: var(--primary); }
+.tile-icon { font-size: 2.2rem; line-height: 1.2; }
+.fold summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; color: var(--primary); min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::after { content: "＋"; }
+.fold[open] > summary::after { content: "－"; }
+.fold summary:focus-visible { outline: 4px solid #f2a900; outline-offset: 2px; }
+.fold.panel { padding: 0.35rem 1.1rem; margin: 0.6rem 0; }
+.fold-body { padding-bottom: 0.6rem; }
+.fold-plain { margin-top: 0.4rem; }
+.fold-plain summary { font-size: 1rem; }
+.voice-privacy summary { font-size: 0.9rem; font-weight: 400; justify-content: center; }
+
+/* ---------- More schemes ---------- */
+.row-list { list-style: none; padding: 0; margin: 0.5rem 0 1rem; }
+.row-link { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 56px; padding: 0.6rem 0.2rem; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 700; overflow-wrap: anywhere; }
+.row-link:hover { color: var(--primary); }
+.row-name { display: block; font-size: 1.2rem; color: var(--primary); }
+.row-link .last-date { font-weight: 400; font-size: 0.95rem; }
+.row-state { display: block; font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+
+/* ---------- Main menu: at the bottom on a phone, in the header on a laptop ---------- */
+.main-nav { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border-top: 2px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60px; padding: 0.3rem 0.15rem; font-size: 0.8rem; line-height: 1.2; font-weight: 700; text-align: center; text-decoration: none; color: var(--muted); border-top: 4px solid transparent; }
+.nav-item[aria-current] { color: var(--primary); border-top-color: var(--primary); background: var(--help-bg); }
+.nav-icon { font-size: 1.25rem; }
+.footer { margin-bottom: 72px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.75rem 0; }
+.tab { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0.4rem 0.6rem; text-align: center; line-height: 1.3; font-weight: 700; text-decoration: none; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); }
+.tab[aria-current] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-small-primary { min-height: 44px; padding: 0.3rem 0.9rem; font-size: 0.95rem; }
+@media (min-width: 900px) {
+  .main-nav { position: static; display: flex; gap: 0.25rem; border: 0; background: none; padding: 0; }
+  .nav-item { flex-direction: row; gap: 0.4rem; min-height: 48px; padding: 0.3rem 0.8rem; font-size: 1rem; border-top: 0; border-radius: var(--radius); }
+  .nav-item:hover { background: var(--help-bg); }
+  .footer { margin-bottom: 0; }
+}
 
 /* Laptop: the form fills in beside the questions */
 @media (min-width: 900px) {

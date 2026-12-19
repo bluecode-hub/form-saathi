@@ -20,6 +20,8 @@ from .questions import PROFILE_BY_ID
 
 log = logging.getLogger("form_saathi.about")
 
+# Too personal for an AI to pick out of what someone says: the person answers these themselves.
+ASK_DIRECTLY = {"category", "disability"}
 MAX_CHARS = 1000
 MAX_TURNS = 2             # the first try, and one correction if a detail was refused
 SECONDS_PER_TURN = 12     # a web request has 30 seconds. Google allows no less than 10
@@ -86,7 +88,7 @@ class Notes:
 
     def _add(self, field: str, words: str, answer: str) -> str:
         question = PROFILE_BY_ID.get(field)
-        if question is None:
+        if question is None or field in ASK_DIRECTLY:
             return "refused: there is no such field"
         around = self._around(words)
         if around is None:

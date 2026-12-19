@@ -42,7 +42,7 @@ class Scheme(BaseModel):
     details_url: str = Field(pattern=HTTPS_URL)
     help_url: str | None = Field(default=None, pattern=HTTPS_URL)
     help_text: Text
-    checked_on: date
+    checked_on: date | None      # None: from the Kaggle dataset, not checked on the official page
     form_filling: bool
 
     @model_validator(mode="after")

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { t } from "../i18n.js";
 import { go } from "../nav.js";
-import { setField, visibleQuestions } from "../profile.js";
+import { setField, shownName, visibleQuestions } from "../profile.js";
 import useQuestions from "../useQuestions.js";
 import ConsentStep from "./ConsentStep.jsx";
 import LoadError from "./LoadError.jsx";
@@ -39,8 +39,8 @@ export default function ProfileWizard({ lang, profile, setProfile, editId, skipp
         question={q}
         lang={lang}
         savedValue={fields[q.id]?.value}
-        onSave={(value) => {
-          setProfile((p) => setField(p, q.id, value));
+        onSave={(value, hindi) => {
+          setProfile((p) => setField(p, q.id, value, "typed", hindi));
           go("#/profile/review");
         }}
         onSkip={() => go("#/profile/review")}
@@ -57,11 +57,11 @@ export default function ProfileWizard({ lang, profile, setProfile, editId, skipp
   if (!current) {
     return (
       <section className="step">
-        <h1>{s.hello(fields.name?.value)}</h1>
+        <h1>{s.hello(shownName(profile, lang))}</h1>
         <div className="button-stack">
           <a className="btn btn-primary" href="#/matches">{s.seeMatches}</a>
-          <a className="btn btn-outline" href="#/profile/document">{s.checkWithDocument}</a>
-          <a className="btn btn-outline" href="#/profile/review">{s.myProfile}</a>
+          <a className="btn btn-quiet" href="#/profile/document">{s.checkWithDocument}</a>
+          <a className="btn btn-quiet" href="#/profile/review">{s.myProfile}</a>
         </div>
       </section>
     );
@@ -79,9 +79,9 @@ export default function ProfileWizard({ lang, profile, setProfile, editId, skipp
     else go("#/matches");
   }
 
-  function save(value) {
+  function save(value, hindi) {
     const updated = setField(profile, current.id, value);
-    setProfile((p) => setField(p, current.id, value));
+    setProfile((p) => setField(p, current.id, value, "typed", hindi));
     moveOn(updated.fields, skipped);
   }
 

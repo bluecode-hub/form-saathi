@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { fetchScheme } from "../api.js";
 import { formatDate, pick, t } from "../i18n.js";
+import BackLink from "./BackLink.jsx";
+import Fold from "./Fold.jsx";
 import LastDate from "./LastDate.jsx";
 import LoadError from "./LoadError.jsx";
 import NeedHelp from "./NeedHelp.jsx";
-import { categoryLabel } from "./SchemeList.jsx";
 
 export default function SchemeDetail({ id, lang }) {
   const s = t(lang);
@@ -21,12 +22,7 @@ export default function SchemeDetail({ id, lang }) {
 
   useEffect(load, [load]);
 
-  const backLink = (
-    <a href="#/" className="back-link">
-      <span aria-hidden="true">← </span>
-      {s.back}
-    </a>
-  );
+  const backLink = <BackLink lang={lang} href={scheme ? `#/schemes/${scheme.category}` : "#/schemes"} />;
 
   if (error) {
     return (
@@ -41,7 +37,6 @@ export default function SchemeDetail({ id, lang }) {
   return (
     <article className="detail">
       {backLink}
-      <span className="tag">{categoryLabel(scheme.category, lang)}</span>
       <h1>{pick(scheme.name, lang)}</h1>
       <p className="intro">{pick(scheme.summary, lang)}</p>
 
@@ -49,55 +44,41 @@ export default function SchemeDetail({ id, lang }) {
         <h2>{s.benefit}</h2>
         <p className="big-text">{pick(scheme.benefit, lang)}</p>
         <LastDate scheme={scheme} lang={lang} />
+        {scheme.form_filling && (
+          <a className="btn btn-primary btn-wide" href={`#/apply/${scheme.id}`}>
+            {s.fillForm}
+          </a>
+        )}
       </section>
 
-      <section className="panel">
-        <h2>{s.whoCanApply}</h2>
+      <Fold title={s.whoCanApply}>
         <ul className="rule-list">
           {scheme.rules.map((rule, i) => (
             <li key={i}>{pick(rule, lang)}</li>
           ))}
         </ul>
-      </section>
+      </Fold>
 
       {scheme.notes.length > 0 && (
-        <section className="panel panel-note">
-          <h2>
-            <span aria-hidden="true">ⓘ </span>
-            {s.goodToKnow}
-          </h2>
+        <Fold title={s.goodToKnow}>
           {scheme.notes.map((note, i) => (
             <p key={i}>{pick(note, lang)}</p>
           ))}
-        </section>
+        </Fold>
       )}
 
-      {scheme.form_filling && (
-        <section className="panel panel-cta">
-          <a className="btn btn-primary btn-wide" href={`#/apply/${scheme.id}`}>
-            {s.fillForm}
-          </a>
-        </section>
-      )}
-
-      <section className="panel">
-        <h2>{s.howToApply}</h2>
+      <Fold title={s.howToApply}>
         <p>{pick(scheme.how_to_apply, lang)}</p>
-        <div className="button-stack">
-          {scheme.apply_url && (
-            <a className="btn btn-primary" href={scheme.apply_url} target="_blank" rel="noopener noreferrer">
-              {s.openApply} <span className="sr-only">{s.opensNewTab}</span>
-            </a>
-          )}
-          <a className="btn btn-outline" href={scheme.details_url} target="_blank" rel="noopener noreferrer">
-            {s.openOfficial} <span className="sr-only">{s.opensNewTab}</span>
+        {scheme.apply_url && (
+          <a className="btn btn-outline" href={scheme.apply_url} target="_blank" rel="noopener noreferrer">
+            {s.openApply} <span className="sr-only">{s.opensNewTab}</span>
           </a>
-        </div>
-      </section>
+        )}
+      </Fold>
 
       <NeedHelp scheme={scheme} lang={lang} />
 
-      <p className="checked-on">{s.checkedOn(formatDate(scheme.checked_on, lang))}</p>
+      <p className="checked-on">{scheme.checked_on ? s.checkedOn(formatDate(scheme.checked_on, lang)) : s.checkOfficial}</p>
     </article>
   );
 }

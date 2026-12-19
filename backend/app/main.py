@@ -18,7 +18,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from pydantic import BaseModel, Field, ValidationError
 
-from . import about, eligibility
+from . import about, browse, eligibility
 from . import forms
 from . import speech
 from .config import get_settings
@@ -36,6 +36,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 
 settings = get_settings()
 store = make_scheme_store(settings)
+browse_store = browse.make_browse_store(settings, store)
 form_store = forms.make_form_store(settings)
 document_reader = SampleDocumentReader()
 upload_store = make_upload_store(settings)
@@ -72,6 +73,20 @@ def get_scheme(scheme_id: str) -> dict:
     if scheme is None:
         raise HTTPException(status_code=404, detail="scheme_not_found")
     return scheme.model_dump(mode="json")
+
+
+@app.get("/api/browse")
+def list_browse() -> dict:
+    """More schemes, only for reading."""
+    return {"schemes": [s.short_view() for s in browse_store.list()]}
+
+
+@app.get("/api/browse/{scheme_id}")
+def get_browse(scheme_id: str) -> dict:
+    scheme = browse_store.get(scheme_id)
+    if scheme is None:
+        raise HTTPException(status_code=404, detail="scheme_not_found")
+    return scheme.full_view()
 
 
 @app.get("/api/questions")

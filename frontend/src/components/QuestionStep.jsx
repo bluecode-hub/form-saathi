@@ -1,7 +1,7 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { parseAnswer, sayAnswer, sayQuestion } from "../api.js";
 import { pick, t } from "../i18n.js";
-import { displayValue, editableText } from "../profile.js";
+import { displayValue, editableText, isHindi } from "../profile.js";
 import useVoice from "../voice.js";
 import VoiceBar, { YesNoStatus } from "./VoiceBar.jsx";
 
@@ -12,14 +12,15 @@ const INPUT_PROPS = {
 };
 
 const LATIN_ONLY = {
-  en: "Please write the name in English letters.",
-  hi: "कृपया नाम अंग्रेज़ी अक्षरों में लिखें।",
+  en: "Please write this in English letters.",
+  hi: "कृपया इसे अंग्रेज़ी अक्षरों में लिखें।",
 };
 
 /**
  * One question on one screen. Choice questions are answered by tapping.
  * Typed answers are checked by the backend; amounts, dates and Hindi names
  * are read back before they are saved. Nothing doubtful is saved silently.
+ * onSave(value, hindi) also gets the Hindi spelling, if that is what they gave.
  * A spoken answer is always shown, read back and confirmed, whatever its type,
  * by tapping or by saying yes.
  */
@@ -84,6 +85,25 @@ export default function QuestionStep({
     });
   }
 
+  // An answer saved in Hindi opens with its English spelling, ready to check.
+  useEffect(() => {
+    if (question.options || !isHindi(savedValue) || (lang === "hi" && !englishOnly)) return undefined;
+    let left = false;
+    parseAnswer(question.id, savedValue, englishOnly)
+      .then((r) => {
+        if (left || !r.ok || !r.original) return;
+        voice.stopAll();
+        setPending(r);
+        setSpelling(r.value);
+      })
+      .catch(() => {}); // they can still type it
+    return () => {
+      left = true;
+    };
+    // Only when the question opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   function leavePending() {
     voice.stopAll();
     setPending(null);
@@ -107,10 +127,10 @@ export default function QuestionStep({
   }
 
   // onSave may return a promise with an error {en, hi}, e.g. if the form refused the value.
-  async function save(value) {
+  async function save(value, hindi) {
     setBusy(true);
     try {
-      const err = await onSave(value);
+      const err = await onSave(value, hindi);
       if (err) setError(err);
       return !err;
     } catch {
@@ -143,10 +163,10 @@ export default function QuestionStep({
       if (!r) return;
       if (!r.ok) setError(r.error);
       else if (r.confirm) setError(LATIN_ONLY);
-      else save(r.value);
+      else save(r.value, pending.original);
       return;
     }
-    if (!(await save(pending.value))) setPending(null);
+    if (!(await save(pending.value, pending.original))) setPending(null);
   }
 
   // A spoken "yes" arrives later, so it must use the newest answer and spelling.
@@ -171,7 +191,7 @@ export default function QuestionStep({
       {progress && <p className="progress">{progress}</p>}
       <h1 id={`q-${question.id}`}>{pick(question.label, lang)}</h1>
       {question.hint && <p className="hint">{pick(question.hint, lang)}</p>}
-      {note && (
+      {note && !pending && (
         <p className="panel panel-note">
           <span aria-hidden="true">ⓘ </span>
           {note}
@@ -199,13 +219,14 @@ export default function QuestionStep({
               <label className="field-label" htmlFor="spelling">
                 {s.englishSpelling}
               </label>
-              <input
+              <textarea
                 id="spelling"
                 className="text-input"
+                rows={spelling.length > 24 ? 3 : 1} // the whole spelling must be visible
                 lang="en"
                 value={spelling}
                 onFocus={voice.stopAll} // correcting by hand: stop listening for "yes"
-                onChange={(e) => setSpelling(e.target.value)}
+                onChange={(e) => setSpelling(e.target.value.replace(/\n/g, " "))}
                 autoComplete="off"
               />
             </>

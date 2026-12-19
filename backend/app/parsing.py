@@ -8,7 +8,8 @@ import re
 from dataclasses import dataclass
 from datetime import date
 
-from .transliterate import devanagari_to_latin
+from .questions import OLDEST_PASS_YEAR, SESSION_YEAR
+from .transliterate import devanagari_to_latin, text_to_latin
 
 # ---------------------------------------------------------------- text basics
 
@@ -462,6 +463,21 @@ def parse_gender(text: str) -> str | None:
     return _GENDER_LOOKUP.get(_phrase(text))
 
 
+_CATEGORY_LOOKUP = {_phrase(w): c for c, words in {
+    "sc": "sc|s c|scheduled caste|एससी|एस सी|अनुसूचित जाति",
+    "st": "st|s t|scheduled tribe|एसटी|एस टी|अनुसूचित जनजाति",
+    "obc": "obc|o b c|other backward class|ओबीसी|ओ बी सी|अन्य पिछड़ा वर्ग|पिछड़ा वर्ग",
+    "ebc": "ebc|e b c|economically backward class|ईबीसी|ई बी सी|आर्थिक रूप से पिछड़ा वर्ग",
+    "dnt": "dnt|d n t|denotified tribe|nomadic tribe|डीएनटी|डी एन टी|विमुक्त जनजाति|घुमंतू जनजाति",
+    "general": "general|general category|unreserved|जनरल|सामान्य|सामान्य वर्ग",
+}.items() for w in words.split("|")}
+
+
+def parse_category(text: str) -> str | None:
+    """Only exact words: अनुसूचित जाति (SC) and अनुसूचित जनजाति (ST) are easy to mix up."""
+    return _CATEGORY_LOOKUP.get(_phrase(text))
+
+
 _YEAR_WORDS = {normalize(w): v for w, v in {
     "first": 1, "1st": 1, "pehla": 1, "pahla": 1, "पहला": 1, "पहले": 1,
     "second": 2, "2nd": 2, "dusra": 2, "doosra": 2, "दूसरा": 2, "दूसरे": 2,
@@ -479,6 +495,18 @@ def parse_study_year(text: str) -> int | None:
     if re.fullmatch(r"[1-5]", s):
         return int(s)
     return _YEAR_WORDS.get(s)
+
+
+def parse_pass_year(text: str) -> int | None:
+    """The year Class 12 was passed. All years before the last choice count as that choice."""
+    said = {y for y in map(int, re.findall(r"(?<!\d)(?:19|20)\d\d(?!\d)", normalize(text)))}
+    if len(said) > 1:
+        return None                              # "2024 or 2025": ask again
+    year = said.pop() if said else None
+    if year is None:
+        tokens = [t for t in tokenize(normalize(text)) if is_number_token(t)]
+        year = _year(tokens) if tokens else None
+    return max(year, OLDEST_PASS_YEAR) if year and 1950 <= year <= SESSION_YEAR else None
 
 
 def parse_text(text: str) -> str | None:
@@ -505,8 +533,12 @@ ERRORS = {
               "hi": "कृपया हाँ या नहीं में जवाब दें।"},
     "gender": {"en": "Please choose one of the options.",
                "hi": "कृपया कोई एक विकल्प चुनें।"},
+    "category": {"en": "Please choose one of the options.",
+                 "hi": "कृपया कोई एक विकल्प चुनें।"},
     "year": {"en": "Please choose the year: 1, 2, 3, 4 or 5.",
              "hi": "कृपया साल चुनें: 1, 2, 3, 4 या 5।"},
+    "pass_year": {"en": "Please choose the year you passed Class 12.",
+                  "hi": "कृपया कक्षा 12 पास करने का साल चुनें।"},
     "count": {"en": "Please type a number, like 1 or 2.",
               "hi": "कृपया एक संख्या लिखें, जैसे 1 या 2।"},
     "text": {"en": "Please type an answer, or tap Skip.",
@@ -548,15 +580,22 @@ def parse_answer(qtype: str, text: str, today: date) -> ParseResult:
             return fail
         return ParseResult(True, r.value, confirm=r.original is not None,
                            readback={"en": r.value, "hi": r.value}, original=r.original)
+    if qtype == "text":
+        s = parse_text(text)
+        latin = text_to_latin(s) if s and _DEVANAGARI.search(s) else None
+        if latin and len(latin) <= 200:
+            return ParseResult(True, latin, True, {"en": latin, "hi": latin}, original=s)
+        return fail if s is None else ParseResult(True, s)
     parsers = {
         "phone": parse_phone,
         "pin": parse_pin,
         "yesno3": lambda t: parse_yes_no(t, allow_not_sure=True),
         "yesno": lambda t: parse_yes_no(t, allow_not_sure=False),
         "gender": parse_gender,
+        "category": parse_category,
         "year": parse_study_year,
+        "pass_year": parse_pass_year,
         "count": parse_count,
-        "text": parse_text,
     }
     value = parsers[qtype](text)
     return fail if value is None else ParseResult(True, value)

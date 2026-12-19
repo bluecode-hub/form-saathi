@@ -31,3 +31,7 @@ Thumbs.db
 
 # Lambda package made by scripts/build_lambda.py
 .lambda-build/
+
+# The raw Kaggle download. Only the small list made from it is kept in the repo.
+archive/
+archive.zip

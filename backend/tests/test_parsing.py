@@ -244,3 +244,55 @@ def test_errors_are_in_both_languages():
     r = parse_answer("amount", "bahut", TODAY)
     assert not r.ok
     assert r.error["en"] and r.error["hi"]
+
+
+@pytest.mark.parametrize("text, year", [
+    ("2026", 2026), ("2025 में", 2025), ("I passed in 2024", 2024), ("twenty twenty five", 2025),
+    ("दो हज़ार पच्चीस", 2025), ("two thousand twenty six", 2026),
+    ("2023 or earlier", 2023), ("2019", 2023),                        # "2023 or earlier"
+    ("2027", None), ("2024 or 2025", None), ("last year", None), ("25", None), ("", None),
+])
+def test_year_of_passing_class_12(text, year):
+    r = parse_answer("pass_year", text, date(2026, 12, 18))
+    assert (r.value if r.ok else None) == year
+
+
+# ---------------------------------------------------------------- college, course and address in Hindi
+
+@pytest.mark.parametrize("text, expected", [
+    ("मणिपाल इंस्टिट्यूट ऑफ़ टेक्नोलॉजी", "Manipal Institute of Technology"),
+    ("मणिपाल इंस्टीट्यूट ऑफ टेक्नोलॉजी", "Manipal Institute of Technology"),
+    ("कंप्यूटर साइंस इंजीनियरिंग आर्टिफिशियल इंटेलिजेंस एंड मशीन लर्निंग",
+     "Computer Science Engineering Artificial Intelligence and Machine Learning"),
+    ("बी टेक कंप्यूटर साइंस", "B.Tech Computer Science"),
+    ("B.Tech कंप्यूटर साइंस", "B.Tech Computer Science"),
+    ("मकान ४, गली 2, लखनऊ, उत्तर प्रदेश।", "Makan 4, Gali 2, Lucknow, Uttar Pradesh."),
+])
+def test_hindi_text_gets_an_english_spelling_to_confirm(text, expected):
+    r = parse_answer("text", text, date(2026, 12, 19))
+    assert (r.value, r.confirm, r.original) == (expected, True, text)
+
+
+def test_english_text_is_kept_as_it_is():
+    r = parse_answer("text", "SAMPLE House 4, Lucknow", date(2026, 12, 19))
+    assert (r.value, r.confirm, r.original) == ("SAMPLE House 4, Lucknow", False, None)
+
+
+def test_similar_names_stay_different_in_an_address():
+    a, b = (parse_answer("text", f"{n} नगर", date(2026, 12, 19)).value for n in ("रमेश", "राकेश"))
+    assert (a, b) == ("Ramesh Nagar", "Rakesh Nagar")
+
+
+def test_hindi_text_that_cannot_be_spelled_out_is_kept_not_guessed():
+    r = parse_answer("text", "ॐ कॉलेज", date(2026, 12, 19))
+    assert (r.value, r.confirm) == ("ॐ कॉलेज", False)
+
+
+# ---------------------------------------------------------------- category
+
+@pytest.mark.parametrize("text, expected", [
+    ("SC", "sc"), ("एससी", "sc"), ("अनुसूचित जाति", "sc"), ("अनुसूचित जनजाति", "st"), ("एस टी", "st"),
+    ("ओबीसी", "obc"), ("सामान्य", "general"), ("जाति", None), ("sc or st", None),
+])
+def test_category(text, expected):
+    assert parse_answer("category", text, TODAY).value == expected

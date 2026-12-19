@@ -1,8 +1,9 @@
 import { t } from "../i18n.js";
 import { canListen } from "../voice.js";
+import Fold from "./Fold.jsx";
 
 /** One large button to speak, and a small one to hear the question. Typing is always there too. */
-export default function VoiceBar({ voice, lang, busy, speakLabel }) {
+export default function VoiceBar({ voice, lang, busy, speakLabel, compact = false }) {
   const s = t(lang);
   return (
     <div className="voice">
@@ -27,10 +28,10 @@ export default function VoiceBar({ voice, lang, busy, speakLabel }) {
         </p>
       )}
       <div className="voice-small">
-        <button type="button" className="btn btn-quiet" onClick={voice.readAloud} disabled={voice.listening}>
+        {!compact && <button type="button" className="btn btn-quiet" onClick={voice.readAloud} disabled={voice.listening}>
           <span aria-hidden="true">🔊&nbsp;</span>
           {s.hearQuestion}
-        </button>
+        </button>}
         {voice.on && (
           <button type="button" className="btn btn-quiet" onClick={voice.turnOff}>
             <span aria-hidden="true">🔇&nbsp;</span>
@@ -38,7 +39,11 @@ export default function VoiceBar({ voice, lang, busy, speakLabel }) {
           </button>
         )}
       </div>
-      {canListen && <p className="hint voice-privacy">{s.voicePrivacy}</p>}
+      {canListen && !compact && (
+        <Fold title={s.voicePrivacyTitle} className="fold-plain voice-privacy">
+          <p className="hint">{s.voicePrivacy}</p>
+        </Fold>
+      )}
     </div>
   );
 }

@@ -37,9 +37,9 @@ DOCUMENT_NAMES = {
 # Scheme Specific Details, Upload Document(s)). Field names are Form Saathi's own.
 NSP_SECTIONS = [
     ("Step 1. One Time Registration (OTR) and General Information",
-     ["name", "guardian_name", "dob", "gender", "mobile", "address", "pin", "income"]),
+     ["name", "guardian_name", "dob", "gender", "mobile", "address", "pin", "income", "category", "disability"]),
     ("Step 2. Academic Details: Present Course / Class Details",
-     ["is_student", "college", "course", "year"]),
+     ["is_student", "college", "course", "year", "class12_year"]),
     ("Step 3. Scheme Specific Details", None),  # None: this scheme's own questions
 ]
 NSP_ALSO_NEEDED = [
@@ -147,7 +147,8 @@ def render_answer_sheet(view: dict, scheme: Scheme, today: date) -> bytes:
           "Form Saathi is not a government website. Please confirm every detail on the official page.", warn),
         Spacer(1, 4 * mm),
         p(f"Prepared on {_date_en(today.isoformat())}. "
-          f"Scheme details checked on {_date_en(scheme.checked_on.isoformat())}."),
+          + (f"Scheme details checked on {_date_en(scheme.checked_on.isoformat())}." if scheme.checked_on else
+             "Scheme details are from a public dataset and may be old. Check the official page.")),
     ]
 
     result = view["eligibility"]
