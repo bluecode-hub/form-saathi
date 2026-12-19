@@ -26,11 +26,18 @@ SAMPLE_DOCUMENTS = {
         "kind": "income_certificate",
         "title": {"en": "SAMPLE income certificate", "hi": "SAMPLE आय प्रमाण पत्र"},
         "fields": {"name": "Sunita Kumari", "guardian_name": "Ramesh Kumar", "income": 180000},
+        "issued_on": "2026-06-10",
     },
     "sample-marksheet": {
         "kind": "marksheet",
         "title": {"en": "SAMPLE Class 12 marksheet", "hi": "SAMPLE कक्षा 12 की मार्कशीट"},
         "fields": {"name": "Sunita Kumari", "guardian_name": "Rakesh Kumar", "dob": "2005-08-15"},
+    },
+    "sample-category-certificate": {
+        "kind": "category_certificate",
+        "title": {"en": "SAMPLE category certificate", "hi": "SAMPLE वर्ग प्रमाण पत्र"},
+        "fields": {"name": "Sunita Kumari", "guardian_name": "Ramesh Kumar", "category": "sc"},
+        "issued_on": "2024-04-05",
     },
     "sample-bpl-card": {
         "kind": "bpl_card",
@@ -54,7 +61,8 @@ class SampleDocumentReader:
         doc = SAMPLE_DOCUMENTS.get(document_id)
         if doc is None:
             return None
-        return {"kind": doc["kind"], "title": doc["title"], "fields": dict(doc["fields"])}
+        return {"kind": doc["kind"], "title": doc["title"], "fields": dict(doc["fields"]),
+                "issued_on": doc.get("issued_on")}
 
 
 class UnreadablePhoto(Exception):
@@ -83,7 +91,8 @@ class SamplePhotoReader:
         doc = self._known.get(hashlib.sha256(data).hexdigest())
         if doc is None:
             raise UnreadablePhoto("not a sample")   # never show made-up details for a real photo
-        return {"kind": doc["kind"], "title": doc["title"], "fields": dict(doc["fields"])}
+        return {"kind": doc["kind"], "title": doc["title"], "fields": dict(doc["fields"]),
+                "issued_on": doc.get("issued_on")}
 
 
 class AgentPhotoReader:
@@ -96,7 +105,7 @@ class AgentPhotoReader:
         self.samples_only = reader.samples_only
 
     def read(self, data: bytes, today: date) -> dict:
-        from .agent import TITLES, values_from_text
+        from .agent import TITLES, issue_date, values_from_text
 
         jpeg = to_jpeg(_open_sharp(data))
         try:
@@ -110,7 +119,7 @@ class AgentPhotoReader:
         fields = values_from_text(doc, today)
         if not fields:
             raise UnreadablePhoto("nothing usable")
-        return {"kind": doc.kind, "title": TITLES[doc.kind], "fields": fields}
+        return {"kind": doc.kind, "title": TITLES[doc.kind], "fields": fields, "issued_on": issue_date(doc, today)}
 
 
 def _open_sharp(data: bytes):

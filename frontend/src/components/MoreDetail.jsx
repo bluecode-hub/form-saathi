@@ -5,6 +5,7 @@ import AskScheme from "./AskScheme.jsx";
 import BackLink from "./BackLink.jsx";
 import Fold from "./Fold.jsx";
 import LoadError from "./LoadError.jsx";
+import ShareButton, { appLink } from "./ShareButton.jsx";
 
 /** One of the extra schemes, only for reading: it has no form here. */
 export default function MoreDetail({ id, lang }) {
@@ -61,6 +62,12 @@ export default function MoreDetail({ id, lang }) {
         </AskScheme>
       </div>
       <Fold title={s.whoCanApply}>{list(text.rules)}</Fold>
+      <div lang={lang}>
+        <ShareButton
+          lang={lang}
+          lines={[`*${text.name}*`, text.summary, "", `${s.shareSee} ${appLink(`#/more/${scheme.id}`)}`, `${s.shareOfficial} ${scheme.url}`]}
+        />
+      </div>
       {scheme.more && <p className="hint" lang={lang}>{s.moreOnOfficial}</p>}
     </article>
   );

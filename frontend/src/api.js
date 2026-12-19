@@ -92,6 +92,10 @@ export async function checkPhoto(photo, profile) {
 export const checkDocument = (documentId, profile) =>
   post("/api/documents/check", { document_id: documentId, profile });
 
+/** Papers that were already read, against each other, the answers and the scheme's rules. Nothing is saved. */
+export const checkPapers = (papers, profile, schemeId, schemeAnswers) =>
+  post("/api/papers/check", { papers, profile, scheme_id: schemeId, scheme_answers: schemeAnswers });
+
 /** Finds details in someone's own words. Nothing is saved by the server. */
 export const tellAbout = (text, profile) => post("/api/about", { text, profile });
 

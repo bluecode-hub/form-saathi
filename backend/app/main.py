@@ -21,6 +21,7 @@ from pydantic import BaseModel, Field, ValidationError
 from . import about, ask, browse, eligibility
 from . import forms
 from . import more_rules
+from . import papers as paper_check
 from . import speech
 from .config import get_settings
 from .documents import (
@@ -297,7 +298,34 @@ def document_check(req: DocumentCheckRequest) -> dict:
         if doc is None:
             raise HTTPException(status_code=404, detail="document_not_found")
     fields = check_document(doc["fields"], req.profile, today)
-    return {"document": {"id": req.document_id, "kind": doc["kind"], "title": doc["title"]}, "fields": fields}
+    return {"document": {"id": req.document_id, "kind": doc["kind"], "title": doc["title"]}, "fields": fields,
+            "issued_on": doc["issued_on"]}
+
+
+class Paper(BaseModel):
+    kind: str = Field(max_length=40)
+    fields: dict[str, str | int] = Field(max_length=20)
+    issued_on: str | None = Field(default=None, max_length=20)
+
+
+class PapersRequest(BaseModel):
+    papers: list[Paper] = Field(min_length=1, max_length=paper_check.MAX_PAPERS)
+    profile: dict = {}
+    scheme_id: str | None = Field(default=None, max_length=40)
+    scheme_answers: dict = {}
+
+
+@app.post("/api/papers/check")
+def papers_check(req: PapersRequest) -> dict:
+    """Check before you submit: papers that were already read, against each other and the answers. Nothing is saved."""
+    scheme = store.get(req.scheme_id) if req.scheme_id else None
+    if req.scheme_id and scheme is None:
+        raise HTTPException(status_code=404, detail="scheme_not_found")
+    try:
+        return paper_check.check_papers([p.model_dump() for p in req.papers], req.profile, scheme,
+                                        req.scheme_answers, today=today_in_india())
+    except ValidationError:
+        raise HTTPException(status_code=422, detail="invalid_profile") from None
 
 
 # ---------------------------------------------------------------- forms

@@ -63,7 +63,7 @@ def test_unknown_or_bad_document_values_are_dropped():
 
 def test_samples_are_marked_sample():
     docs = client.get("/api/documents/samples").json()["documents"]
-    assert len(docs) == 3
+    assert len(docs) == 4
     for d in docs:
         assert "SAMPLE" in d["title"]["en"] and "SAMPLE" in d["title"]["hi"]
 

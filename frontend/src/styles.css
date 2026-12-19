@@ -60,6 +60,7 @@ a { color: var(--primary); }
 .chooser-note { color: var(--muted); font-size: 0.95rem; }
 
 /* Scheme list */
+.season { padding: 0.5rem 0.8rem; background: var(--note-bg); border: 2px solid var(--line); border-radius: var(--radius); }
 .intro { color: var(--muted); }
 .card-list { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1rem; }
 .card { display: block; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; }
@@ -296,3 +297,18 @@ button.tab[aria-pressed="true"] { background: var(--primary); border-color: var(
   .button-stack { flex-direction: row; flex-wrap: wrap; }
   .chooser-buttons { flex-direction: row; }
 }
+
+/* ---------- Check before you submit ---------- */
+.paper-list, .fix-list { list-style: none; padding: 0; margin: 0.75rem 0; }
+.paper-list li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
+.paper-list strong::first-letter { text-transform: uppercase; }
+.verdict { font-size: 1.3rem; font-weight: 800; padding: 0.8rem 1rem; border: 3px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.verdict-fix { color: var(--warn); border-color: currentColor; }
+.verdict-ok { color: #0b6b2f; border-color: currentColor; }
+.fix-list h2 { font-size: 1.1rem; }
+.said { margin: 0.5rem 0; }
+.said div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.35rem 0; border-bottom: 1px dashed var(--line); }
+.said dt { color: var(--muted); }
+.said dt::first-letter { text-transform: uppercase; }
+.said dd { margin: 0; font-weight: 800; }
+.share { margin: 1rem 0; }

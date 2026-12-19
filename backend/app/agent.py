@@ -21,7 +21,8 @@ from strands.models import BedrockModel
 
 from .parsing import parse_answer
 
-Kind = Literal["income_certificate", "marksheet", "bpl_card", "other"]
+Kind = Literal["income_certificate", "marksheet", "bpl_card",
+               "category_certificate", "disability_certificate", "other"]
 
 # Only these details are taken from each kind of document. A marksheet cannot
 # tell us a family's income, whatever the AI says.
@@ -29,11 +30,15 @@ ALLOWED = {
     "income_certificate": {"name", "guardian_name", "income", "address", "pin"},
     "marksheet": {"name", "guardian_name", "dob"},
     "bpl_card": {"name", "guardian_name", "address", "pin", "bpl"},
+    "category_certificate": {"name", "guardian_name", "category"},
+    "disability_certificate": {"name", "guardian_name", "dob", "disability"},
 }
 TITLES = {
     "income_certificate": {"en": "income certificate", "hi": "आय प्रमाण पत्र"},
     "marksheet": {"en": "marksheet", "hi": "मार्कशीट"},
     "bpl_card": {"en": "BPL card", "hi": "BPL कार्ड"},
+    "category_certificate": {"en": "caste or category certificate", "hi": "जाति या वर्ग प्रमाण पत्र"},
+    "disability_certificate": {"en": "disability certificate", "hi": "दिव्यांगता प्रमाण पत्र"},
 }
 
 
@@ -49,6 +54,10 @@ class DocumentText(BaseModel):
     address: str | None = Field(None, description="Address without the PIN code, as written")
     pin: str | None = Field(None, description="6-digit PIN code, as written")
     bpl: str | None = Field(None, description="'yes' only if it clearly says Below Poverty Line or BPL")
+    category: str | None = Field(None, description="The category the person belongs to, as written: "
+                                                   "Scheduled Caste, Scheduled Tribe, OBC, EBC, or similar. Not the caste's own name")
+    disability: str | None = Field(None, description="Percentage of disability, as written, e.g. '45%'")
+    issued_on: str | None = Field(None, description="Date the document was issued, as written")
     unclear: list[str] = Field(default_factory=list,
                                description="Names of the fields above with any character you are not sure of")
 
@@ -65,7 +74,8 @@ SYSTEM_PROMPT = """You copy details from a photo of one Indian document.
 
 _HONORIFIC = re.compile(r"^(?:(?:shri|sri|smt|mr|mrs|ms)\b\.?|श्रीमती|श्री)\s+", re.IGNORECASE)
 _TYPES = {"name": "name", "guardian_name": "name", "dob": "date", "income": "amount",
-          "address": "text", "pin": "pin", "bpl": "yesno3"}
+          "address": "text", "pin": "pin", "bpl": "yesno3", "category": "category"}
+MIN_DISABILITY = 40            # percent
 
 
 def values_from_text(doc: DocumentText, today: date) -> dict:
@@ -75,10 +85,15 @@ def values_from_text(doc: DocumentText, today: date) -> dict:
         raw = getattr(doc, field)
         if not raw or field in doc.unclear:
             continue
+        if field == "disability":
+            percent = re.fullmatch(r"\D*(\d{1,3})(?:\.\d+)?\s*(?:%|percent|प्रतिशत)\D*", raw.strip(), re.IGNORECASE)
+            if percent and int(percent[1]) <= 100:
+                out[field] = "yes" if int(percent[1]) >= MIN_DISABILITY else "no"
+            continue
         if field in ("name", "guardian_name"):
             raw = _HONORIFIC.sub("", raw.strip())
-        if field == "income":
-            raw = re.sub(r"\([^)]*\)", " ", raw)     # "Rs 1,80,000/- (Rupees one lakh ...)"
+        if field in ("income", "category"):
+            raw = re.sub(r"\([^)]*\)", " ", raw)     # "Rs 1,80,000/- (Rupees one lakh ...)", "Scheduled Caste (SC)"
         result = parse_answer(_TYPES[field], raw[:300], today)
         if not result.ok or (field == "bpl" and result.value != "yes"):
             continue
@@ -87,6 +102,13 @@ def values_from_text(doc: DocumentText, today: date) -> dict:
             continue
         out[field] = result.value
     return out
+
+
+def issue_date(doc: DocumentText, today: date) -> str | None:
+    if not doc.issued_on or "issued_on" in doc.unclear:
+        return None
+    result = parse_answer("date", doc.issued_on[:60], today)
+    return result.value if result.ok else None
 
 
 class StrandsDocumentReader:

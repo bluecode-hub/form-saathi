@@ -10,9 +10,11 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 OUT = Path(__file__).resolve().parent.parent / "samples"
 PAGES = {
     "sample-income-certificate": ["INCOME CERTIFICATE", "Name: Sunita Kumari", "Father's name: Shri Ramesh Kumar",
-                                  "Yearly family income: Rs 1,80,000/-", "(Rupees one lakh eighty thousand only)"],
+                                  "Yearly family income: Rs 1,80,000/-", "(Rupees one lakh eighty thousand only)", "Date of issue: 10/06/2026"],
     "sample-marksheet": ["CLASS 12 MARKSHEET", "Name: SUNITA KUMARI", "Father's name: RAKESH KUMAR",
                          "Date of birth: 15/08/2005", "Result: PASS"],
+    "sample-category-certificate": ["CASTE CERTIFICATE", "Name: Sunita Kumari", "Father's name: Shri Ramesh Kumar",
+                                    "Category: Scheduled Caste (SC)", "Date of issue: 05/04/2024"],
     "sample-bpl-card": ["RATION CARD", "Name: Kamla Devi", "Category: Below Poverty Line (BPL)",
                         "Address: SAMPLE House 12, Village Rampur,", "District Sitapur, Uttar Pradesh"],
 }

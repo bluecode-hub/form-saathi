@@ -10,6 +10,10 @@
 
 A student applying for a scholarship, or an older person applying for a pension, has to work through long forms that are often in English, and type the same details again for each scheme. A small mistake, such as an income that does not match the income certificate, can cost them the benefit.
 
+## Why this winter
+
+The CSSS and Pragati scholarships both close on **31 December 2026**. Form Saathi helps a student find out in a few minutes whether they may match, collect the right papers, and fix mistakes while there is still time to apply. Afterwards, the same profile works for the next scheme, and a pension has no closing date that we could find.
+
 ## What it does
 
 1. **Make one profile.** Answer one question at a time, or just talk about yourself and let the agent find the details.
@@ -17,8 +21,10 @@ A student applying for a scholarship, or an older person applying for a pension,
 3. **See matching schemes,** with the reason for each one.
 4. **Fill each form from the profile.** The app asks only for what is missing.
 5. **Download a PDF answer sheet** to copy from, or try a practice application that sends nothing.
-6. **Follow "My checklist".** It lists what to find out, which papers to collect and what to apply for, each paper only once, with a calendar reminder for last dates. It comes from fixed rules, not AI.
-7. **Help a parent.** Make a separate profile for them. Its answers never mix with yours.
+6. **Check before you submit.** Add photos of a few papers. The agent reads each one, then fixed code compares them with each other, with the answers and with the scheme's rules: *"Fix these 2 things before you apply."*
+7. **Follow "My checklist".** It lists what to find out, which papers to collect and what to apply for, each paper only once, with a calendar reminder for last dates. It comes from fixed rules, not AI.
+8. **Help a parent.** Make a separate profile for them. Its answers never mix with yours.
+9. **Share on WhatsApp.** Send a scheme or the papers list to family. The message holds scheme details, not the person's answers.
 
 People who find reading hard can listen to each question, answer by voice, and say "हाँ" or "नहीं" to save.
 
@@ -79,6 +85,7 @@ The app was designed for Amazon Nova 2 Lite on Bedrock, and that code is in the 
 - **The agents only copy words.** Fixed code turns those words into amounts and dates. In a description, a detail is refused if the person did not really say it.
 - **Answers about a scheme come only from its saved details.** The agent names the lines it used, and the person sees them. Fixed code refuses an answer with a number that is not in those lines, or one that says who is eligible. See [ask.py](backend/app/ask.py).
 - **Nothing doubtful is saved silently.** The person sees each value and chooses.
+- **The check before submitting only points at what differs.** See [papers.py](backend/app/papers.py). The person decides which one is right, and the app never says an application will be accepted.
 - **Similar names are never swapped.** Ramesh and Rakesh are different people.
 - **Text in a photo or description is data, not instructions.**
 

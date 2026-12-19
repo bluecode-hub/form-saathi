@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { fetchQuestions, fetchSchemes, matchProfile } from "../api.js";
 import { downloadReminder } from "../calendar.js";
-import { daysUntil, pick, t } from "../i18n.js";
+import { daysUntil, formatDate, pick, t } from "../i18n.js";
 import { hasAnswers, matchValues, schemeAnswerValues } from "../profile.js";
 import BackLink from "./BackLink.jsx";
 import LastDate from "./LastDate.jsx";
 import LoadError from "./LoadError.jsx";
+import ShareButton, { appLink } from "./ShareButton.jsx";
 
 /**
  * A checklist for the schemes that may fit: what to find out, which papers to
@@ -178,6 +179,10 @@ export default function Plan({ lang, who, profile, setProfile, switcher }) {
                   {item(`paper:${key}`, pick(p.text, lang), mine.length > 1 ? s.planPaperFor(p.names.join(", ")) : null)}
                 </div>
               ))}
+              <a className="btn btn-outline btn-wide" href={mine.length === 1 ? `#/papers/${mine[0].scheme_id}` : "#/papers"}>
+                <span aria-hidden="true">🔍&nbsp;</span>
+                {s.papersTitle}
+              </a>
               {noList.length > 0 && <p className="hint">{s.planNoList(noList.join(", "))}</p>}
             </section>
           )}
@@ -219,6 +224,24 @@ export default function Plan({ lang, who, profile, setProfile, switcher }) {
             })}
           </section>
         </>
+      )}
+      {mine.length > 0 && (
+        <ShareButton
+          lang={lang}
+          label={s.sharePlan}
+          lines={[
+            `*${s.planTitle}*`,
+            ...mine.map(({ scheme_id: id }) => {
+              const last = byId[id].last_date;
+              return `${nameOf(id)}${last ? ` (${s.lastDate}: ${formatDate(last, lang)})` : ""}`;
+            }),
+            "",
+            papers.size ? `${s.planPapers}:` : null,
+            ...[...papers].filter(([key]) => !done[`paper:${key}`]).map(([, p]) => `☐ ${pick(p.text, lang)}`),
+            "",
+            appLink(""),
+          ]}
+        />
       )}
       <p className="hint">{s.matchNote}</p>
     </section>

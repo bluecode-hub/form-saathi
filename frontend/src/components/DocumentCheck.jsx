@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { checkDocument, checkPhoto, fetchSampleDocuments } from "../api.js";
 import { pick, t } from "../i18n.js";
-import { preparePhoto } from "../photo.js";
+import { photoErrorKey, preparePhoto } from "../photo.js";
 import { displayValue, setField } from "../profile.js";
 import useQuestions from "../useQuestions.js";
 import LoadError from "./LoadError.jsx";
+import PhotoButton from "./PhotoButton.jsx";
 
 /**
  * Compares a document with the profile. When they differ, the person chooses.
@@ -43,11 +44,7 @@ export default function DocumentCheck({ lang, profile, setProfile }) {
       const values = Object.fromEntries(Object.entries(profile.fields).map(([k, v]) => [k, v.value]));
       setResult(await check(values));
     } catch (e) {
-      if (e.photo === "type") setPhotoError("photoWrongType");
-      else if (e.photo === "large" || e.status === 413) setPhotoError("photoTooLarge");
-      else if (e.status === 422 || e.status === 404) setPhotoError("photoUnreadable");
-      else if (e.status === 503) setPhotoError("photoUnavailable");
-      else setPhotoError("networkError");
+      setPhotoError(photoErrorKey(e));
     } finally {
       setBusy(false);
     }
@@ -214,31 +211,5 @@ export default function DocumentCheck({ lang, profile, setProfile }) {
         </button>
       </div>
     </section>
-  );
-}
-
-/**
- * With "camera" it opens the phone's camera straight away. One button for both
- * is not enough: some phones then offer only the gallery. The camera button is
- * hidden on laptops (styles.css), where it would open the same file window.
- */
-function PhotoButton({ camera = false, icon, label, busy, onPhoto }) {
-  return (
-    <label className={`btn btn-wide photo-button ${camera ? "btn-primary photo-camera" : "btn-outline"}${busy ? " is-busy" : ""}`}>
-      <span aria-hidden="true">{icon}&nbsp;</span>
-      {label}
-      <input
-        type="file"
-        className="sr-only"
-        accept="image/*"
-        capture={camera ? "environment" : undefined}
-        disabled={busy}
-        onChange={(e) => {
-          const file = e.target.files[0];
-          e.target.value = ""; // the same photo can be chosen again
-          if (file) onPhoto(file);
-        }}
-      />
-    </label>
   );
 }

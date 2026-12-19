@@ -3,7 +3,7 @@ import { t } from "../i18n.js";
 const PART = {
   home: "home",
   list: "schemes", scheme: "schemes", more: "schemes",
-  matches: "matches", plan: "matches", apply: "matches", practice: "matches",
+  matches: "matches", plan: "matches", papers: "matches", apply: "matches", practice: "matches",
   review: "profile", profile: "profile", about: "profile", document: "profile",
 };
 

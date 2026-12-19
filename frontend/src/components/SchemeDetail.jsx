@@ -7,6 +7,7 @@ import Fold from "./Fold.jsx";
 import LastDate from "./LastDate.jsx";
 import LoadError from "./LoadError.jsx";
 import NeedHelp from "./NeedHelp.jsx";
+import ShareButton, { appLink } from "./ShareButton.jsx";
 
 export default function SchemeDetail({ id, lang }) {
   const s = t(lang);
@@ -90,6 +91,18 @@ export default function SchemeDetail({ id, lang }) {
           </a>
         )}
       </Fold>
+
+      <ShareButton
+        lang={lang}
+        lines={[
+          `*${pick(scheme.name, lang)}*`,
+          pick(scheme.benefit, lang),
+          scheme.last_date ? `${s.lastDate}: ${formatDate(scheme.last_date, lang)}` : null,
+          "",
+          `${s.shareSee} ${appLink(`#/scheme/${scheme.id}`)}`,
+          `${s.shareOfficial} ${scheme.apply_url || scheme.details_url}`,
+        ]}
+      />
 
       <NeedHelp scheme={scheme} lang={lang} />
 

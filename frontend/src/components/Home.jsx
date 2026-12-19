@@ -1,6 +1,9 @@
-import { t } from "../i18n.js";
+import { daysUntil, t } from "../i18n.js";
 import { hasAnswers, shownName } from "../profile.js";
 import useQuestions from "../useQuestions.js";
+
+// The last date of CSSS and Pragati. The line goes away by itself after it.
+const SEASON_ENDS = "2026-12-31";
 
 /** One main action: start, or see the schemes. Everything else is small. */
 export default function Home({ lang, who, profile, switcher }) {
@@ -11,6 +14,8 @@ export default function Home({ lang, who, profile, switcher }) {
   const parent = who === "parent";
   const speak = !parent && questions?.about?.available;
 
+  const daysLeft = daysUntil(SEASON_ENDS);
+
   return (
     <section className="home">
       {switcher}
@@ -18,6 +23,12 @@ export default function Home({ lang, who, profile, switcher }) {
         {started ? (parent ? s.schemesFor : s.hello)(shownName(profile, lang)) : parent ? s.homeTitleParent : s.homeTitle}
       </h1>
       {!started && <p className="intro">{parent ? s.homeTextParent : s.homeText}</p>}
+      {!parent && daysLeft >= 0 && (
+        <p className="season">
+          <span aria-hidden="true">⏰ </span>
+          {s.season} <strong>{s.daysLeft(daysLeft)}</strong>
+        </p>
+      )}
       <a className="btn btn-primary btn-huge" href={started ? "#/matches" : speak ? "#/about" : "#/profile"}>
         {!started && !parent && <span aria-hidden="true">🎤&nbsp;</span>}
         {started ? s.seeMatches : parent ? s.startParent : s.startSpeaking}

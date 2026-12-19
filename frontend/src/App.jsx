@@ -15,6 +15,7 @@ import DocumentCheck from "./components/DocumentCheck.jsx";
 import AboutMe from "./components/AboutMe.jsx";
 import FormFill, { forgetFormAnswers } from "./components/FormFill.jsx";
 import PersonTabs, { PersonNote } from "./components/PersonTabs.jsx";
+import Papers, { forgetPapers } from "./components/Papers.jsx";
 import Plan from "./components/Plan.jsx";
 import Practice from "./components/Practice.jsx";
 
@@ -34,6 +35,7 @@ function readRoute() {
   if (hash === "#/profile/document") return { page: "document" };
   if ((m = hash.match(/^#\/apply\/([a-z0-9-]+)(?:\/([a-f0-9]{32}))?$/))) return { page: "apply", id: m[1], formId: m[2] };
   if ((m = hash.match(/^#\/practice\/([a-f0-9]{32})$/))) return { page: "practice", formId: m[1] };
+  if ((m = hash.match(/^#\/papers(?:\/([a-z0-9-]+))?$/))) return { page: "papers", id: m[1] };
   if (hash === "#/plan") return { page: "plan" };
   if (hash === "#/matches") return { page: "matches" };
   return { page: "home" };
@@ -85,6 +87,7 @@ export default function App() {
     setProfile(EMPTY_PROFILE);
     setSkipped(new Set());
     forgetFormAnswers(who);
+    forgetPapers(who);
   };
 
   const switchTo = (id) => {
@@ -133,6 +136,9 @@ export default function App() {
     case "plan":
       page = <Plan {...shared} switcher={switcher} />;
       break;
+    case "papers":
+      page = <Papers key={route.id || "all"} {...shared} schemeId={route.id} />;
+      break;
     case "about":
       page = <AboutMe {...shared} />;
       break;
@@ -153,7 +159,7 @@ export default function App() {
     <>
       <Header lang={lang} page={route.page} onSwitch={() => setLang(lang === "hi" ? "en" : "hi")} />
       <main className={route.page === "apply" ? "container container-wide" : "container"}>
-        {who === "parent" && ["profile", "document", "apply", "practice"].includes(route.page) && (
+        {who === "parent" && ["profile", "document", "apply", "papers", "practice"].includes(route.page) && (
           <PersonNote lang={lang} profile={profile} />
         )}
         <div key={who}>{page}</div>

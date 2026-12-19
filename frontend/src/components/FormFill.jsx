@@ -249,6 +249,10 @@ export default function FormFill({ lang, who, schemeId, formId, profile, setProf
             <span aria-hidden="true">⬇ </span>
             {s.downloadPdf}
           </a>
+          <a className="btn btn-outline" href={`#/papers/${schemeId}`}>
+            <span aria-hidden="true">🔍&nbsp;</span>
+            {s.papersTitle}
+          </a>
           <a className="btn btn-outline" href={officialUrl} target="_blank" rel="noopener noreferrer">
             {s.openOfficial} <span className="sr-only">{s.opensNewTab}</span>
           </a>

@@ -48,3 +48,12 @@ function photoError(kind) {
   err.photo = kind;
   return err;
 }
+
+/** What to tell the person when a photo could not be read: a key in i18n.js. */
+export function photoErrorKey(e) {
+  if (e.photo === "type") return "photoWrongType";
+  if (e.photo === "large" || e.status === 413) return "photoTooLarge";
+  if (e.status === 422 || e.status === 404) return "photoUnreadable";
+  if (e.status === 503) return "photoUnavailable";
+  return "networkError";
+}
