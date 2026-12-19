@@ -7,6 +7,7 @@ import BackLink from "./BackLink.jsx";
 import LastDate from "./LastDate.jsx";
 import LoadError from "./LoadError.jsx";
 import ShareButton, { appLink } from "./ShareButton.jsx";
+import Icon from "./Icon.jsx";
 
 /**
  * A checklist for the schemes that may fit: what to find out, which papers to
@@ -180,7 +181,7 @@ export default function Plan({ lang, who, profile, setProfile, switcher }) {
                 </div>
               ))}
               <a className="btn btn-outline btn-wide" href={mine.length === 1 ? `#/papers/${mine[0].scheme_id}` : "#/papers"}>
-                <span aria-hidden="true">🔍&nbsp;</span>
+                <Icon name="search" />&nbsp;
                 {s.papersTitle}
               </a>
               {noList.length > 0 && <p className="hint">{s.planNoList(noList.join(", "))}</p>}
@@ -211,7 +212,7 @@ export default function Plan({ lang, who, profile, setProfile, switcher }) {
                           })
                         }
                       >
-                        <span aria-hidden="true">📅&nbsp;</span>
+                        <Icon name="clock" />&nbsp;
                         {s.planRemind}
                       </button>
                     )}

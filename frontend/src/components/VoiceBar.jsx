@@ -1,6 +1,7 @@
 import { t } from "../i18n.js";
 import { canListen } from "../voice.js";
 import Fold from "./Fold.jsx";
+import Icon from "./Icon.jsx";
 
 /** One large button to speak, and a small one to hear the question. Typing is always there too. */
 export default function VoiceBar({ voice, lang, busy, speakLabel, compact = false }) {
@@ -14,7 +15,7 @@ export default function VoiceBar({ voice, lang, busy, speakLabel, compact = fals
           onClick={voice.listening ? voice.stopListening : voice.listen}
           disabled={busy}
         >
-          <span aria-hidden="true">{voice.listening ? "■" : "🎤"}&nbsp;</span>
+          {voice.listening ? <span aria-hidden="true">■</span> : <Icon name="mic" size={28} />}&nbsp;
           {voice.listening ? s.stopListening : speakLabel || s.speakAnswer}
         </button>
       )}
@@ -29,7 +30,7 @@ export default function VoiceBar({ voice, lang, busy, speakLabel, compact = fals
       )}
       <div className="voice-small">
         {!compact && <button type="button" className="btn btn-quiet" onClick={voice.readAloud} disabled={voice.listening}>
-          <span aria-hidden="true">🔊&nbsp;</span>
+          <Icon name="sound" />&nbsp;
           {s.hearQuestion}
         </button>}
         {voice.on && (
@@ -55,7 +56,7 @@ export function YesNoStatus({ voice, lang }) {
     <p className={`voice-status yesno${voice.listening === "yesno" ? " is-listening" : ""}`} role="status">
       {voice.listening === "yesno" && (
         <>
-          <span aria-hidden="true">🎤&nbsp;</span>
+          <Icon name="mic" />&nbsp;
           {voice.soFar ? `“${voice.soFar}”` : s.sayYesNo}
         </>
       )}

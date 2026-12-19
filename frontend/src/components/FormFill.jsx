@@ -8,6 +8,7 @@ import FormPreview from "./FormPreview.jsx";
 import LoadError from "./LoadError.jsx";
 import QuestionStep from "./QuestionStep.jsx";
 import StatusBadge from "./StatusBadge.jsx";
+import Icon from "./Icon.jsx";
 
 // Profile details typed into a form but not added to the profile, by scheme. Kept only
 // while the page is open, so leaving a form for another page does not lose them.
@@ -166,6 +167,7 @@ export default function FormFill({ lang, who, schemeId, formId, profile, setProf
             savedValue={field?.value ?? (field?.needs_english ? profile.fields[currentId]?.value : undefined)}
             englishOnly
             note={field?.needs_english ? s.englishNote : null}
+            part={editing ? null : [Math.max(1, toAsk - pending.length + 1), Math.max(toAsk, pending.length)]}
             progress={editing ? null : s.questionOf(Math.max(1, toAsk - pending.length + 1), Math.max(toAsk, pending.length))}
             onSave={(value) => save(currentId, value)}
             onSkip={() => (editing ? setEditing(null) : setSkipped(new Set(skipped).add(currentId)))}
@@ -250,7 +252,7 @@ export default function FormFill({ lang, who, schemeId, formId, profile, setProf
             {s.downloadPdf}
           </a>
           <a className="btn btn-outline" href={`#/papers/${schemeId}`}>
-            <span aria-hidden="true">🔍&nbsp;</span>
+            <Icon name="search" />&nbsp;
             {s.papersTitle}
           </a>
           <a className="btn btn-outline" href={officialUrl} target="_blank" rel="noopener noreferrer">

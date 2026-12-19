@@ -4,6 +4,7 @@ import { pick, t } from "../i18n.js";
 import { displayValue, editableText, isHindi } from "../profile.js";
 import useVoice from "../voice.js";
 import VoiceBar, { YesNoStatus } from "./VoiceBar.jsx";
+import Icon from "./Icon.jsx";
 
 const INPUT_PROPS = {
   phone: { type: "tel", inputMode: "numeric", autoComplete: "off" },
@@ -29,6 +30,7 @@ export default function QuestionStep({
   lang,
   savedValue,
   progress,
+  part = null, // [this question, of how many], for the bar
   onSave,
   onSkip,
   onBack,
@@ -189,6 +191,7 @@ export default function QuestionStep({
   return (
     <section className="step">
       {progress && <p className="progress">{progress}</p>}
+      {part && <div className="progress-bar" aria-hidden="true"><span style={{ width: `${(100 * part[0]) / part[1]}%` }} /></div>}
       <h1 id={`q-${question.id}`}>{pick(question.label, lang)}</h1>
       {question.hint && <p className="hint">{pick(question.hint, lang)}</p>}
       {note && !pending && (
@@ -252,7 +255,7 @@ export default function QuestionStep({
                   voice.listen();
                 }}
               >
-                <span aria-hidden="true">🎤&nbsp;</span>
+                <Icon name="mic" />&nbsp;
                 {s.speakAgain}
               </button>
             )}

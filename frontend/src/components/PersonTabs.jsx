@@ -1,17 +1,18 @@
 import { t } from "../i18n.js";
 import { shownName } from "../profile.js";
+import Icon from "./Icon.jsx";
 
 /** Whose profile is open: the person's own, or their parent's. They are kept apart. */
 export default function PersonTabs({ lang, who, onSwitch }) {
   const s = t(lang);
   return (
-    <div className="tabs" role="group" aria-label={s.whoTitle}>
+    <div className="tabs tabs-who" role="group" aria-label={s.whoTitle}>
       {[
-        ["me", "🙋", s.whoMe],
-        ["parent", "🧓", s.whoParent],
+        ["me", "user", s.whoMe],
+        ["parent", "elder", s.whoParent],
       ].map(([id, icon, label]) => (
         <button key={id} type="button" className="tab" aria-pressed={who === id} onClick={() => onSwitch(id)}>
-          <span aria-hidden="true">{icon}&nbsp;</span>
+          <Icon name={icon} size={20} />&nbsp;
           {label}
         </button>
       ))}

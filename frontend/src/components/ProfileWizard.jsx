@@ -103,6 +103,7 @@ export default function ProfileWizard({ lang, who, profile, setProfile, editId, 
       lang={lang}
       savedValue={fields[current.id]?.value}
       progress={s.questionOf(index + 1, visible.length)}
+      part={[index + 1, visible.length]}
       onSave={save}
       onSkip={skip}
       onBack={back}

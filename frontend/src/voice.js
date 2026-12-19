@@ -70,6 +70,10 @@ async function speak(load, fallbackText, lang) {
   return mine === turn;
 }
 
+/** Reads out a help text. name is a sentence the server can say; without it the browser's voice is used. */
+export const readAloud = (name, text, lang) =>
+  speak(() => (name ? sayPhrase(name, lang) : Promise.resolve({ text, audio: null })), text, lang);
+
 // ---------------------------------------------------------------- listening
 
 // On phones a long session repeats words, so short ones are joined instead.

@@ -1,4 +1,5 @@
 import { t } from "../i18n.js";
+import Icon from "./Icon.jsx";
 
 /** Opens WhatsApp with a message ready. The person picks who gets it, and can change it first. */
 export default function ShareButton({ lang, lines, label }) {
@@ -10,7 +11,7 @@ export default function ShareButton({ lang, lines, label }) {
       target="_blank"
       rel="noopener noreferrer"
     >
-      <span aria-hidden="true">💬&nbsp;</span>
+      <Icon name="share" />&nbsp;
       {label || s.share} <span className="sr-only">{s.opensNewTab}</span>
     </a>
   );

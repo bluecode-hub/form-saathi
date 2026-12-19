@@ -1,4 +1,6 @@
 import { t } from "../i18n.js";
+import HelpButton from "./HelpButton.jsx";
+import Logo from "./Logo.jsx";
 import MainNav from "./MainNav.jsx";
 
 export default function Header({ lang, page, onSwitch }) {
@@ -7,10 +9,14 @@ export default function Header({ lang, page, onSwitch }) {
     <header className="header">
       <div className="container container-wide header-inner">
         <a href="#/" className="brand">
-          <span className="brand-name">{s.appName}</span>
-          <span className="brand-tagline">{s.tagline}</span>
+          <Logo />
+          <span>
+            <span className="brand-name">{s.appName}</span>
+            <span className="brand-tagline">{s.tagline}</span>
+          </span>
         </a>
         <MainNav lang={lang} page={page} />
+        <HelpButton lang={lang} page={page} />
         <button
           type="button"
           className="btn btn-outline lang-switch"
@@ -18,7 +24,6 @@ export default function Header({ lang, page, onSwitch }) {
           aria-label={s.switchToLabel}
           lang={lang === "hi" ? "en" : "hi"}
         >
-          <span aria-hidden="true">अ/A&nbsp;&nbsp;</span>
           {s.switchTo}
         </button>
       </div>

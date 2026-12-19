@@ -1,4 +1,5 @@
 import { t } from "../i18n.js";
+import Icon from "./Icon.jsx";
 
 const PART = {
   home: "home",
@@ -11,16 +12,16 @@ const PART = {
 export default function MainNav({ lang, page }) {
   const s = t(lang);
   const items = [
-    ["home", "#/", "🏠", s.home],
-    ["schemes", "#/schemes", "📋", s.navSchemes],
-    ["matches", "#/matches", "✅", s.navForMe],
-    ["profile", "#/profile/review", "👤", s.navProfile],
+    ["home", "#/", "home", s.home],
+    ["schemes", "#/schemes", "list", s.navSchemes],
+    ["matches", "#/matches", "star", s.navForMe],
+    ["profile", "#/profile/review", "user", s.navProfile],
   ];
   return (
     <nav className="main-nav" aria-label={s.navLabel}>
       {items.map(([id, href, icon, label]) => (
         <a key={id} href={href} className="nav-item" aria-current={PART[page] === id ? "page" : undefined}>
-          <span className="nav-icon" aria-hidden="true">{icon}</span>
+          <span className="nav-icon"><Icon name={icon} /></span>
           {label}
         </a>
       ))}

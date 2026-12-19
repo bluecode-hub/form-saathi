@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { t } from "./i18n.js";
 import { go, noteMove, scrollToPlace, startHistory } from "./nav.js";
-import { EMPTY_PROFILE, deleteSavedProfile, loadProfile, persistProfile } from "./profile.js";
+import { EMPTY_PROFILE, deleteSavedProfile, hasAnswers, loadProfile, persistProfile } from "./profile.js";
 import Header from "./components/Header.jsx";
 import LanguageChooser from "./components/LanguageChooser.jsx";
 import MoreDetail from "./components/MoreDetail.jsx";
@@ -14,8 +14,10 @@ import Matches from "./components/Matches.jsx";
 import DocumentCheck from "./components/DocumentCheck.jsx";
 import AboutMe from "./components/AboutMe.jsx";
 import FormFill, { forgetFormAnswers } from "./components/FormFill.jsx";
+import { exampleProfile } from "./example.js";
 import PersonTabs, { PersonNote } from "./components/PersonTabs.jsx";
 import Papers, { forgetPapers } from "./components/Papers.jsx";
+import Guide from "./components/Guide.jsx";
 import Plan from "./components/Plan.jsx";
 import Practice from "./components/Practice.jsx";
 
@@ -36,6 +38,7 @@ function readRoute() {
   if ((m = hash.match(/^#\/apply\/([a-z0-9-]+)(?:\/([a-f0-9]{32}))?$/))) return { page: "apply", id: m[1], formId: m[2] };
   if ((m = hash.match(/^#\/practice\/([a-f0-9]{32})$/))) return { page: "practice", formId: m[1] };
   if ((m = hash.match(/^#\/papers(?:\/([a-z0-9-]+))?$/))) return { page: "papers", id: m[1] };
+  if (hash === "#/guide") return { page: "guide" };
   if (hash === "#/plan") return { page: "plan" };
   if (hash === "#/matches") return { page: "matches" };
   return { page: "home" };
@@ -99,10 +102,22 @@ export default function App() {
   };
 
   if (!lang) {
-    return <LanguageChooser onChoose={setLang} />;
+    const choose = (id) => {
+      setLang(id);
+      // A new person sees the guide first. Someone who opened a shared link goes straight there.
+      if (!window.location.hash.slice(2)) go("#/guide");
+    };
+    return <LanguageChooser onChoose={choose} />;
   }
 
   const s = t(lang);
+  // Only someone with no answers yet can open the example, so it never replaces a real profile.
+  const showExample = () => {
+    setWho("me");
+    setProfiles((all) => ({ ...all, me: exampleProfile() }));
+    go("#/matches");
+  };
+  const onExample = hasAnswers(profiles.me) ? null : showExample;
   const shared = { lang, who, profile, setProfile };
   const switcher = <PersonTabs lang={lang} who={who} onSwitch={switchTo} />;
   let page;
@@ -136,6 +151,9 @@ export default function App() {
     case "plan":
       page = <Plan {...shared} switcher={switcher} />;
       break;
+    case "guide":
+      page = <Guide lang={lang} onExample={onExample} />;
+      break;
     case "papers":
       page = <Papers key={route.id || "all"} {...shared} schemeId={route.id} />;
       break;
@@ -152,20 +170,29 @@ export default function App() {
       page = <Practice lang={lang} formId={route.formId} />;
       break;
     default:
-      page = <Home lang={lang} who={who} profile={profile} switcher={switcher} />;
+      page = <Home lang={lang} who={who} profile={profile} switcher={switcher} onExample={onExample} />;
   }
 
   return (
     <>
       <Header lang={lang} page={route.page} onSwitch={() => setLang(lang === "hi" ? "en" : "hi")} />
-      <main className={route.page === "apply" ? "container container-wide" : "container"}>
+      <main className={route.page === "home" ? "" : ["apply", "matches", "list"].includes(route.page) ? "container container-wide" : "container"}>
+        {profile.example && route.page !== "guide" && (
+          <div className={route.page === "home" ? "container container-wide" : undefined}>
+            <p className="example-note">
+              <span>{s.exampleNote}</span>
+              <button type="button" className="btn btn-small" onClick={() => { deleteProfile(); go("#/"); }}>{s.exampleEnd}</button>
+            </p>
+          </div>
+        )}
         {who === "parent" && ["profile", "document", "apply", "papers", "practice"].includes(route.page) && (
           <PersonNote lang={lang} profile={profile} />
         )}
         <div key={who}>{page}</div>
       </main>
-      <footer className="footer container">
+      <footer className="footer container container-wide">
         <p>{s.notGovt}</p>
+        <p><a href="#/guide">{s.guideOpen}</a></p>
       </footer>
     </>
   );

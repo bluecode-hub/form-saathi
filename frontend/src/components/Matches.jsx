@@ -7,6 +7,7 @@ import ExtraCard from "./ExtraCard.jsx";
 import Fold from "./Fold.jsx";
 import StatusBadge from "./StatusBadge.jsx";
 import LoadError from "./LoadError.jsx";
+import Icon from "./Icon.jsx";
 
 const ORDER = { may_be_eligible: 0, may_match: 1, not_eligible: 2 };
 
@@ -95,7 +96,7 @@ export default function Matches({ lang, who, profile, switcher }) {
       <p className="headline">{(who === "parent" ? s.matchHeadlineParent : s.matchHeadline)(eligible, mayMatch, counts.total + (result.more?.checked ?? 0))}</p>
       {counts.may_be_eligible + counts.may_match > 0 && (
         <a className="btn btn-outline btn-wide" href="#/plan">
-          <span aria-hidden="true">☑&nbsp;</span>
+          <Icon name="checklist" />&nbsp;
           {s.planOpen}
         </a>
       )}

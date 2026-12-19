@@ -184,6 +184,7 @@ export function profileSourceText(field, lang) {
   const when = field.updated_at ? formatTimestamp(field.updated_at, lang) : "";
   if (src.startsWith("document:")) return documentText(src, field.updated_at, lang);
   if (src.startsWith("form:")) return s.fromForm(when);
+  if (src === "example") return s.fromExample;
   if (src === "about") return s.fromAbout(when);
   return s.typedOn(when);
 }

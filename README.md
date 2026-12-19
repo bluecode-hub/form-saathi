@@ -26,6 +26,8 @@ The CSSS and Pragati scholarships both close on **31 December 2026**. Form Saath
 8. **Help a parent.** Make a separate profile for them. Its answers never mix with yours.
 9. **Share on WhatsApp.** Send a scheme or the papers list to family. The message holds scheme details, not the person's answers.
 
+New here? A four-step guide opens after choosing a language, a **Help** button on every page says what to do there, and **See an example** shows the app filled in for a made-up student.
+
 People who find reading hard can listen to each question, answer by voice, and say "हाँ" or "नहीं" to save.
 
 The app checks and fills forms for **eight schemes**. The rules of three were checked on official pages in December 2026: the PM-USP Central Sector Scheme of Scholarship (CSSS), the AICTE Pragati Scholarship for Girls, and the national old age pension. The other five use rules mostly from the dataset below, and the app says their details may be old: the Post-Matric scholarships for SC, for ST, and for OBC, EBC and DNT students, and AICTE Saksham and Swanath.
@@ -151,3 +153,5 @@ The 151 extra schemes come from ["MyScheme India: 4670 Govt Welfare Schemes"](ht
 ## Made with
 
 Built by one person for Winter Hacks, December 2026 (WeMakeDevs and AWS Builder Center), with help from Claude Code.
+
+Fonts: [Baloo 2](https://fonts.google.com/specimen/Baloo+2) and [Mukta](https://fonts.google.com/specimen/Mukta), both under the Open Font License.

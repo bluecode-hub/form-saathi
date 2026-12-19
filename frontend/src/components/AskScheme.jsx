@@ -4,6 +4,7 @@ import { t } from "../i18n.js";
 import useQuestions from "../useQuestions.js";
 import useVoice from "../voice.js";
 import VoiceBar from "./VoiceBar.jsx";
+import Icon from "./Icon.jsx";
 
 /**
  * "Ask about this scheme". The answer comes only from the scheme's saved details,
@@ -17,7 +18,7 @@ export default function AskScheme({ lang, schemeId, example, children }) {
   if (!open) {
     return (
       <button type="button" className="btn btn-outline btn-wide ask-open" onClick={() => setOpen(true)}>
-        <span aria-hidden="true">💬&nbsp;</span>
+        <Icon name="help" />&nbsp;
         {s.askOpen}
       </button>
     );
