@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { fetchScheme } from "../api.js";
 import { formatDate, pick, t } from "../i18n.js";
+import AskScheme from "./AskScheme.jsx";
 import BackLink from "./BackLink.jsx";
 import Fold from "./Fold.jsx";
 import LastDate from "./LastDate.jsx";
@@ -51,6 +52,10 @@ export default function SchemeDetail({ id, lang }) {
         )}
       </section>
 
+      <AskScheme lang={lang} schemeId={scheme.id}>
+        <a className="btn btn-primary btn-wide" href="#/matches">{s.seeMatches}</a>
+      </AskScheme>
+
       <Fold title={s.whoCanApply}>
         <ul className="rule-list">
           {scheme.rules.map((rule, i) => (
@@ -58,6 +63,16 @@ export default function SchemeDetail({ id, lang }) {
           ))}
         </ul>
       </Fold>
+
+      {scheme.documents?.length > 0 && (
+        <Fold title={s.keepReady}>
+          <ul className="rule-list">
+            {scheme.documents.map((d, i) => (
+              <li key={i}>{pick(d, lang)}</li>
+            ))}
+          </ul>
+        </Fold>
+      )}
 
       {scheme.notes.length > 0 && (
         <Fold title={s.goodToKnow}>

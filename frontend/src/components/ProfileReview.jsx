@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { parseAnswer } from "../api.js";
 import { pick, t } from "../i18n.js";
-import { displayValue, hasAnswers, isHindi, isStale, profileSourceText, setEnglishSpelling, visibleQuestions } from "../profile.js";
+import { displayValue, hasAnswers, isHindi, isStale, profileSourceText, questionsFor, setEnglishSpelling, visibleQuestions } from "../profile.js";
 import useQuestions from "../useQuestions.js";
 import LoadError from "./LoadError.jsx";
 
 /** Every answer, where it came from, how it is stored, and a clear way to delete it. */
-export default function ProfileReview({ lang, profile, setProfile, onDelete }) {
+export default function ProfileReview({ lang, who, profile, setProfile, switcher, onDelete }) {
   const s = t(lang);
   const { questions, error, retry } = useQuestions();
   const [askDelete, setAskDelete] = useState(false);
@@ -34,10 +34,10 @@ export default function ProfileReview({ lang, profile, setProfile, onDelete }) {
       <section className="step">
         <p className="panel" role="status">
           <span aria-hidden="true">✓ </span>
-          {s.deleted}
+          {who === "parent" ? s.deletedParent : s.deleted}
         </p>
         <div className="button-stack">
-          <a className="btn btn-primary" href="#/profile">{s.makeProfileButton}</a>
+          <a className="btn btn-primary" href="#/profile">{who === "parent" ? s.startParent : s.makeProfileButton}</a>
           <a className="btn btn-outline" href="#/">{s.home}</a>
         </div>
       </section>
@@ -47,12 +47,13 @@ export default function ProfileReview({ lang, profile, setProfile, onDelete }) {
   if (!questions) return <p className="status">{s.loading}</p>;
 
   const fields = profile.fields;
-  const visible = visibleQuestions(questions.profile, fields);
+  const visible = visibleQuestions(questionsFor(who, questions.profile), fields);
   const stale = visible.filter((q) => fields[q.id] && isStale(q.id, fields[q.id]));
 
   return (
     <section>
-      <h1>{s.profileTitle}</h1>
+      {switcher}
+      <h1>{who === "parent" ? s.profileTitleParent : s.profileTitle}</h1>
 
       <div className="panel panel-help">
         <p className="storage-status">
@@ -126,7 +127,7 @@ export default function ProfileReview({ lang, profile, setProfile, onDelete }) {
       <div className="button-stack">
         {hasAnswers(profile) && <a className="btn btn-primary" href="#/matches">{s.seeMatches}</a>}
         {visible.some((q) => !fields[q.id]) && (
-          <a className={`btn ${hasAnswers(profile) ? "btn-outline" : "btn-primary"}`} href="#/profile">{hasAnswers(profile) ? s.continueProfile : s.makeProfileButton}</a>
+          <a className={`btn ${hasAnswers(profile) ? "btn-outline" : "btn-primary"}`} href="#/profile">{hasAnswers(profile) ? s.continueProfile : who === "parent" ? s.startParent : s.makeProfileButton}</a>
         )}
         <a className="btn btn-outline" href="#/profile/document">{s.checkWithDocument}</a>
       </div>
@@ -134,7 +135,7 @@ export default function ProfileReview({ lang, profile, setProfile, onDelete }) {
       <div className="danger-zone">
         {askDelete ? (
           <div className="panel" role="alertdialog" aria-labelledby="delete-q">
-            <p id="delete-q" className="big-text-plain">{s.deleteConfirm}</p>
+            <p id="delete-q" className="big-text-plain">{who === "parent" ? s.deleteConfirmParent : s.deleteConfirm}</p>
             <div className="button-stack">
               <button
                 type="button"
@@ -154,7 +155,7 @@ export default function ProfileReview({ lang, profile, setProfile, onDelete }) {
         ) : (
           <button type="button" className="btn btn-danger-outline" onClick={() => setAskDelete(true)}>
             <span aria-hidden="true">🗑 </span>
-            {s.deleteProfile}
+            {who === "parent" ? s.deleteProfileParent : s.deleteProfile}
           </button>
         )}
       </div>

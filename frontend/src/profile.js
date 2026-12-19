@@ -6,25 +6,27 @@
 //   fields: { [id]: { value, hi, source, updated_at } },          source: "typed" | "about" | "document:<kind>" | "form:<scheme>"
 //     hi: how they gave it in Hindi. "value" is then the English spelling, for the forms.
 //   schemeAnswers: { [scheme]: { [question]: { value, updated_at } } }
+//   plan: { chosen: [scheme] | null, done: { [item]: true } }    the checklist
 // }
 //   consent null  = not asked yet
 //   consent false = use it now, but do not save it on this device
 
 import { formatAmount, formatDate, formatTimestamp, pick, t } from "./i18n.js";
 
-const KEY = "formSaathi.profile.v1";
+// Two separate profiles: the person's own, and one they make for a parent.
+const KEYS = { me: "formSaathi.profile.v1", parent: "formSaathi.profile.parent.v1" };
 
 // Rule 10: ask again about income and course if they are more than 6 months old.
 export const STALE_FIELDS = ["income", "course"];
 const STALE_MS = 182 * 24 * 60 * 60 * 1000;
 
-export const EMPTY_PROFILE = { consent: null, fields: {}, schemeAnswers: {} };
+export const EMPTY_PROFILE = { consent: null, fields: {}, schemeAnswers: {}, plan: { chosen: null, done: {} } };
 
-export function loadProfile() {
+export function loadProfile(who) {
   try {
-    const data = JSON.parse(localStorage.getItem(KEY));
+    const data = JSON.parse(localStorage.getItem(KEYS[who]));
     if (data && data.version === 1 && data.fields && typeof data.fields === "object") {
-      return { consent: true, fields: data.fields, schemeAnswers: data.schemeAnswers || {} };
+      return { consent: true, fields: data.fields, schemeAnswers: data.schemeAnswers || {}, plan: data.plan || EMPTY_PROFILE.plan };
     }
   } catch {
     // A broken saved profile is treated as no profile.
@@ -33,16 +35,17 @@ export function loadProfile() {
 }
 
 /** Save only with consent. Without it, make sure nothing is left behind. */
-export function persistProfile(profile) {
+export function persistProfile(who, profile) {
   if (profile.consent === true) {
-    localStorage.setItem(KEY, JSON.stringify({ version: 1, fields: profile.fields, schemeAnswers: profile.schemeAnswers || {} }));
+    const { fields, schemeAnswers, plan } = profile;
+    localStorage.setItem(KEYS[who], JSON.stringify({ version: 1, fields, schemeAnswers, plan }));
   } else {
-    localStorage.removeItem(KEY);
+    localStorage.removeItem(KEYS[who]);
   }
 }
 
-export function deleteSavedProfile() {
-  localStorage.removeItem(KEY);
+export function deleteSavedProfile(who) {
+  localStorage.removeItem(KEYS[who]);
 }
 
 export function setField(profile, id, value, source = "typed", hindi) {
@@ -72,6 +75,18 @@ export function isVisible(question, fields) {
 
 export function visibleQuestions(questions, fields) {
   return questions.filter((q) => isVisible(q, fields));
+}
+
+/** The profile questions for this person. For a parent they say "their", and leave out college. */
+export function questionsFor(who, questions) {
+  if (who !== "parent") return questions;
+  return questions.filter((q) => q.label_parent).map((q) => ({ ...q, label: q.label_parent, who }));
+}
+
+/** What the eligibility rules see. A parent's profile is never a student's. */
+export function matchValues(who, questions, fields) {
+  const values = profileValues(questionsFor(who, questions), fields);
+  return who === "parent" ? { ...values, is_student: "no" } : values;
 }
 
 /** Only the answers to questions that apply to this person, e.g. no college for non-students. */

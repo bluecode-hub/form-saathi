@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { fetchBrowseScheme } from "../api.js";
 import { pick, t } from "../i18n.js";
+import AskScheme from "./AskScheme.jsx";
 import BackLink from "./BackLink.jsx";
 import Fold from "./Fold.jsx";
 import LoadError from "./LoadError.jsx";
 
-/** One scheme that is only for reading: no eligibility check and no form. */
+/** One of the extra schemes, only for reading: it has no form here. */
 export default function MoreDetail({ id, lang }) {
   const s = t(lang);
   const [scheme, setScheme] = useState(null);
@@ -54,6 +55,11 @@ export default function MoreDetail({ id, lang }) {
         <h2 lang={lang}>{s.benefit}</h2>
         {list(text.benefit)}
       </section>
+      <div lang={lang}>
+        <AskScheme lang={lang} schemeId={scheme.id} example={s.askExampleMoney}>
+          <p>{s.askSeeRules}</p>
+        </AskScheme>
+      </div>
       <Fold title={s.whoCanApply}>{list(text.rules)}</Fold>
       {scheme.more && <p className="hint" lang={lang}>{s.moreOnOfficial}</p>}
     </article>

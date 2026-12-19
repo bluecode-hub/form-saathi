@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { createForm, fetchForm, fetchScheme, pdfUrl, saveFormAnswer } from "../api.js";
 import { pick, t } from "../i18n.js";
 import { go } from "../nav.js";
-import { profileForForm, setField, setSchemeAnswer, sharedAnswers } from "../profile.js";
+import { profileForForm, questionsFor, setField, setSchemeAnswer, sharedAnswers } from "../profile.js";
 import useQuestions from "../useQuestions.js";
 import FormPreview from "./FormPreview.jsx";
 import LoadError from "./LoadError.jsx";
@@ -11,16 +11,18 @@ import StatusBadge from "./StatusBadge.jsx";
 
 // Profile details typed into a form but not added to the profile, by scheme. Kept only
 // while the page is open, so leaving a form for another page does not lose them.
-const typedHere = {};
-export function forgetFormAnswers() {
-  Object.keys(typedHere).forEach((k) => delete typedHere[k]);
+const typedHere = {}; // by person and scheme
+export function forgetFormAnswers(who) {
+  Object.keys(typedHere)
+    .filter((k) => k.startsWith(`${who}/`))
+    .forEach((k) => delete typedHere[k]);
 }
 
 /**
  * Fills one scheme's form from the profile, then asks only for what is missing.
  * Questions on one side, the form filling in on the other (below on a phone).
  */
-export default function FormFill({ lang, schemeId, formId, profile, setProfile }) {
+export default function FormFill({ lang, who, schemeId, formId, profile, setProfile, onSwitch }) {
   const s = t(lang);
   const { questions, error: qError, retry } = useQuestions();
   const [scheme, setScheme] = useState(null);
@@ -32,13 +34,15 @@ export default function FormFill({ lang, schemeId, formId, profile, setProfile }
   const [profileChoice, setProfileChoice] = useState(null); // "added" | "declined"
   const [toAsk, setToAsk] = useState(0); // how many details were missing when the form opened
 
+  const mine = `${who}/${schemeId}`;
+
   // A form starts from the profile as it is when the form opens.
   const start = useCallback(() => {
     setError(false);
     return createForm(schemeId, profileForForm(profile), sharedAnswers(profile))
       .then(async (f) => {
-        for (const id of f.missing.filter((x) => x in (typedHere[schemeId] || {}))) {
-          const r = await saveFormAnswer(f.id, id, typedHere[schemeId][id]);
+        for (const id of f.missing.filter((x) => x in (typedHere[mine] || {}))) {
+          const r = await saveFormAnswer(f.id, id, typedHere[mine][id]);
           if (r.ok) f = r.form;
         }
         setForm(f);
@@ -64,17 +68,28 @@ export default function FormFill({ lang, schemeId, formId, profile, setProfile }
   // Every question this form can ask, with ids like "income" or "csss.regular_degree".
   const byId = useMemo(() => {
     if (!questions) return {};
-    const out = Object.fromEntries(questions.profile.map((q) => [q.id, q]));
+    const out = Object.fromEntries([...questions.profile, ...questionsFor(who, questions.profile)].map((q) => [q.id, q]));
     for (const [sid, list] of Object.entries(questions.schemes)) {
       for (const q of list) out[`${sid}.${q.id}`] = { ...q, id: `${sid}.${q.id}` };
     }
     return out;
-  }, [questions]);
+  }, [questions, who]);
 
   if (qError || error) {
     return <LoadError lang={lang} message={s.networkError} onRetry={qError ? retry : () => window.location.reload()} />;
   }
   if (!questions || !scheme || !form) return <p className="status">{s.loading}</p>;
+
+  // A scholarship is the student's own: do not fill it with a parent's details.
+  if (who === "parent" && scheme.category === "student") {
+    return (
+      <section className="step">
+        <h1>{pick(scheme.short_name, lang)}</h1>
+        <p className="big-text-plain">{s.studentOnlyForm}</p>
+        <button type="button" className="btn btn-primary" onClick={() => onSwitch("me")}>{s.whoSwitchMe}</button>
+      </section>
+    );
+  }
 
   const fieldById = Object.fromEntries(form.fields.map((f) => [f.id, f]));
   const pending = form.missing.filter((id) => !skipped.has(id));
@@ -101,7 +116,7 @@ export default function FormFill({ lang, schemeId, formId, profile, setProfile }
       // Scheme answers are kept with the profile, so this scheme's questions are not asked again.
       setProfile((p) => setSchemeAnswer(p, schemeId, fieldId.split(".")[1], value));
     } else {
-      typedHere[schemeId] = { ...typedHere[schemeId], [fieldId]: value };
+      typedHere[mine] = { ...typedHere[mine], [fieldId]: value };
       setProfileChoice(null); // a new profile answer: ask again whether to add it
     }
     if (editing) setEditing(null);
@@ -174,7 +189,7 @@ export default function FormFill({ lang, schemeId, formId, profile, setProfile }
 
       <section className="panel">
         <h2>{s.ruleCheck}</h2>
-        <StatusBadge status={result.status} lang={lang} left={result.questions_left} />
+        <StatusBadge who={who} status={result.status} lang={lang} left={result.questions_left} />
         <ul className="check-list">
           {result.checks
             .filter((c) => c.status !== "pass")
@@ -239,6 +254,9 @@ export default function FormFill({ lang, schemeId, formId, profile, setProfile }
           </a>
           <a className="btn btn-quiet" href={`#/practice/${form.id}`}>
             {s.tryPractice}
+          </a>
+          <a className="btn btn-quiet" href="#/plan">
+            {s.planOpen}
           </a>
           <a className="btn btn-quiet" href="#/matches">
             {s.anotherScheme}

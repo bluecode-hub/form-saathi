@@ -159,3 +159,21 @@ def test_one_date_said_many_ways(said):
 ])
 def test_unclear_dates_are_asked_again(said, value):
     assert parse_answer("date", said, TODAY).value == value
+
+
+def test_questions_for_a_parent_say_their_and_leave_out_college():
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+    from app.questions import PROFILE_QUESTIONS
+
+    client = TestClient(app)
+
+    def say(**q):
+        return client.get("/api/speech/questions/name", params={"lang": "hi", **q}).json()["text"]
+    assert say(who="parent") == "उनका पूरा नाम क्या है?" and say() == "आपका पूरा नाम क्या है?"
+    assert client.get("/api/speech/questions/name?lang=hi&who=other").status_code == 422
+    for q in PROFILE_QUESTIONS:
+        student = q["id"] == "is_student" or "show_if" in q
+        assert ("label_parent" in q) == (not student)
+        assert student or ("your" not in q["label_parent"]["en"].lower() and "आप" not in q["label_parent"]["hi"])

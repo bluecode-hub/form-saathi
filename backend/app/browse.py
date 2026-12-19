@@ -1,7 +1,7 @@
 """Extra schemes people can read about, from the Kaggle dataset (scripts/pick_browse_schemes.py).
 
-They are only for reading. The data is some months old, so the app always says
-to check the official page, and offers no eligibility check and no form.
+They have no form. The data is some months old, so the app always says to check
+the official page. more_rules.py compares them with the profile.
 """
 
 import json

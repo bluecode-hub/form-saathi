@@ -21,8 +21,8 @@ PROFILE_QUESTIONS = [
         "id": "name", "type": "name",
         "short": {"en": "Name", "hi": "नाम"},
         "label": {"en": "What is your full name?", "hi": "आपका पूरा नाम क्या है?"},
-        "hint": {"en": "As it is written on your documents. Example: Sunita Kumari",
-                 "hi": "जैसा आपके दस्तावेज़ों पर लिखा है। जैसे: सुनीता कुमारी"},
+        "hint": {"en": "As it is written on the documents. Example: Sunita Kumari",
+                 "hi": "जैसा दस्तावेज़ों पर लिखा है। जैसे: सुनीता कुमारी"},
     },
     {
         "id": "guardian_name", "type": "name",
@@ -52,8 +52,8 @@ PROFILE_QUESTIONS = [
         "id": "mobile", "type": "phone",
         "short": {"en": "Mobile number", "hi": "मोबाइल नंबर"},
         "label": {"en": "What is your mobile number?", "hi": "आपका मोबाइल नंबर क्या है?"},
-        "hint": {"en": "10 digits. It is used only to fill your forms.",
-                 "hi": "10 अंक। यह सिर्फ़ आपके फ़ॉर्म भरने के काम आएगा।"},
+        "hint": {"en": "10 digits. It is used only to fill the forms.",
+                 "hi": "10 अंक। यह सिर्फ़ फ़ॉर्म भरने के काम आएगा।"},
     },
     {
         "id": "address", "type": "text",
@@ -81,8 +81,8 @@ PROFILE_QUESTIONS = [
         "short": {"en": "Below poverty line (BPL)", "hi": "गरीबी रेखा से नीचे (BPL)"},
         "label": {"en": "Is your family below the poverty line (BPL)?",
                   "hi": "क्या आपका परिवार गरीबी रेखा से नीचे (BPL) है?"},
-        "hint": {"en": "For example, if your family has a BPL ration card.",
-                 "hi": "जैसे, अगर आपके परिवार के पास BPL राशन कार्ड है।"},
+        "hint": {"en": "For example, if the family has a BPL ration card.",
+                 "hi": "जैसे, अगर परिवार के पास BPL राशन कार्ड है।"},
         "options": YES_NO_NOT_SURE,
     },
     {
@@ -216,6 +216,23 @@ SCHEME_QUESTIONS = {
         AICTE_APPROVED, OTHER_SCHOLARSHIP,
     ],
 }
+
+# The same questions when someone answers for their parent. A parent is not asked
+# the student questions.
+PARENT_LABELS = {
+    "name": ("What is their full name?", "उनका पूरा नाम क्या है?"),
+    "guardian_name": ("What is their father's, husband's or guardian's name?", "उनके पिता, पति या अभिभावक का नाम क्या है?"),
+    "dob": ("What is their date of birth?", "उनकी जन्म तिथि क्या है?"),
+    "gender": ("What is their gender?", "उनका लिंग क्या है?"),
+    "mobile": ("What is their mobile number?", "उनका मोबाइल नंबर क्या है?"),
+    "address": ("What is their address?", "उनका पता क्या है?"),
+    "pin": ("What is their PIN code?", "उनका पिन कोड क्या है?"),
+    "income": ("What is their family's total income in a year?", "उनके परिवार की कुल सालाना आय कितनी है?"),
+    "bpl": ("Is their family below the poverty line (BPL)?", "क्या उनका परिवार गरीबी रेखा से नीचे (BPL) है?"),
+}
+for _q in PROFILE_QUESTIONS:
+    if _q["id"] in PARENT_LABELS:
+        _q["label_parent"] = dict(zip(("en", "hi"), PARENT_LABELS[_q["id"]]))
 
 PROFILE_BY_ID = {q["id"]: q for q in PROFILE_QUESTIONS}
 

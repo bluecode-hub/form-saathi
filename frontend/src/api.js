@@ -58,8 +58,8 @@ export const parseAnswer = (questionId, text, englishOnly = false) =>
   post("/api/parse", { question_id: questionId, text, english_only: englishOnly });
 
 // Each returns { text, audio }. audio is null when the browser should read the text.
-export const sayQuestion = (questionId, lang) =>
-  request(`/api/speech/questions/${encodeURIComponent(questionId)}?lang=${lang}`);
+export const sayQuestion = (questionId, lang, who = "me") =>
+  request(`/api/speech/questions/${encodeURIComponent(questionId)}?lang=${lang}&who=${who}`);
 export const sayPhrase = (name, lang) => request(`/api/speech/${name}?lang=${lang}`);
 export const sayAnswers = (answers, lang) => post("/api/speech/answers", { answers, lang });
 export const sayAnswer = (questionId, value, lang) =>
@@ -94,6 +94,10 @@ export const checkDocument = (documentId, profile) =>
 
 /** Finds details in someone's own words. Nothing is saved by the server. */
 export const tellAbout = (text, profile) => post("/api/about", { text, profile });
+
+/** Answered only from this scheme's saved details. The question is not saved. */
+export const askScheme = (schemeId, question, lang, aloud) =>
+  post("/api/ask", { scheme_id: schemeId, question, lang, aloud });
 
 export const createForm = (schemeId, profile, schemeAnswers) =>
   post("/api/forms", { scheme_id: schemeId, profile, scheme_answers: schemeAnswers });

@@ -24,6 +24,11 @@ PHRASES = {
     "retry": {"en": "All right. Please say it again.", "hi": "ठीक है। कृपया फिर से बोलें।"},
     "search": {"en": "Which scheme are you looking for? You can say the name of your state too.",
                "hi": "आप कौन-सी योजना खोज रहे हैं? आप अपने राज्य का नाम भी बोल सकते हैं।"},
+    "ask": {"en": "What do you want to know about this scheme?", "hi": "आप इस योजना के बारे में क्या जानना चाहते हैं?"},
+    "ask_not_here": {"en": "I do not have this. Please check the official page.",
+                     "hi": "यह जानकारी मेरे पास नहीं है। कृपया आधिकारिक पेज देखें।"},
+    "ask_about_me": {"en": "I cannot decide this. Please check the rules of this scheme.",
+                     "hi": "यह मैं तय नहीं कर सकता। कृपया इस योजना के नियम देखें।"},
     "about": {"en": "Tell me about yourself. For example: your name, your date of birth, "
                     "what you study, and your family's income in a year.",
               "hi": "अपने बारे में बताइए। जैसे: आपका नाम, जन्म तिथि, आप क्या पढ़ते हैं, "
@@ -34,8 +39,9 @@ _CHECK = {"en": "Is this right?", "hi": "क्या यह सही है?"}
 _OR = {"en": "or", "hi": "या"}
 
 
-def question_text(question: dict, lang: str) -> str:
-    text = question["label"][lang]
+def question_text(question: dict, lang: str, who: str = "me") -> str:
+    label = question.get("label_parent") if who == "parent" else None
+    text = (label or question["label"])[lang]
     options = [o["label"][lang] for o in question.get("options", [])]
     if question["type"] == "year":
         return text

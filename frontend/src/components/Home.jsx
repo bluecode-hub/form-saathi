@@ -3,25 +3,30 @@ import { hasAnswers, shownName } from "../profile.js";
 import useQuestions from "../useQuestions.js";
 
 /** One main action: start, or see the schemes. Everything else is small. */
-export default function Home({ lang, profile }) {
+export default function Home({ lang, who, profile, switcher }) {
   const s = t(lang);
   const { questions } = useQuestions();
   const started = hasAnswers(profile);
   // Speaking freely needs an AI model. Without one, start with the first question.
-  const start = questions?.about?.available ? "#/about" : "#/profile";
+  const parent = who === "parent";
+  const speak = !parent && questions?.about?.available;
 
   return (
     <section className="home">
-      <h1>{started ? s.hello(shownName(profile, lang)) : s.homeTitle}</h1>
-      {!started && <p className="intro">{s.homeText}</p>}
-      <a className="btn btn-primary btn-huge" href={started ? "#/matches" : start}>
-        {!started && <span aria-hidden="true">🎤&nbsp;</span>}
-        {started ? s.seeMatches : s.startSpeaking}
+      {switcher}
+      <h1>
+        {started ? (parent ? s.schemesFor : s.hello)(shownName(profile, lang)) : parent ? s.homeTitleParent : s.homeTitle}
+      </h1>
+      {!started && <p className="intro">{parent ? s.homeTextParent : s.homeText}</p>}
+      <a className="btn btn-primary btn-huge" href={started ? "#/matches" : speak ? "#/about" : "#/profile"}>
+        {!started && !parent && <span aria-hidden="true">🎤&nbsp;</span>}
+        {started ? s.seeMatches : parent ? s.startParent : s.startSpeaking}
       </a>
       <div className="quiet-links">
+        {started && <a className="btn btn-quiet" href="#/plan">{s.planOpen}</a>}
         {!started && (
           <>
-            <a className="btn btn-quiet" href="#/profile">{s.startTyping}</a>
+            {!parent && <a className="btn btn-quiet" href="#/profile">{s.startTyping}</a>}
             <a className="btn btn-quiet" href="#/profile/document">{s.startPhoto}</a>
           </>
         )}

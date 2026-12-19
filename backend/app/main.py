@@ -18,8 +18,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from pydantic import BaseModel, Field, ValidationError
 
-from . import about, browse, eligibility
+from . import about, ask, browse, eligibility
 from . import forms
+from . import more_rules
 from . import speech
 from .config import get_settings
 from .documents import (
@@ -43,6 +44,7 @@ upload_store = make_upload_store(settings)
 photo_reader = make_photo_reader(settings)
 speaker = speech.make_speaker(settings)
 about_agent = about.make_about_agent(settings)
+ask_agent = ask.make_ask_agent(settings)
 
 app = FastAPI(title="Form Saathi API")
 app.add_middleware(
@@ -77,7 +79,7 @@ def get_scheme(scheme_id: str) -> dict:
 
 @app.get("/api/browse")
 def list_browse() -> dict:
-    """More schemes, only for reading."""
+    """More schemes. They have no form."""
     return {"schemes": [s.short_view() for s in browse_store.list()]}
 
 
@@ -97,6 +99,7 @@ def get_questions() -> dict:
         "about": {"available": about_agent is not None,
                   "samples_only": about_agent is not None and about_agent.samples_only,
                   "max_chars": about.MAX_CHARS},
+        "ask": {"available": ask_agent is not None, "max_chars": ask.MAX_CHARS},
     }
 
 
@@ -119,6 +122,34 @@ def about_me(req: AboutRequest) -> dict:
     for f in fields:
         f["words"], f["original"] = found[f["field"]]["words"], found[f["field"]]["original"]
     return {"fields": fields}
+
+
+class AskRequest(BaseModel):
+    scheme_id: str = Field(max_length=100)
+    question: str = Field(min_length=1, max_length=ask.MAX_CHARS)
+    lang: Literal["en", "hi"]
+    aloud: bool = False
+
+
+@app.post("/api/ask")
+def ask_about_scheme(req: AskRequest) -> dict:
+    """Answers from one scheme's saved details only. Nothing is saved."""
+    if scheme := store.get(req.scheme_id):
+        lines = ask.main_lines(scheme, req.lang)
+    elif scheme := browse_store.get(req.scheme_id):
+        lines = ask.browse_lines(scheme, req.lang)
+    else:
+        raise HTTPException(status_code=404, detail="scheme_not_found")
+    if ask_agent is None:
+        raise HTTPException(status_code=503, detail="reader_unavailable")
+    try:
+        reply = ask_agent.answer(req.question, lines, req.lang)
+    except ask.AskUnavailable:
+        raise HTTPException(status_code=503, detail="reader_unavailable") from None
+    if req.aloud:
+        text = reply.get("answer") or speech.PHRASES[f"ask_{reply['kind']}"][req.lang]
+        reply["speech"] = _speech(text, req.lang, keep=False)
+    return reply
 
 
 class ParseRequest(BaseModel):
@@ -147,11 +178,11 @@ def _speech(text: str, lang: str, keep: bool) -> dict:
 
 
 @app.get("/api/speech/questions/{question_id}")
-def say_question(question_id: str, lang: Literal["en", "hi"]) -> dict:
+def say_question(question_id: str, lang: Literal["en", "hi"], who: Literal["me", "parent"] = "me") -> dict:
     question = find_question(question_id)
     if question is None:
         raise HTTPException(status_code=404, detail="question_not_found")
-    return _speech(speech.question_text(question, lang), lang, keep=True)
+    return _speech(speech.question_text(question, lang, who), lang, keep=True)
 
 
 class SayAnswerItem(BaseModel):
@@ -204,7 +235,9 @@ class MatchRequest(BaseModel):
 def match(req: MatchRequest) -> dict:
     ids = [s.id for s in store.list()]
     try:
-        return eligibility.match_all(ids, req.profile, req.scheme_answers, today_in_india())
+        today = today_in_india()
+        return {**eligibility.match_all(ids, req.profile, req.scheme_answers, today),
+                "more": more_rules.match_more(browse_store.list(), req.profile, today)}
     except ValidationError as e:
         fields = [".".join(str(x) for x in err["loc"]) for err in e.errors()]
         raise HTTPException(status_code=422, detail={"invalid_fields": fields}) from None

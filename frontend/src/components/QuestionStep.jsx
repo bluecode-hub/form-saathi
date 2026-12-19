@@ -47,7 +47,7 @@ export default function QuestionStep({
 
   const voice = useVoice({
     id: question.id,
-    load: () => sayQuestion(question.id, lang),
+    load: () => sayQuestion(question.id, lang, question.who),
     text: pick(question.label, lang),
     type: question.type,
     lang,

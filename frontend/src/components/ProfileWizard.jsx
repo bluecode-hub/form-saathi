@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { t } from "../i18n.js";
 import { go } from "../nav.js";
-import { setField, shownName, visibleQuestions } from "../profile.js";
+import { questionsFor, setField, shownName, visibleQuestions } from "../profile.js";
 import useQuestions from "../useQuestions.js";
 import ConsentStep from "./ConsentStep.jsx";
 import LoadError from "./LoadError.jsx";
@@ -11,7 +11,7 @@ import QuestionStep from "./QuestionStep.jsx";
  * Builds the profile one question at a time.
  * With editId it asks just that one question, then returns to the profile page.
  */
-export default function ProfileWizard({ lang, profile, setProfile, editId, skipped, setSkipped }) {
+export default function ProfileWizard({ lang, who, profile, setProfile, editId, skipped, setSkipped }) {
   const s = t(lang);
   const { questions, error, retry } = useQuestions();
   const [currentId, setCurrentId] = useState(null);
@@ -20,10 +20,10 @@ export default function ProfileWizard({ lang, profile, setProfile, editId, skipp
   if (!questions) return <p className="status">{s.loading}</p>;
 
   if (profile.consent === null && !editId) {
-    return <ConsentStep lang={lang} onChoose={(consent) => setProfile((p) => ({ ...p, consent }))} />;
+    return <ConsentStep lang={lang} who={who} onChoose={(consent) => setProfile((p) => ({ ...p, consent }))} />;
   }
 
-  const all = questions.profile;
+  const all = questionsFor(who, questions.profile);
   const fields = profile.fields;
 
   // ---- one question only
@@ -57,7 +57,7 @@ export default function ProfileWizard({ lang, profile, setProfile, editId, skipp
   if (!current) {
     return (
       <section className="step">
-        <h1>{s.hello(shownName(profile, lang))}</h1>
+        <h1>{(who === "parent" ? s.schemesFor : s.hello)(shownName(profile, lang))}</h1>
         <div className="button-stack">
           <a className="btn btn-primary" href="#/matches">{s.seeMatches}</a>
           <a className="btn btn-quiet" href="#/profile/document">{s.checkWithDocument}</a>

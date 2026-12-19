@@ -35,6 +35,7 @@ class Scheme(BaseModel):
     benefit: Text
     rules: list[Text] = Field(min_length=1)
     notes: list[Text] = []
+    documents: list[Text] = []     # what to keep ready
     how_to_apply: Text
     last_date: date | None
     last_date_note: Text | None = None
@@ -58,6 +59,7 @@ class Scheme(BaseModel):
             include={
                 "id", "category", "short_name", "name", "summary", "benefit",
                 "last_date", "last_date_note", "checked_on", "form_filling",
+                "documents", "apply_url", "details_url",       # for the checklist
             },
         )
 

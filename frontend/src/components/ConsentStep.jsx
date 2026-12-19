@@ -1,12 +1,12 @@
 import { t } from "../i18n.js";
 
 /** Asked before anything is saved. Saying no still lets the person continue. */
-export default function ConsentStep({ lang, onChoose }) {
+export default function ConsentStep({ lang, who, onChoose }) {
   const s = t(lang);
   return (
     <section className="step">
-      <h1>{s.consentTitle}</h1>
-      <p className="big-text-plain">{s.consentText}</p>
+      <h1>{who === "parent" ? s.consentTitleParent : s.consentTitle}</h1>
+      <p className="big-text-plain">{who === "parent" ? s.consentTextParent : s.consentText}</p>
       <p className="panel panel-note">
         <span aria-hidden="true">ⓘ </span>
         {s.consentShared}

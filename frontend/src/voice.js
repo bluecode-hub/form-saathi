@@ -288,6 +288,8 @@ export default function useVoice({ id, load, text, type, lang, listenLang = lang
       turnOn();
       ask();
     },
+    /** Reads out a sentence the server has already sent. */
+    play: (clip) => speak(async () => clip, clip.text, lang),
     /** Says "I did not understand" (or name), then listens again, a few times at most. */
     askAgain: async (name = "again", shown = "") => {
       tries.current += 1;

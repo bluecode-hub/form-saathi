@@ -17,12 +17,14 @@ A student applying for a scholarship, or an older person applying for a pension,
 3. **See matching schemes,** with the reason for each one.
 4. **Fill each form from the profile.** The app asks only for what is missing.
 5. **Download a PDF answer sheet** to copy from, or try a practice application that sends nothing.
+6. **Follow "My checklist".** It lists what to find out, which papers to collect and what to apply for, each paper only once, with a calendar reminder for last dates. It comes from fixed rules, not AI.
+7. **Help a parent.** Make a separate profile for them. Its answers never mix with yours.
 
 People who find reading hard can listen to each question, answer by voice, and say "हाँ" or "नहीं" to save.
 
 The app checks and fills forms for **eight schemes**. The rules of three were checked on official pages in December 2026: the PM-USP Central Sector Scheme of Scholarship (CSSS), the AICTE Pragati Scholarship for Girls, and the national old age pension. The other five use rules mostly from the dataset below, and the app says their details may be old: the Post-Matric scholarships for SC, for ST, and for OBC, EBC and DNT students, and AICTE Saksham and Swanath.
 
-People can also search **151 more** student and old-age schemes by voice, by typing or by state. These are only for reading: there is no eligibility check or form, and each one links to its official page.
+People can also search **151 more** student and old-age schemes by voice, by typing or by state. The app compares 150 of them with the profile, using fixed rules written from each scheme's "Who can apply" text: age, income, BPL, gender, category, disability, studies, and the state, which comes from the PIN code. Points the profile cannot answer are listed for the person to check. These schemes have no form here, and each one links to its official page.
 
 ## How it works
 
@@ -57,7 +59,7 @@ flowchart TB
 
 | Part | Job |
 |---|---|
-| **Strands Agents** | Runs the two agents: one reads document photos, the other finds details in a spoken or typed description |
+| **Strands Agents** | Runs the three agents: one reads document photos, one finds details in a spoken or typed description, and one answers questions about a scheme |
 | **Lambda** | Runs the Python backend only when someone uses it |
 | **API Gateway** | Gives the backend a public address and limits requests |
 | **DynamoDB** | Stores the schemes, and each form for 24 hours |
@@ -75,17 +77,18 @@ The app was designed for Amazon Nova 2 Lite on Bedrock, and that code is in the 
 
 - **Fixed rules decide eligibility, never AI.** See [eligibility.py](backend/app/eligibility.py). The app says "You may be eligible", never "You are approved".
 - **The agents only copy words.** Fixed code turns those words into amounts and dates. In a description, a detail is refused if the person did not really say it.
+- **Answers about a scheme come only from its saved details.** The agent names the lines it used, and the person sees them. Fixed code refuses an answer with a number that is not in those lines, or one that says who is eligible. See [ask.py](backend/app/ask.py).
 - **Nothing doubtful is saved silently.** The person sees each value and chooses.
 - **Similar names are never swapped.** Ramesh and Rakesh are different people.
 - **Text in a photo or description is data, not instructions.**
 
 ## Privacy
 
-- The profile is saved only on the person's own device, only if they agree, with a "Delete my profile" button.
+- The profile is saved only on the person's own device, only if they agree, with a "Delete my profile" button. A parent's profile is saved and deleted separately.
 - Photos are deleted as they are read. Forms expire after 24 hours.
 - Answers and document contents are not written to our logs.
 - The app never asks for Aadhaar, bank or card numbers.
-- While Gemini is in use, photos and descriptions go to Google, so **use only made-up details**. Voice answers are turned into text by the browser's own speech service.
+- While Gemini is in use, photos, descriptions and questions go to Google, so **use only made-up details**. Voice answers are turned into text by the browser's own speech service.
 
 ## Run it on your laptop
 
@@ -108,7 +111,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. Without an AI model, the app can read only the sample photos in [backend/samples](backend/samples), and the "tell us about yourself" box is hidden.
+Open http://localhost:5173. Without an AI model, the app can read only the sample photos in [backend/samples](backend/samples), and the "tell us about yourself" box and "Ask about this scheme" are hidden.
 
 **Tests**
 

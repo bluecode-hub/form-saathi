@@ -278,26 +278,26 @@ def rules_pragati(p: Profile, raw: dict, today: date) -> list[dict]:
 
 def rules_pension(p: Profile, raw: dict, today: date) -> list[dict]:
     if p.dob is None:
-        age = _check("age", "unknown", "We need your date of birth",
-                     "हमें आपकी जन्म तिथि चाहिए", needs="dob")
+        age = _check("age", "unknown", "Date of birth is needed",
+                     "जन्म तिथि चाहिए", needs="dob")
     else:
         years = age_on(p.dob, today)
         if years >= PENSION_HIGHER_AGE:
-            age = _check("age", "pass", f"You are {years} years old (Rs 500 a month from age 80)",
-                         f"आपकी उम्र {years} साल है (80 साल से 500 रुपये महीना)")
+            age = _check("age", "pass", f"Age is {years} (Rs 500 a month from age 80)",
+                         f"उम्र {years} साल है (80 साल से 500 रुपये महीना)")
         elif years >= PENSION_MIN_AGE:
-            age = _check("age", "pass", f"You are {years} years old (60 or above)",
-                         f"आपकी उम्र {years} साल है (60 या उससे ज़्यादा)")
+            age = _check("age", "pass", f"Age is {years} (60 or above)",
+                         f"उम्र {years} साल है (60 या उससे ज़्यादा)")
         else:
-            age = _check("age", "fail", f"You are {years}. This pension is for people aged 60 or above",
-                         f"आपकी उम्र {years} साल है। यह पेंशन 60 साल या उससे ज़्यादा उम्र के लिए है")
+            age = _check("age", "fail", f"Age is {years}. This pension is for people aged 60 or above",
+                         f"उम्र {years} साल है। यह पेंशन 60 साल या उससे ज़्यादा उम्र के लिए है")
     bpl = check_yes(
         p.bpl, "bpl", "bpl",
-        ok=("Your family is below the poverty line (BPL)", "आपका परिवार गरीबी रेखा से नीचे (BPL) है"),
+        ok=("The family is below the poverty line (BPL)", "परिवार गरीबी रेखा से नीचे (BPL) है"),
         bad=("Only for families below the poverty line (BPL)",
              "सिर्फ़ गरीबी रेखा से नीचे (BPL) वाले परिवारों के लिए"),
-        ask=("We need to know if your family is BPL", "हमें जानना है कि आपका परिवार BPL है या नहीं"),
-        unsure=("Check if your family has a BPL card", "देखें कि आपके परिवार के पास BPL कार्ड है या नहीं"),
+        ask=("We need to know if the family is BPL", "हमें जानना है कि परिवार BPL है या नहीं"),
+        unsure=("Check if the family has a BPL card", "देखें कि परिवार के पास BPL कार्ड है या नहीं"),
     )
     return [age, bpl]
 

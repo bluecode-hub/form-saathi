@@ -55,6 +55,28 @@
           "hi": "2026-27 से सिर्फ़ एक मेरिट छात्रवृत्ति मिल सकती है। CSSS और प्रगति दोनों मेरिट छात्रवृत्ति हैं, इसलिए दोनों साथ में नहीं मिल सकतीं। कल्याण (वेलफ़ेयर) छात्रवृत्ति शायद मिल सकती है: हेल्पडेस्क से पूछें।"
         }
       ],
+      "documents": [
+        {
+          "en": "Class 12 marksheet",
+          "hi": "कक्षा 12 की मार्कशीट"
+        },
+        {
+          "en": "Family income certificate",
+          "hi": "परिवार का आय प्रमाण पत्र"
+        },
+        {
+          "en": "Caste or category certificate, if you are in a reserved category",
+          "hi": "जाति या वर्ग प्रमाण पत्र, अगर आप आरक्षित वर्ग से हैं"
+        },
+        {
+          "en": "Disability certificate, if you have one",
+          "hi": "दिव्यांगता प्रमाण पत्र, अगर हो"
+        },
+        {
+          "en": "Aadhaar and bank details. Form Saathi never asks for these: give them only on the official portal",
+          "hi": "आधार और बैंक की जानकारी। फ़ॉर्म साथी यह कभी नहीं माँगता: इसे सिर्फ़ आधिकारिक पोर्टल पर दें"
+        }
+      ],
       "how_to_apply": {
         "en": "Apply online on the National Scholarship Portal with your own One Time Registration (OTR).",
         "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP) पर अपने वन टाइम रजिस्ट्रेशन (OTR) से ऑनलाइन आवेदन करें।"
@@ -121,6 +143,40 @@
           "hi": "2026-27 से सिर्फ़ एक मेरिट छात्रवृत्ति मिल सकती है। CSSS और प्रगति दोनों मेरिट छात्रवृत्ति हैं, इसलिए दोनों साथ में नहीं मिल सकतीं। कल्याण (वेलफ़ेयर) छात्रवृत्ति शायद मिल सकती है: हेल्पडेस्क से पूछें।"
         }
       ],
+      "documents": [
+        {
+          "en": "Class 10 certificate",
+          "hi": "कक्षा 10 का प्रमाण पत्र"
+        },
+        {
+          "en": "Class 12 marksheet",
+          "hi": "कक्षा 12 की मार्कशीट"
+        },
+        {
+          "en": "Diploma certificate, if you joined by lateral entry",
+          "hi": "डिप्लोमा प्रमाण पत्र, अगर लेटरल एंट्री से दाख़िला लिया"
+        },
+        {
+          "en": "Family income certificate",
+          "hi": "परिवार का आय प्रमाण पत्र"
+        },
+        {
+          "en": "Study certificate from your college",
+          "hi": "कॉलेज से पढ़ाई का प्रमाण पत्र (स्टडी सर्टिफ़िकेट)"
+        },
+        {
+          "en": "Caste or category certificate",
+          "hi": "जाति या वर्ग प्रमाण पत्र"
+        },
+        {
+          "en": "Parent's declaration",
+          "hi": "माता-पिता का घोषणा पत्र"
+        },
+        {
+          "en": "Aadhaar and bank details. Form Saathi never asks for these: give them only on the official portal",
+          "hi": "आधार और बैंक की जानकारी। फ़ॉर्म साथी यह कभी नहीं माँगता: इसे सिर्फ़ आधिकारिक पोर्टल पर दें"
+        }
+      ],
       "how_to_apply": {
         "en": "Apply online on the National Scholarship Portal with your own One Time Registration (OTR).",
         "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP) पर अपने वन टाइम रजिस्ट्रेशन (OTR) से ऑनलाइन आवेदन करें।"
@@ -169,6 +225,24 @@
         {
           "en": "The form and the steps are different in each state.",
           "hi": "फ़ॉर्म और आवेदन का तरीका हर राज्य में अलग होता है।"
+        }
+      ],
+      "documents": [
+        {
+          "en": "Proof of age",
+          "hi": "उम्र का प्रमाण"
+        },
+        {
+          "en": "BPL card or BPL certificate",
+          "hi": "BPL कार्ड या BPL प्रमाण पत्र"
+        },
+        {
+          "en": "Passport-size photograph",
+          "hi": "पासपोर्ट साइज़ फ़ोटो"
+        },
+        {
+          "en": "Aadhaar and bank details. Form Saathi never asks for these: give them only at the office",
+          "hi": "आधार और बैंक की जानकारी। फ़ॉर्म साथी यह कभी नहीं माँगता: इसे सिर्फ़ कार्यालय में दें"
         }
       ],
       "how_to_apply": {
@@ -227,6 +301,32 @@
         {
           "en": "These details are from a public dataset and may be old. Check them on the official page before you apply.",
           "hi": "यह जानकारी एक सार्वजनिक डेटासेट से है और पुरानी हो सकती है। आवेदन से पहले आधिकारिक पेज पर जाँच लें।"
+        }
+      ],
+      "documents": [
+        {
+          "en": "Passport-size photograph",
+          "hi": "पासपोर्ट साइज़ फ़ोटो"
+        },
+        {
+          "en": "Marksheets or certificates of your earlier classes",
+          "hi": "पिछली कक्षाओं की मार्कशीट या प्रमाण पत्र"
+        },
+        {
+          "en": "Caste or category certificate",
+          "hi": "जाति या वर्ग प्रमाण पत्र"
+        },
+        {
+          "en": "Family income certificate",
+          "hi": "परिवार का आय प्रमाण पत्र"
+        },
+        {
+          "en": "Domicile certificate",
+          "hi": "निवास प्रमाण पत्र"
+        },
+        {
+          "en": "Aadhaar and bank details. Form Saathi never asks for these: give them only on the official portal",
+          "hi": "आधार और बैंक की जानकारी। फ़ॉर्म साथी यह कभी नहीं माँगता: इसे सिर्फ़ आधिकारिक पोर्टल पर दें"
         }
       ],
       "how_to_apply": {
@@ -345,6 +445,36 @@
           "hi": "यह जानकारी एक सार्वजनिक डेटासेट से है और पुरानी हो सकती है। आवेदन से पहले आधिकारिक पेज पर जाँच लें।"
         }
       ],
+      "documents": [
+        {
+          "en": "Passport-size photograph",
+          "hi": "पासपोर्ट साइज़ फ़ोटो"
+        },
+        {
+          "en": "Marksheets or certificates of your earlier classes",
+          "hi": "पिछली कक्षाओं की मार्कशीट या प्रमाण पत्र"
+        },
+        {
+          "en": "Caste or category certificate",
+          "hi": "जाति या वर्ग प्रमाण पत्र"
+        },
+        {
+          "en": "Family income certificate",
+          "hi": "परिवार का आय प्रमाण पत्र"
+        },
+        {
+          "en": "Domicile certificate",
+          "hi": "निवास प्रमाण पत्र"
+        },
+        {
+          "en": "Disability certificate, if you have one",
+          "hi": "दिव्यांगता प्रमाण पत्र, अगर हो"
+        },
+        {
+          "en": "Aadhaar and bank details. Form Saathi never asks for these: give them only on the official portal",
+          "hi": "आधार और बैंक की जानकारी। फ़ॉर्म साथी यह कभी नहीं माँगता: इसे सिर्फ़ आधिकारिक पोर्टल पर दें"
+        }
+      ],
       "how_to_apply": {
         "en": "Apply online on the National Scholarship Portal, or on your state's scholarship portal. Your state decides which one.",
         "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP) या अपने राज्य के छात्रवृत्ति पोर्टल पर ऑनलाइन आवेदन करें। कौन-सा पोर्टल होगा, यह राज्य तय करता है।"
@@ -405,6 +535,16 @@
         {
           "en": "These details are from a public dataset and may be old. Check them on the official page before you apply.",
           "hi": "यह जानकारी एक सार्वजनिक डेटासेट से है और पुरानी हो सकती है। आवेदन से पहले आधिकारिक पेज पर जाँच लें।"
+        }
+      ],
+      "documents": [
+        {
+          "en": "Disability certificate",
+          "hi": "दिव्यांगता प्रमाण पत्र"
+        },
+        {
+          "en": "Family income certificate",
+          "hi": "परिवार का आय प्रमाण पत्र"
         }
       ],
       "how_to_apply": {
